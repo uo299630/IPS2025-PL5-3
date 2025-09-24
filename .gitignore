@@ -2,4 +2,5 @@ target
 .sonar
 #sqlite databases
 *.db 
+.classpath
 
