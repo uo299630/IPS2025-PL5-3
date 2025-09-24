@@ -5,6 +5,7 @@ public class Entity {
 	private Integer id2;
 	private String text;
 	private String text2;
+	//Comentario Rama
 	
 	public Integer getId() { return this.id; }
 	public Integer getId2() { return this.id2; }
