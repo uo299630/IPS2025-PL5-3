@@ -8,7 +8,8 @@ public class Entity {
 	
 	//Comentario Rama
 	
-	//Prueba merge branchAux- Main 
+	//Prueba merge branchAux- Main  
+	private String prueba;
 	
 	public Integer getId() { return this.id; }
 	public Integer getId2() { return this.id2; }
