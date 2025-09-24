@@ -124,6 +124,11 @@ public class CarrerasModel {
 	 * @param obj
 	 * @param message
 	 */
+	/**
+	 * Prueba rama privada 2 sigue siendo prueba 
+	 * @param obj
+	 * @param message
+	 */
 	
 	/* De uso general para validacion de objetos */
 	private void validateNotNull(Object obj, String message) {
