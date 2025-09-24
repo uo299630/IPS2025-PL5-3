@@ -4,7 +4,8 @@ public class Entity {
 	private Integer id;
 	private Integer id2;
 	private String text;
-	private String text2;
+	
+	//Rama Nueva
 	
 	public Integer getId() { return this.id; }
 	public Integer getId2() { return this.id2; }
