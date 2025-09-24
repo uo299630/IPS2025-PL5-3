@@ -9,7 +9,7 @@ public class Entity {
 	//Comentario Rama
 	
 	//Prueba merge branchAux- Main  
-	private String prueba;
+	private String prueba;   
 	
 	public Integer getId() { return this.id; }
 	public Integer getId2() { return this.id2; }
@@ -21,3 +21,4 @@ public class Entity {
 	// https://www.sitepoint.com/declutter-pojos-with-lombok-tutorial/
 	// http://www.baeldung.com/intro-to-project-lombok
 }
+ 
