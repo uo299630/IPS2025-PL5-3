@@ -122,5 +122,9 @@ public class CarrerasController {
 		view.getDetalleCarrera().setModel(tmodel);
 		SwingUtil.autoAdjustColumns(view.getDetalleCarrera());
 	}
+	
+	
+	/*Comentario para toquetear en el git y realizar un push*/
+	/*Segundo comentario*/
 
 }
