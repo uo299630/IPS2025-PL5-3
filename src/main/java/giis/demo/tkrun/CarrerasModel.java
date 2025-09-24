@@ -119,6 +119,12 @@ public class CarrerasModel {
 		validateCondition(fin.compareTo(fecha) <= 0, "La fecha de fin no puede ser posterior a la de la carrera");
 	}
 
+	/**
+	 * Esto es prueba para git ...
+	 * @param obj
+	 * @param message
+	 */
+	
 	/* De uso general para validacion de objetos */
 	private void validateNotNull(Object obj, String message) {
 		if (obj == null)
