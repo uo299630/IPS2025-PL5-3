@@ -6,6 +6,10 @@ public class Entity {
 	private String text;
 	private String text2;
 	
+	
+	// Test en casa 
+	private String text3;
+	
 	//Comentario Rama
 	
 	//Prueba merge branchAux- Main  
