@@ -3,8 +3,7 @@ PRAGMA foreign_keys = ON;
 -- =============================
 -- TABLAS PRINCIPALES
 -- =============================
-<<<<<<< Upstream, based on origin/30525
-=======
+<<<<<<< Upstream, based on main
 
 DROP TABLE IF EXISTS ListaEspera;
 DROP TABLE IF EXISTS Matriculas;
@@ -101,7 +100,8 @@ CREATE TABLE ListaEspera (
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes),
     FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
 );
->>>>>>> 36f3315 Primera historia de usuario acabada
+=======
+>>>>>>> 47accbc Historia 30525
 
 DROP TABLE IF EXISTS ListaEspera;
 DROP TABLE IF EXISTS Matriculas;
