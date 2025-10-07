@@ -1,14 +1,23 @@
 package giis.demo.tkrun;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import java.awt.Font;
 import java.awt.EventQueue;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextPane;
+import javax.swing.border.EmptyBorder;
 
 public class VentanaPublicarActividadesTrimestre extends JFrame {
 
@@ -181,7 +190,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
 
     private void cargarTrimestresEnCombo() {
         getComboBoxTrimestres().removeAllItems();
-        List<TrimestreDto> trimestres;
+        List<TrimestreDTO> trimestres;
         try {
             trimestres = trimestreDao.getAllTrimestres();
         } catch (RuntimeException ex) {
@@ -190,7 +199,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
             return;
         }
         if (trimestres != null) {
-            for (TrimestreDto t : trimestres) {
+            for (TrimestreDTO t : trimestres) {
                 String label = "ID " + t.getId();
                 LocalDate ini = t.getFechaIni();
                 LocalDate fin = t.getFechaFin();

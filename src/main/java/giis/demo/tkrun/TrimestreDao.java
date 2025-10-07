@@ -57,15 +57,15 @@ public class TrimestreDao {
 		}
 	}
 
-	public java.util.List<TrimestreDto> getAllTrimestres() {
-		java.util.List<TrimestreDto> lista = new java.util.ArrayList<>();
+	public java.util.List<TrimestreDTO> getAllTrimestres() {
+		java.util.List<TrimestreDTO> lista = new java.util.ArrayList<>();
 		String sql = "SELECT * FROM Trimestre WHERE fechaIni IS NOT NULL ORDER BY idTrimestre DESC";
 		try (Connection conn = db.getConnection();
 				PreparedStatement pst = conn.prepareStatement(sql);
 				ResultSet rs = pst.executeQuery()) {
 
 			while (rs.next()) {
-				TrimestreDto t = new TrimestreDto();
+				TrimestreDTO t = new TrimestreDTO();
 				t.setId(rs.getInt("idTrimestre"));
 				t.setFechaIni(parseDate(rs.getString("fechaIni")));
 				t.setFechaFin(parseDate(rs.getString("fechaFin")));
@@ -86,7 +86,7 @@ public class TrimestreDao {
 	}
 
 	// Actualiza los datos de un trimestre existente
-	public void updateTrimestre(TrimestreDto t) {
+	public void updateTrimestre(TrimestreDTO t) {
 		String sql = "UPDATE Trimestre SET fechaIni=?, fechaFin=?, fechaIniMatUni=?, fechaFinMatUni=?, "
 				+ "fechaIniMatFam=?, fechaFinMatFam=?, fechaIniMatPub=?, fechaFinMatPub=?, estado=? "
 				+ "WHERE idTrimestre=?";
