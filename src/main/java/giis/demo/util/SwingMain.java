@@ -62,12 +62,27 @@ public class SwingMain {
 		frame.getContentPane().add(btnEjecutarTkrun);
 		
 			
+		frame.getContentPane().setLayout(new BoxLayout(frame.getContentPane(), BoxLayout.Y_AXIS));
+
+		// Botón ya existente
+		frame.getContentPane().add(btnEjecutarTkrun);
+
+		// NUEVO BOTÓN para abrir la pantalla inicial del sistema de actividades
+		JButton btnSistemaActividades = new JButton("Ejecutar Sistema de Actividades");
+		btnSistemaActividades.addActionListener(new ActionListener() {
+		    public void actionPerformed(ActionEvent e) {
+		        new VentanaInicio().setVisible(true); // abre la nueva pantalla
+		    }
+		});
+		frame.getContentPane().add(btnSistemaActividades);
+
+		// Botones que ya existían para base de datos
 		JButton btnInicializarBaseDeDatos = new JButton("Inicializar Base de Datos en Blanco");
-		btnInicializarBaseDeDatos.addActionListener(new ActionListener() { //NOSONAR codigo autogenerado
-			public void actionPerformed(ActionEvent e) {
-				Database db=new Database();
-				db.createDatabase(false);
-			}
+		btnInicializarBaseDeDatos.addActionListener(new ActionListener() { //NOSONAR
+		    public void actionPerformed(ActionEvent e) {
+		        Database db = new Database();
+		        db.createDatabase(false);
+		    }
 		});
 		frame.getContentPane().add(btnInicializarBaseDeDatos);
 			
