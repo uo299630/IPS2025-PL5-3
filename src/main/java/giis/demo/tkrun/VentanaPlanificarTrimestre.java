@@ -207,7 +207,49 @@ public class VentanaPlanificarTrimestre extends JFrame {
         }
     }
 
+//    private void cargarTrimestreEnFormulario(int id) {
+//        for (TrimestreDTO t : dao.getAllTrimestres()) {
+//            if (t.getId() == id) {
+//                txtFechaIni.setText(t.getFechaIni() != null ? t.getFechaIni().toString() : "");
+//                txtFechaFin.setText(t.getFechaFin() != null ? t.getFechaFin().toString() : "");
+//                txtIniMatUni.setText(t.getIniMatUni() != null ? t.getIniMatUni().toString() : "");
+//                txtFinMatUni.setText(t.getFinMatUni() != null ? t.getFinMatUni().toString() : "");
+//                txtIniMatFam.setText(t.getIniMatFam() != null ? t.getIniMatFam().toString() : "");
+//                txtFinMatFam.setText(t.getFinMatFam() != null ? t.getFinMatFam().toString() : "");
+//                txtIniMatPub.setText(t.getIniMatPub() != null ? t.getIniMatPub().toString() : "");
+//                txtFinMatPub.setText(t.getFinMatPub() != null ? t.getFinMatPub().toString() : "");
+//                break;
+//            }
+//        }
+//    }
 
+//    private void actualizarTrimestre() {
+//        if (trimestreSeleccionado == -1) {
+//            JOptionPane.showMessageDialog(this, "Seleccione un trimestre primero.");
+//            return;
+//        }
+//        try {
+//            TrimestreDTO t = new TrimestreDTO();
+//            t.setId(trimestreSeleccionado);
+//            t.setFechaIni(LocalDate.parse(txtFechaIni.getText().trim()));
+//            t.setFechaFin(LocalDate.parse(txtFechaFin.getText().trim()));
+//            t.setIniMatUni(LocalDate.parse(txtIniMatUni.getText().trim()));
+//            t.setFinMatUni(LocalDate.parse(txtFinMatUni.getText().trim()));
+//            t.setIniMatFam(LocalDate.parse(txtIniMatFam.getText().trim()));
+//            t.setFinMatFam(LocalDate.parse(txtFinMatFam.getText().trim()));
+//            t.setIniMatPub(LocalDate.parse(txtIniMatPub.getText().trim()));
+//            t.setFinMatPub(LocalDate.parse(txtFinMatPub.getText().trim()));
+//            
+//            //Mirar como hacer para que consiga el estado actual
+//            t.setEstado(dao.getEstado(trimestreSeleccionado));
+//
+//            dao.updateTrimestre(t);
+//            JOptionPane.showMessageDialog(this, "Trimestre actualizado correctamente.");
+//            cargarTrimestresEnTabla();
+//        } catch (Exception ex) {
+//            JOptionPane.showMessageDialog(this, "Error al actualizar trimestre: " + ex.getMessage());
+//        }
+//    }
     private void limpiarFormulario() {
         txtFechaIni.setText("");
         txtFechaFin.setText("");
@@ -222,4 +264,3 @@ public class VentanaPlanificarTrimestre extends JFrame {
     }
 
 }
-
