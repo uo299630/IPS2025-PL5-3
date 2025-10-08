@@ -42,7 +42,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
     // DAOs
     private final TrimestreDao trimestreDao = new TrimestreDao();
     private final ActividadDao actividadDao = new ActividadDao();
-
+    
     // Estado
     private int trimestreActualId = -1;
     private final List<ActividadDto> actividadesTrimestre = new ArrayList<ActividadDto>(); 
