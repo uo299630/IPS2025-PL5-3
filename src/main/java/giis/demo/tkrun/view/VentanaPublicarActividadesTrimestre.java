@@ -1,4 +1,4 @@
-package giis.demo.tkrun;
+package giis.demo.tkrun.view;
 
 import java.awt.EventQueue;
 import java.awt.Font;
@@ -18,6 +18,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextPane;
 import javax.swing.border.EmptyBorder;
+
+import giis.demo.tkrun.model.ActividadDto;
+import giis.demo.tkrun.model.TrimestreDTO;
+import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.TrimestreDao;
 
 public class VentanaPublicarActividadesTrimestre extends JFrame {
 
@@ -95,7 +100,6 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
     }
 
     private void iniciar() {
-		// TODO Auto-generated method stub
     	 iniciarEnCero();
          cargarTrimestresEnCombo();
 	}
@@ -268,7 +272,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
             }
         }
 
-        if (acts == null || acts.isEmpty()) {
+        if (acts == null) {
             getTextPaneActividades().setText("");
             JOptionPane.showMessageDialog(this, "No hay actividades activas para este trimestre. " + idTrimestre,
                     "Información", JOptionPane.INFORMATION_MESSAGE);
@@ -331,13 +335,19 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
             for (Integer id : seleccionadas) {
                 ActividadDto a = getActividadById(id);
                 if (a != null) aPublicar.add(a);
+                
             }
         }
 
         int n = aPublicar.size();
+        actividadDao.guardarEnBaseDeDatos(aPublicar);
         // (Opcional) actualizar numeroActividades en BD si se requiere:
-        // try { new TrimestreDao().actualizarNumeroActividades(trimestreActualId, n); } catch (RuntimeException ignored) {}
+        //try { new TrimestreDao().actualizarNumeroActividades(trimestreActualId, n); } catch (RuntimeException ignored) {}
 
+        //trimestre meter un cargarActividadesEnBaseDeDatos() -> Meta en la base de datos todas las actividades que se publicaron
+        //Por trimestre id
+        
+        
         // Refrescar listado en panel (por si cambió algo)
         renderSeleccionadas();
         JOptionPane.showMessageDialog(this, "Oferta publicada: " + n + " actividad(es).",

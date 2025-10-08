@@ -1,4 +1,4 @@
-package giis.demo.tkrun;
+package giis.demo.tkrun.service;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,6 +7,8 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
+import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.util.Database;
 
 public class ActividadDao {
@@ -20,7 +22,7 @@ public class ActividadDao {
 				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, "
 				+ "       a.duracion, a.dias, a.responsable, a.anulada, a.estado, a.idTrimestre "
 				+ "FROM Actividades a " + "WHERE a.idTrimestre = ? " + "  AND a.anulada = 0 "
-				+ "  AND a.estado = 'activo' " + "ORDER BY a.fechaIni, a.nombre";
+				+ "  AND a.estado != 'activo' " + "ORDER BY a.fechaIni, a.nombre";
 
 		List<ActividadDto> out = new ArrayList<ActividadDto>();
 		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -172,6 +174,25 @@ public class ActividadDao {
 			e.printStackTrace();
 		}
 		return estado;
+	}
+
+	public void guardarEnBaseDeDatos(List<ActividadDto> aPublicar) {
+		String sql = "update actividades set idTrimestre = ?, estado = 'activo' where idActividad = ?";
+		
+		
+		for(ActividadDto dto : aPublicar) {
+			int idTrimestre = dto.getIdTrimestre();
+			int idActividad = dto.getIdActividad();
+			try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sql)) {
+				pst.setInt(1, idTrimestre);
+				pst.setInt(2, idActividad);
+				pst.executeUpdate();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			
+			
+		}
 	}
 
 }

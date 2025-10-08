@@ -1,4 +1,4 @@
-package giis.demo.tkrun;
+package giis.demo.tkrun.service;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -10,6 +10,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import giis.demo.tkrun.model.MatriculaDto;
 import giis.demo.util.Database;
 
 public class MatriculaDao {

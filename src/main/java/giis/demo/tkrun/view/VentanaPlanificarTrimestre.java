@@ -1,12 +1,29 @@
-package giis.demo.tkrun;
+package giis.demo.tkrun.view;
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableModel;
+
+import giis.demo.tkrun.model.TrimestreDTO;
+import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.TrimestreDao;
 
 /**
  * Ventana para configurar un trimestre con todas las fechas.

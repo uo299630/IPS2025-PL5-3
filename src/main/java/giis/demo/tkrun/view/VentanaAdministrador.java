@@ -1,5 +1,5 @@
 
-package giis.demo.tkrun;
+package giis.demo.tkrun.view;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,7 +24,7 @@ public class VentanaAdministrador extends JFrame {
 		JLabel lblTitulo = new JLabel("Menú de Administrador", SwingConstants.CENTER);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 16));
 
-		JButton btnPlanificar = new JButton("Planificar actividades");
+		JButton btnPlanificar = new JButton("Planificar trimestre");
 		JButton btnSalir = new JButton("Cerrar sesión");
 
 		btnPlanificar.addActionListener(new ActionListener() {

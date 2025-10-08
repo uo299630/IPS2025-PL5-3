@@ -1,4 +1,4 @@
-package giis.demo.tkrun;
+package giis.demo.tkrun.model;
 
 import java.time.LocalDate;
 
@@ -88,4 +88,5 @@ public class ActividadDto {
 
     public int getIdTrimestre() { return idTrimestre; }
     public void setIdTrimestre(int idTrimestre) { this.idTrimestre = idTrimestre; }
+
 }

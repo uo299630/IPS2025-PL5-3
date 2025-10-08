@@ -1,7 +1,8 @@
 
-package giis.demo.tkrun;
+package giis.demo.tkrun.view;
 
 import javax.swing.*;
+
 import java.awt.*;
 
 /**

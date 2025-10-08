@@ -1,4 +1,4 @@
-package giis.demo.tkrun;
+package giis.demo.tkrun.model;
 
 import java.time.LocalDate;
 
