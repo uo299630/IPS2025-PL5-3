@@ -46,6 +46,16 @@ public class VentanaAdministrador extends JFrame {
 			}
 		});
 		panel.add(btnPublicarActividades);
+		
+		JButton btnAnularMatricula = new JButton("Anular Matricula");
+		btnAnularMatricula.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				new VentanaAnularMatricula().setVisible(true);
+				
+			}
+		});
+		panel.add(btnAnularMatricula);
 		panel.add(btnPlanificar);
 		panel.add(btnSalir);
 

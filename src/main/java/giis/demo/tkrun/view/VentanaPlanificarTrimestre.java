@@ -105,16 +105,6 @@ public class VentanaPlanificarTrimestre extends JFrame {
         
 
 
-//        tablaTrimestres.addMouseListener(new MouseAdapter() {
-//            public void mouseClicked(MouseEvent e) {
-//                int fila = tablaTrimestres.getSelectedRow();
-//                if (fila != -1) {
-//                    trimestreSeleccionado = (int) modeloTabla.getValueAt(fila, 0);
-//                    cargarTrimestreEnFormulario(trimestreSeleccionado);
-//                }
-//            }
-//        });
-
         JScrollPane scrollTabla = new JScrollPane(tablaTrimestres);
         scrollTabla.setBorder(BorderFactory.createTitledBorder("Trimestres existentes"));
 
@@ -128,19 +118,19 @@ public class VentanaPlanificarTrimestre extends JFrame {
         // === PANEL BOTONES (ABAJO) ===
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
         JButton btnGuardar = new JButton("Guardar trimestre");
-//        JButton btnActualizar = new JButton("Actualizar trimestre");
+
         JButton btnNuevo = new JButton("Nuevo trimestre");
         JButton btnAbrirPlazo = new JButton("Abrir plazo libre");
 
         panelBotones.add(btnGuardar);
-//        panelBotones.add(btnActualizar);
+
         panelBotones.add(btnNuevo);
         panelBotones.add(btnAbrirPlazo);
         add(panelBotones, BorderLayout.SOUTH);
 
         // === ACCIONES ===
         btnGuardar.addActionListener(e -> guardarTrimestre());
-//        btnActualizar.addActionListener(e -> actualizarTrimestre());
+
         btnNuevo.addActionListener(e -> limpiarFormulario());
         btnAbrirPlazo.addActionListener(e -> abrirPlazoLibre());
 

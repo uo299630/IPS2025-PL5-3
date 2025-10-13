@@ -63,7 +63,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         setTitle("Publicar Actividades Trimestre");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 787, 465);
-        contentPane = new JPanel();
+        contentPane = 	new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
         setContentPane(contentPane);
         contentPane.setLayout(null);
@@ -157,6 +157,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
     private JTextPane getTextPaneActividades() {
         if (textPaneActividades == null) {
             textPaneActividades = new JTextPane();
+            textPaneActividades.setEditable(false);
             textPaneActividades.setBounds(39, 144, 680, 194);
         }
         return textPaneActividades;
@@ -341,12 +342,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
 
         int n = aPublicar.size();
         actividadDao.guardarEnBaseDeDatos(aPublicar);
-        // (Opcional) actualizar numeroActividades en BD si se requiere:
-        //try { new TrimestreDao().actualizarNumeroActividades(trimestreActualId, n); } catch (RuntimeException ignored) {}
-
-        //trimestre meter un cargarActividadesEnBaseDeDatos() -> Meta en la base de datos todas las actividades que se publicaron
-        //Por trimestre id
-        
+       
         
         // Refrescar listado en panel (por si cambió algo)
         renderSeleccionadas();
