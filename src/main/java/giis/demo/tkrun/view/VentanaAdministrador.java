@@ -1,0 +1,68 @@
+
+package giis.demo.tkrun.view;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+/**
+ * Ventana principal del administrador. Desde aquí se accede a la planificación
+ * de actividades.
+ */
+public class VentanaAdministrador extends JFrame {
+	private static final long serialVersionUID = 1L;
+
+	public VentanaAdministrador() {
+		setTitle("Panel de Administración");
+		setSize(649, 499);
+		setLocationRelativeTo(null);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+		JPanel panel = new JPanel();
+		panel.setLayout(new GridLayout(3, 1, 10, 10));
+
+		JLabel lblTitulo = new JLabel("Menú de Administrador", SwingConstants.CENTER);
+		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 16));
+
+		JButton btnPlanificar = new JButton("Planificar trimestre");
+		JButton btnSalir = new JButton("Cerrar sesión");
+
+		btnPlanificar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaPlanificarTrimestre().setVisible(true);
+			}
+		});
+
+		btnSalir.addActionListener(e -> dispose());
+
+		panel.add(lblTitulo);
+
+		JButton btnPublicarActividades = new JButton("Publicar Actividades para un Trimestre");
+		btnPublicarActividades.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+
+				new VentanaPublicarActividadesTrimestre().setVisible(true);
+
+			}
+		});
+		panel.add(btnPublicarActividades);
+		
+		JButton btnAnularMatricula = new JButton("Anular Matricula");
+		btnAnularMatricula.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				new VentanaAnularMatricula().setVisible(true);
+				
+			}
+		});
+		panel.add(btnAnularMatricula);
+		panel.add(btnPlanificar);
+		panel.add(btnSalir);
+
+		getContentPane().add(panel);
+	}
+
+	public static void main(String[] args) {
+		SwingUtilities.invokeLater(() -> new VentanaAdministrador().setVisible(true));
+	}
+}

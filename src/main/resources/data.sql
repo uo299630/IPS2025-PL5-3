@@ -1,6 +1,7 @@
---Datos para carga inicial de la base de datos
 
---Para giis.demo.tkrun:
+-- Datos para carga inicial de la base de datos
+
+-- Para giis.demo.tkrun:
 -- =============================
 -- RESET Y DATOS DE PRUEBA
 -- =============================

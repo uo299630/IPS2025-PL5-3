@@ -29,8 +29,8 @@ public class VentanaInicio extends JFrame {
 
         // Por ahora, solo el administrador tiene funcionalidad
         btnSolicitante.addActionListener(e ->{
-        VentanaSolicitante ventanasoli = new VentanaSolicitante();
-        ventanasoli.setVisible(true);
+        	VentanaSolicitante ventanasoli = new VentanaSolicitante();
+        	ventanasoli.setVisible(true);
         });
 
         btnMonitor.addActionListener(e ->
@@ -39,8 +39,8 @@ public class VentanaInicio extends JFrame {
         );
 
         btnAdmin.addActionListener(e -> {
-//            VentanaAdministrador ventanaAdmin = new VentanaAdministrador();
-//            ventanaAdmin.setVisible(true);
+            VentanaAdministrador ventanaAdmin = new VentanaAdministrador();
+            ventanaAdmin.setVisible(true);
         });
 
         panel.add(lblTitulo);

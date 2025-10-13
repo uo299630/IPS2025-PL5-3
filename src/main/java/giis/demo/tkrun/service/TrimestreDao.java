@@ -1,10 +1,15 @@
+
 package giis.demo.tkrun.service;
 
 import java.sql.*;
 import java.time.LocalDate;
-
 import giis.demo.tkrun.model.TrimestreDTO;
 import giis.demo.util.Database;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 
 /**
  * DAO para la gestión de trimestres.
@@ -115,6 +120,8 @@ public class TrimestreDao {
 		return LocalDate.parse(dateStr);
 	}
 
+
 	
 
 }
+

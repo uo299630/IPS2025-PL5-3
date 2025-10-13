@@ -1,7 +1,3 @@
---Primero se deben borrar todas las tablas (de detalle a maestro) y lugo anyadirlas (de maestro a detalle)
---(en este caso en cada aplicacion se usa solo una tabla, por lo que no hace falta)
-
---Para giis.demo.tkrun:
 PRAGMA foreign_keys = ON;
 
 -- =============================
@@ -43,7 +39,7 @@ CREATE TABLE Trimestre (
     fechaIni DATE NOT NULL,
     fechaFin DATE NOT NULL,
     numeroActividades INTEGER NOT NULL,
-    estado TEXT CHECK (estado IN ('activo','borrado','plazo_libre')) NOT NULL DEFAULT 'activo',
+    estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo',
     fechaIniMatUni DATE,
     fechaFinMatUni DATE,
     fechaIniMatFam DATE,
@@ -54,12 +50,14 @@ CREATE TABLE Trimestre (
 
 CREATE TABLE Instalaciones (
     idInstalaciones INTEGER PRIMARY KEY AUTOINCREMENT,
-    fechaIniReserva DATE NOT NULL,
-    fechaFinReserva DATE NOT NULL,
+    idActividad INTEGER,
+    fechaIniReserva DATE,
+    fechaFinReserva DATE,
     precio REAL NOT NULL,
     horaIniReserva TIME,
     horaFinReserva TIME,
-    estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo'
+    estado TEXT CHECK (estado IN ('reservado','sin reservar')) NOT NULL DEFAULT 'sin reservar',
+    FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
 );
 
 CREATE TABLE Actividades (
@@ -75,7 +73,7 @@ CREATE TABLE Actividades (
     dias TEXT,
     responsable TEXT,
     anulada INTEGER CHECK (anulada IN (0,1)) DEFAULT 0,
-    estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo',
+    estado TEXT CHECK (estado IN ('activo','borrado','plazo_libre','inactivo')) NOT NULL DEFAULT 'inactivo',
     idTrimestre INTEGER NOT NULL,
     FOREIGN KEY (dniMonitores) REFERENCES Monitores(dniMonitores),
     FOREIGN KEY (idTrimestre) REFERENCES Trimestre(idTrimestre)
@@ -103,4 +101,3 @@ CREATE TABLE ListaEspera (
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes),
     FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
 );
-
