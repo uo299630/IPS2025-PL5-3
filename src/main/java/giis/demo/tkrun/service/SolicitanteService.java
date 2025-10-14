@@ -14,6 +14,7 @@ public class SolicitanteService {
 	private List<ActividadDto> actividades;
 	private List<TrimestreDTO> trimestres;
 	 private HorarioService hs = new HorarioService();
+	 private MatriculaService ms = new MatriculaService();
 	 private String[] diasSemana= {"Lunes","Martes","Miercoles","Jueves","Viernes","Sábados"};
 	 private String format = "         ";
 	 private boolean primera;
