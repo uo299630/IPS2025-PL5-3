@@ -178,6 +178,7 @@ public class MatriculaDao {
 	        }
 	    }
 
+
 	    public boolean darDeBaja(int idMatricula) {
 	        final String sql =
 	            "UPDATE Matriculas " +

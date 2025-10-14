@@ -22,7 +22,7 @@ public class ActividadDao {
 				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, "
 				+ "       a.duracion, a.dias, a.responsable, a.anulada, a.estado, a.idTrimestre "
 				+ "FROM Actividades a " + "WHERE a.idTrimestre = ? " + "  AND a.anulada = 0 "
-				+ "  AND a.estado = 'activo' " + "ORDER BY a.fechaIni, a.nombre";
+				+ "  AND a.estado = 'inactivo' " + "ORDER BY a.fechaIni, a.nombre";
 
 		List<ActividadDto> out = new ArrayList<ActividadDto>();
 		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -135,7 +135,7 @@ public class ActividadDao {
 
 	public ArrayList<Integer> getActividadesPorTrimestre(int idTrimestre) {
 		ArrayList<Integer> actividades = new ArrayList<>();
-		String query = "SELECT idActividad FROM Actividades WHERE idTrimestre = ?";
+		String query = "SELECT idActividad FROM Actividades WHERE idTrimestre = ? and estado != 'inactivo'";
 
 		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(query)) {
 			pst.setInt(1, idTrimestre);
@@ -194,6 +194,25 @@ public class ActividadDao {
 			
 		}
 	}
+
+	public String[] getActividadesId() {
+        ArrayList<String> lista = new ArrayList<>();
+        String sql = "SELECT idActividad FROM Actividades WHERE anulada=0 AND estado='activo'";
+
+        try (Connection conn = db.getConnection();
+             PreparedStatement pst = conn.prepareStatement(sql);
+             ResultSet rs = pst.executeQuery()) {
+
+            while (rs.next()) {
+                lista.add(String.valueOf(rs.getInt("idActividad")));
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al obtener IDs de actividades: " + e.getMessage(), e);
+        }
+
+        return lista.toArray(new String[0]);
+    }
 
 }
 

@@ -1,4 +1,3 @@
-
 -- Datos para carga inicial de la base de datos
 
 -- Para giis.demo.tkrun:
@@ -23,11 +22,11 @@ INSERT INTO Trimestre (fechaIni, fechaFin, numeroActividades, estado) VALUES
 
 DELETE FROM Actividades;
 INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre) VALUES
-('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', '1h', 'Lunes', 'Ana Rodríguez', 0, 'activo', 1),
+('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', '1h', 'Lunes', 'Ana Rodríguez', 0, 'inactivo', 1),
 ('Caminata por montaña', 5, 15, '2025-01-20', '2025-03-25', 'Aire libre', '77777777G', '1h', 'Martes', 'Ana Rodríguez', 0, 'activo', 1),
-('Natacion', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', '1h30m', 'Sábados', 'Miguel Sánchez', 0, 'activo', 2),
+('Natacion', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', '1h30m', 'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2),
 ('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2),
-('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2);
+('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'inactivo', 2);
 
 DELETE FROM ListaEspera;
 INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES
@@ -82,3 +81,21 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 -- Tenis
 ('12121212N', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 ('33333333C', 5, 55.00, '2025-04-12', '2025-06-25', 'activo');
+
+
+DELETE FROM Instalaciones;
+
+INSERT INTO Instalaciones (idActividad, fechaIniReserva, fechaFinReserva, precio, horaIniReserva, horaFinReserva, estado) VALUES
+-- Reservada (ya en uso)
+(2, '2025-01-20', '2025-03-25', 60.00, '10:00', '11:00', 'reservado'),
+
+-- Instalaciones sin reservar (disponibles)
+(NULL, NULL, NULL, 25.00, NULL, NULL, 'sin reservar'),
+(NULL, NULL, NULL, 30.00, NULL, NULL, 'sin reservar'),
+(NULL, NULL, NULL, 40.00, NULL, NULL, 'sin reservar'),
+(NULL, NULL, NULL, 50.00, NULL, NULL, 'sin reservar'),
+(NULL, NULL, NULL, 35.00, NULL, NULL, 'sin reservar'),
+(NULL, NULL, NULL, 45.00, NULL, NULL, 'sin reservar'),
+(NULL, NULL, NULL, 55.00, NULL, NULL, 'sin reservar'),
+(NULL, NULL, NULL, 60.00, NULL, NULL, 'sin reservar'),
+(NULL, NULL, NULL, 70.00, NULL, NULL, 'sin reservar');
