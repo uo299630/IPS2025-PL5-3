@@ -20,13 +20,25 @@ public class VentanaAdministrador extends JFrame {
 
 		JPanel panel = new JPanel();
 		panel.setLayout(new GridLayout(3, 1, 10, 10));
+		
+		
 
 		JLabel lblTitulo = new JLabel("Menú de Administrador", SwingConstants.CENTER);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 16));
+		
+		JButton btnReservar = new JButton("Reservar instalaciones");
 
 		JButton btnPlanificar = new JButton("Planificar trimestre");
 		JButton btnSalir = new JButton("Cerrar sesión");
 
+		btnReservar.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				new VentanaReservarInstalaciones().setVisible(true);
+			}
+		});
+		
 		btnPlanificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				new VentanaPlanificarTrimestre().setVisible(true);
@@ -45,6 +57,7 @@ public class VentanaAdministrador extends JFrame {
 
 			}
 		});
+		panel.add(btnReservar);
 		panel.add(btnPublicarActividades);
 		panel.add(btnPlanificar);
 		panel.add(btnSalir);

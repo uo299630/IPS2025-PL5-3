@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -138,67 +139,119 @@ public class MatriculaDao {
 
 	    // Crea matrícula (alta) con CURRENT_DATE como fechaIni; devuelve id generado
 	    public int crearMatricula(String dniSolicitante, int idActividad, BigDecimal precio) {
-	        String sql =
+	        final String sql =
 	            "INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado) " +
-	            "VALUES (?, ?, ?, CURRENT_DATE, NULL, 'activo')";
+	            "SELECT ?, a.idActividad, ?, " +
+	            "       CASE WHEN DATE('now') < a.fechaIni THEN a.fechaIni ELSE DATE('now') END AS fIni, " +
+	            "       a.fechaFin, 'activo' " +
+	            "FROM Actividades a " +
+	            "WHERE a.idActividad=?";
 
 	        try (Connection c = db.getConnection();
 	             PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
 	            ps.setString(1, dniSolicitante);
-	            ps.setInt(2, idActividad);
-	            ps.setBigDecimal(3, precio);
-	            ps.executeUpdate();
+	            ps.setBigDecimal(2, precio);
+	            ps.setInt(3, idActividad);
+
+	            int inserted = ps.executeUpdate();
+	            if (inserted == 0)
+	                throw new RuntimeException("No se encontró la actividad " + idActividad + " para obtener sus fechas.");
 
 	            try (ResultSet rs = ps.getGeneratedKeys()) {
-	                if (rs.next()) {
-	                    return rs.getInt(1);
-	                } else {
-	                    return -1;
-	                }
+	                return rs.next() ? rs.getInt(1) : -1;
 	            }
 	        } catch (SQLException e) {
 	            throw new RuntimeException("Error creando matrícula", e);
 	        }
 	    }
 
-	    // Marca la matrícula como "borrado" y pone fechaFin = CURRENT_DATE
-	    public void darDeBaja(int idMatricula) {
-	        String sql =
-	            "UPDATE Matriculas SET estado='borrado', fechaFin=CURRENT_DATE " +
-	            "WHERE idMatricula=? AND estado='activo'";
 
+	    // Marca la matrícula como "borrado" y pone fechaFin = CURRENT_DATE
+	    public boolean darDeBaja(int idMatricula) {
+	        final String sql =
+	            "UPDATE Matriculas " +
+	            "SET estado='borrado', fechaFin=DATE('now') " +
+	            "WHERE idMatricula=? AND estado='activo'";
+	        try (Connection c = db.getConnection();
+	             PreparedStatement ps = c.prepareStatement(sql)) {
+	            ps.setInt(1, idMatricula);
+	            int updated = ps.executeUpdate();
+	            return updated > 0;
+	        } catch (SQLException e) {
+	            throw new RuntimeException("Error dando de baja la matrícula id=" + idMatricula + ": " + e.getMessage(), e);
+	        }
+	    }
+	    public List<MatriculaDto> listarActivas() {
+		    final String sql = "SELECT idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado"
+		    		+ " FROM Matriculas"
+		    		+ " WHERE estado='activo' ORDER BY idMatricula";
+		    List<MatriculaDto> out = new ArrayList<>();
+		    try (Connection c = db.getConnection();
+		         PreparedStatement ps = c.prepareStatement(sql);
+		         ResultSet rs = ps.executeQuery()) {
+		        while (rs.next()) out.add(map(rs));
+		    } catch (SQLException e) {
+		        throw new RuntimeException("Error listando matrículas activas", e);
+		    }
+		    return out;
+		}
+	    /** Devuelve el idActividad de una matrícula (null si no existe). */
+	    public Integer obtenerIdActividadPorMatricula(int idMatricula) {
+	        String sql = "SELECT idActividad FROM Matriculas WHERE idMatricula=?";
 	        try (Connection c = db.getConnection();
 	             PreparedStatement ps = c.prepareStatement(sql)) {
 
 	            ps.setInt(1, idMatricula);
-	            ps.executeUpdate();
+	            try (ResultSet rs = ps.executeQuery()) {
+	                if (rs.next()) {
+	                    int id = rs.getInt("idActividad");
+	                    return id;
+	                }
+	                return null; // no existe la matrícula
+	            }
 	        } catch (SQLException e) {
-	            throw new RuntimeException("Error dando de baja la matrícula id=" + idMatricula, e);
+	            throw new RuntimeException("Leyendo idActividad de la matrícula " + idMatricula, e);
 	        }
 	    }
 	    
+	 // Precio de una matrícula concreta (para devolver o reciclar)
+	    public BigDecimal obtenerPrecioMatricula(int idMatricula) {
+	        final String sql = "SELECT precio FROM Matriculas WHERE idMatricula=?";
+	        try (Connection c = db.getConnection();
+	        		PreparedStatement ps = c.prepareStatement(sql)) {
+	            ps.setInt(1, idMatricula);
+	            try (ResultSet rs = ps.executeQuery()) {
+	                if (!rs.next()) return null;
+	                return BigDecimal.valueOf(rs.getDouble("precio"));
+	            }
+	        } catch (Exception e) {
+	            throw new RuntimeException("Leyendo precio de matrícula " + idMatricula, e);
+	        }
+	    }
+
+	    
 	    private MatriculaDto map(ResultSet rs) throws SQLException {
-	        int idMatricula = rs.getInt("idMatricula");
+	        int idMatricula     = rs.getInt("idMatricula");
 	        String dniSolicitante = rs.getString("dniSolicitante");
-	        int idActividad = rs.getInt("idActividad");
-	        BigDecimal precio = rs.getBigDecimal("precio");
+	        int idActividad     = rs.getInt("idActividad");
+	        BigDecimal precio   = rs.getBigDecimal("precio");
 
-	        java.sql.Date fIni = rs.getDate("fechaIni");
-	        java.sql.Date fFin = rs.getDate("fechaFin");
+	        LocalDate fechaIni  = parseLocalDate(rs, "fechaIni");
+	        LocalDate fechaFin  = parseLocalDate(rs, "fechaFin");
 
-	        LocalDate fechaIni = null;
-	        if (fIni != null) {
-	            fechaIni = fIni.toLocalDate();
-	        }
-
-	        LocalDate fechaFin = null;
-	        if (fFin != null) {
-	            fechaFin = fFin.toLocalDate();
-	        }
-
-	        String estado = rs.getString("estado");
+	        String estado       = rs.getString("estado");
 
 	        return new MatriculaDto(idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado);
+	    }
+	    
+	    private LocalDate parseLocalDate(ResultSet rs, String col) throws SQLException {
+	        String s = rs.getString(col);          
+	        if (s == null || s.isBlank()) return null;
+	        if (s.length() >= 10) s = s.substring(0, 10); 
+	        try {
+	            return LocalDate.parse(s);         
+	        } catch (DateTimeParseException e) {
+	            return null;                        
+	        }
 	    }
 }
