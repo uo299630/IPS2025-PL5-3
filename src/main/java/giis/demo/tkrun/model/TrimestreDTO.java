@@ -1,6 +1,7 @@
 package giis.demo.tkrun.model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class TrimestreDTO {
 	private int id;
@@ -31,5 +32,14 @@ public LocalDate getFinMatPub() { return finMatPub; }
 public void setFinMatPub(LocalDate finMatPub) { this.finMatPub = finMatPub; }
 public String getEstado() { return estado; }
 public void setEstado(String estado) { this.estado = estado; }
+
+@Override
+public String toString() {
+    DateTimeFormatter F = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    String ini = getFechaIni() != null ? F.format(getFechaIni()) : "?";
+    String fin = getFechaFin() != null ? F.format(getFechaFin()) : "?";
+    return "ID " + getId() + " | " + ini + " a " + fin;
+}
+
 
 }

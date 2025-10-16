@@ -28,7 +28,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
 
     private static final long serialVersionUID = 1L;
 
-    // UI
+    
     private JPanel contentPane;
     private JComboBox<ComboItem> comboBoxTrimestres;
     private JComboBox<ComboItem> comboBoxActividades;
@@ -39,14 +39,14 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
     private JButton btnPublicar;
     private JCheckBox chckbxActividades;
 
-    // DAOs
+    
     private final TrimestreDao trimestreDao = new TrimestreDao();
     private final ActividadDao actividadDao = new ActividadDao();
+
     
-    // Estado
     private int trimestreActualId = -1;
-    private final List<ActividadDto> actividadesTrimestre = new ArrayList<ActividadDto>(); 
-    private final List<Integer> seleccionadas = new ArrayList<Integer>();                  // ids seleccionados
+    private final List<ActividadDto> actividadesTrimestre = new ArrayList<>();
+    private final List<Integer> seleccionadas = new ArrayList<>();
 
     public static void main(String[] args) {
         EventQueue.invokeLater(() -> {
@@ -61,9 +61,9 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
 
     public VentanaPublicarActividadesTrimestre() {
         setTitle("Publicar Actividades Trimestre");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 787, 465);
-        contentPane = 	new JPanel();
+        contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
         setContentPane(contentPane);
         contentPane.setLayout(null);
@@ -78,14 +78,14 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         contentPane.add(getBtnPublicar());
 
         // Eventos
-        getBtnCancelar().addActionListener(e -> iniciar());
+        getBtnCancelar().addActionListener(e -> dispose());
         getBtnPublicar().addActionListener(e -> onPublicar());
         getComboBoxTrimestres().addActionListener(e -> onTrimestreSeleccionado());
 
-        // Selección “una a una” desde el combo de actividades
+        // Selección una-a-una (cuando NO está marcado “todas”)
         getComboBoxActividades().addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                if (getChckbxActividades().isSelected()) return; // si está marcado "todas", ignorar
+                if (getChckbxActividades().isSelected()) return;
                 ComboItem it = (ComboItem) getComboBoxActividades().getSelectedItem();
                 if (it == null) return;
                 if (!seleccionadas.contains(it.getId())) {
@@ -94,30 +94,27 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
                 }
             }
         });
+
         iniciar();
-        // Estado inicial
-       
     }
 
     private void iniciar() {
-    	 iniciarEnCero();
-         cargarTrimestresEnCombo();
-	}
+        iniciarEnCero();
+        cargarTrimestresEnCombo();
+    }
 
-	// ---------- Getters UI ----------
+    // ---------- Getters UI ----------
     private JCheckBox getChckbxActividades() {
         if (chckbxActividades == null) {
             chckbxActividades = new JCheckBox("Seleccionar todas las actividades");
             chckbxActividades.setFont(new Font("Tahoma", Font.PLAIN, 14));
             chckbxActividades.setBounds(336, 30, 233, 23);
-            chckbxActividades.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    if (trimestreActualId <= 0) return;
-                    if (chckbxActividades.isSelected()) {
-                        seleccionarTodas();
-                    } else {
-                        limpiarSeleccion();
-                    }
+            chckbxActividades.addActionListener(e -> {
+                if (trimestreActualId <= 0) return;
+                if (chckbxActividades.isSelected()) {
+                    seleccionarTodas();
+                } else {
+                    limpiarSeleccion();
                 }
             });
         }
@@ -126,11 +123,12 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
 
     private JComboBox<ComboItem> getComboBoxTrimestres() {
         if (comboBoxTrimestres == null) {
-            comboBoxTrimestres = new JComboBox<ComboItem>();
+            comboBoxTrimestres = new JComboBox<>();
             comboBoxTrimestres.setBounds(113, 74, 213, 22);
         }
         return comboBoxTrimestres;
     }
+
     private JLabel getLblTrimestre() {
         if (lblTrimestre == null) {
             lblTrimestre = new JLabel("Trimestre: ");
@@ -139,6 +137,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         }
         return lblTrimestre;
     }
+
     private JLabel getLblActividades() {
         if (lblActividades == null) {
             lblActividades = new JLabel("Actividades: ");
@@ -147,13 +146,15 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         }
         return lblActividades;
     }
+
     private JComboBox<ComboItem> getComboBoxActividades() {
         if (comboBoxActividades == null) {
-            comboBoxActividades = new JComboBox<ComboItem>();
+            comboBoxActividades = new JComboBox<>();
             comboBoxActividades.setBounds(437, 74, 282, 22);
         }
         return comboBoxActividades;
     }
+
     private JTextPane getTextPaneActividades() {
         if (textPaneActividades == null) {
             textPaneActividades = new JTextPane();
@@ -162,6 +163,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         }
         return textPaneActividades;
     }
+
     private JButton getBtnCancelar() {
         if (btnCancelar == null) {
             btnCancelar = new JButton("Cancelar");
@@ -170,6 +172,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         }
         return btnCancelar;
     }
+
     private JButton getBtnPublicar() {
         if (btnPublicar == null) {
             btnPublicar = new JButton("Publicar");
@@ -179,14 +182,14 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         return btnPublicar;
     }
 
-    // ---------- Lógica ----------
+    
     private void iniciarEnCero() {
-        getComboBoxTrimestres().setModel(new DefaultComboBoxModel<ComboItem>());
+        getComboBoxTrimestres().setModel(new DefaultComboBoxModel<>());
         getComboBoxTrimestres().setSelectedIndex(-1);
-        getComboBoxActividades().setModel(new DefaultComboBoxModel<ComboItem>());
+        getComboBoxActividades().setModel(new DefaultComboBoxModel<>());
         getComboBoxActividades().setSelectedIndex(-1);
-        textPaneActividades.setText("");
-        btnPublicar.setEnabled(false);
+        getTextPaneActividades().setText("");
+        getBtnPublicar().setEnabled(false);
         trimestreActualId = -1;
         actividadesTrimestre.clear();
         seleccionadas.clear();
@@ -203,7 +206,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
                     "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        if (trimestres != null) {
+        if (trimestres != null && !trimestres.isEmpty()) {
             for (TrimestreDTO t : trimestres) {
                 String label = "ID " + t.getId();
                 LocalDate ini = t.getFechaIni();
@@ -212,13 +215,11 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
                 if (fin != null) label += " a " + fin;
                 getComboBoxTrimestres().addItem(new ComboItem(t.getId(), label));
             }
-        }
-        if (getComboBoxTrimestres().getItemCount() > 0) {
             getComboBoxTrimestres().setSelectedIndex(0);
-            btnPublicar.setEnabled(true);
+            getBtnPublicar().setEnabled(true);
             onTrimestreSeleccionado();
         } else {
-            btnPublicar.setEnabled(false);
+            getBtnPublicar().setEnabled(false);
             getComboBoxActividades().removeAllItems();
             getTextPaneActividades().setText("");
         }
@@ -227,7 +228,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
     private void onTrimestreSeleccionado() {
         ComboItem item = (ComboItem) getComboBoxTrimestres().getSelectedItem();
         if (item == null) {
-            btnPublicar.setEnabled(false);
+            getBtnPublicar().setEnabled(false);
             getComboBoxActividades().removeAllItems();
             getTextPaneActividades().setText("");
             trimestreActualId = -1;
@@ -235,7 +236,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
             seleccionadas.clear();
             return;
         }
-        btnPublicar.setEnabled(true);
+        getBtnPublicar().setEnabled(true);
         trimestreActualId = item.getId();
         cargarActividadesDeTrimestre(trimestreActualId);
         if (getChckbxActividades().isSelected()) {
@@ -258,7 +259,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         actividadesTrimestre.clear();
         getComboBoxActividades().removeAllItems();
 
-        if (acts != null) {
+        if (acts != null && !acts.isEmpty()) {
             actividadesTrimestre.addAll(acts);
             for (ActividadDto a : acts) {
                 String etiqueta = a.getNombre();
@@ -271,12 +272,11 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
                 }
                 getComboBoxActividades().addItem(new ComboItem(a.getIdActividad(), etiqueta));
             }
-        }
-
-        if (acts == null) {
+        } else {
             getTextPaneActividades().setText("");
-            JOptionPane.showMessageDialog(this, "No hay actividades activas para este trimestre. " + idTrimestre,
-                    "Información", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                "No hay actividades activas para el trimestre " + idTrimestre + ".",
+                "Información", JOptionPane.INFORMATION_MESSAGE);
         }
     }
 
@@ -329,33 +329,51 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
             return;
         }
 
-        List<ActividadDto> aPublicar = new ArrayList<ActividadDto>();
+        List<ActividadDto> aPublicar = new ArrayList<>();
         if (getChckbxActividades().isSelected()) {
             aPublicar.addAll(actividadesTrimestre);
         } else {
             for (Integer id : seleccionadas) {
                 ActividadDto a = getActividadById(id);
                 if (a != null) aPublicar.add(a);
-                
             }
         }
 
+        if (aPublicar.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No hay actividades seleccionadas.", "Aviso",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         int n = aPublicar.size();
-        actividadDao.guardarEnBaseDeDatos(aPublicar);
-       
-        
-        // Refrescar listado en panel (por si cambió algo)
+        try {
+            
+            actividadDao.guardarEnBaseDeDatos(aPublicar);
+        } catch (RuntimeException ex) {
+            JOptionPane.showMessageDialog(this,
+                "Error al publicar: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Refrescar listado
         renderSeleccionadas();
         JOptionPane.showMessageDialog(this, "Oferta publicada: " + n + " actividad(es).",
                 "Éxito", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    // Item para combos (id + etiqueta visible)
+    // ------- Item para combos (id + etiqueta) -------
     private static class ComboItem {
         private final int id;
         private final String label;
-        public ComboItem(int id, String label) { this.id = id; this.label = label; }
-        public int getId() { return id; }
+
+        ComboItem(int id, String label) {
+            this.id = id;
+            this.label = label;
+        }
+
+        int getId() { return id; }
+
+        @Override
         public String toString() { return label; }
     }
 }

@@ -4,8 +4,6 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.SolicitanteDto;
-import giis.demo.tkrun.service.SolicitanteService;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;

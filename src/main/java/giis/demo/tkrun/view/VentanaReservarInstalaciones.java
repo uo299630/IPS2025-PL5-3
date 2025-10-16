@@ -38,7 +38,7 @@ public class VentanaReservarInstalaciones extends JFrame {
 
     public VentanaReservarInstalaciones() {
         setTitle("Reservar Instalaciones");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(420, 520);
         setLocationRelativeTo(null);
 

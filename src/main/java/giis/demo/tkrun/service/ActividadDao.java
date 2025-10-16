@@ -1,5 +1,6 @@
 package giis.demo.tkrun.service;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -20,9 +21,9 @@ public class ActividadDao {
 	public List<ActividadDto> listarOfertaTrimestre(int idTrimestre) {
 		String sql = "SELECT a.idActividad, a.nombre, a.plazasMin, a.plazasMax, "
 				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, "
-				+ "       a.duracion, a.dias, a.responsable, a.anulada, a.estado, a.idTrimestre "
+				+ "       a.duracion, a.dias, a.responsable, a.anulada, a.estado, a.idTrimestre, a.precio "
 				+ "FROM Actividades a " + "WHERE a.idTrimestre = ? " + "  AND a.anulada = 0 "
-				+ "  AND a.estado = 'inactivo' " + "ORDER BY a.fechaIni, a.nombre";
+				+ "  AND a.estado = 'activo' " + "ORDER BY a.fechaIni, a.nombre";
 
 		List<ActividadDto> out = new ArrayList<ActividadDto>();
 		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -43,7 +44,7 @@ public class ActividadDao {
 	public ActividadDto findById(int idActividad) {
 		String sql = "SELECT a.idActividad, a.nombre, a.plazasMin, a.plazasMax, "
 				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, a.duracion, a.dias, "
-				+ "       a.responsable, a.anulada, a.estado, a.idTrimestre " + "FROM Actividades a "
+				+ "       a.responsable, a.anulada, a.estado, a.idTrimestre, a.precio " + "FROM Actividades a "
 				+ "WHERE a.idActividad = ? " + "  AND a.anulada = 0 " + "  AND a.estado = 'activo' " + "LIMIT 1";
 		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
 			ps.setInt(1, idActividad);
@@ -73,7 +74,7 @@ public class ActividadDao {
 
 	// Añada esto dentro de ActividadDao
 
-	private ActividadDto mapActividad(ResultSet rs) {
+	protected static ActividadDto mapActividad(ResultSet rs) {
 		try {
 			int idActividad = rs.getInt("idActividad");
 			String nombre = rs.getString("nombre");
@@ -93,9 +94,10 @@ public class ActividadDao {
 			boolean anulada = rs.getInt("anulada") == 1;
 			String estado = rs.getString("estado");
 			int idTrimestre = rs.getInt("idTrimestre");
+			BigDecimal precio = rs.getBigDecimal("precio");
 
 			return new ActividadDto(idActividad, nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores,
-					duracion, dias, responsable, anulada, estado, idTrimestre);
+					duracion, dias, responsable, anulada, estado, idTrimestre, precio);
 		} catch (SQLException e) {
 			throw new RuntimeException("mapActividad(): " + e.getMessage(), e);
 		} catch (java.time.format.DateTimeParseException e) {
@@ -213,6 +215,7 @@ public class ActividadDao {
 
         return lista.toArray(new String[0]);
     }
+	
 
 }
 

@@ -59,7 +59,7 @@ public class VentanaAnularMatricula extends JFrame {
 
     public VentanaAnularMatricula() {
         setTitle("Anular matrícula");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 636, 320);
 
         contentPane = new JPanel();

@@ -1,7 +1,6 @@
 
 package giis.demo.tkrun.service;
 
-import java.sql.*;
 import java.time.LocalDate;
 import giis.demo.tkrun.model.TrimestreDTO;
 import giis.demo.util.Database;
