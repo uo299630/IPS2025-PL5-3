@@ -13,6 +13,7 @@ public class SolicitanteService {
 	
 	private List<ActividadDto> actividades;
 	private List<TrimestreDTO> trimestres;
+	private String idSolicitante;
 	 private HorarioService hs = new HorarioService();
 	 private MatriculaService ms = new MatriculaService();
 	 private String[] diasSemana= {"Lunes","Martes","Miercoles","Jueves","Viernes","Sábados"};
@@ -43,9 +44,11 @@ public class SolicitanteService {
 					}else {
 						sb.append(format);
 					}
-					
-					sb.append(a.getFechaIni()).append(" - ").append(a.getFechaFin()).
-					append("  ").append(a.getNombre()).append("   Monitor: ").append(a.getDniMonitores()).
+					;
+					sb.append(a.getNombre()).
+					append(",Id: ").append(a.getIdActividad()).append(",Fecha: ").
+					append(a.getFechaIni()).append(" - ").append(a.getFechaFin()).
+					append("   Monitor: ").append(a.getDniMonitores()).
 					append("\n");
 				}
 			}
@@ -67,6 +70,18 @@ public class SolicitanteService {
 
 	public void setAllTrimestres() {
 		trimestres = hs.getTodosTrimestres();
+	}
+	
+	public void setSolicitante(String idSolicitante) {
+		this.idSolicitante = idSolicitante;
+	}
+
+	public String matricular(int idActividad) {
+		return ms.matricular(idSolicitante, idActividad);
+	}
+
+	public void pagarMatricula(int idActividad) {
+		ms.pagarMatricula(idSolicitante, idActividad);
 	}
 
 }

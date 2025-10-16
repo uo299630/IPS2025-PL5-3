@@ -38,7 +38,7 @@ public class VentanaSolicitanteOpciones extends JFrame {
         btnVerHorario.setFont(new Font("Tahoma", Font.PLAIN, 16));
         btnVerHorario.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new VentanaSolicitanteHorarios().setVisible(true);
+                new VentanaSolicitanteHorarios(solicitante).setVisible(true);
             }
         });
         contentPane.add(btnVerHorario);

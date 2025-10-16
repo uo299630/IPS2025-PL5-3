@@ -133,6 +133,7 @@ public class VentanaSolicitante extends JFrame {
                     "Acceso concedido", JOptionPane.INFORMATION_MESSAGE);
 			
 			new VentanaSolicitanteOpciones(solicitante).setVisible(true);
+			
 		}
 		else {
 			JOptionPane.showMessageDialog(this, "El DNI introducido no está registrado o está inactivo.", "Acceso denegado", JOptionPane.ERROR_MESSAGE);

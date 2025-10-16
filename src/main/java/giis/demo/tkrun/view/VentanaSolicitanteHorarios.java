@@ -2,6 +2,9 @@ package giis.demo.tkrun.view;
 
 import javax.swing.*;
 
+import com.sun.org.apache.xalan.internal.xsltc.compiler.Parser;
+
+import giis.demo.tkrun.model.SolicitanteDto;
 import giis.demo.tkrun.service.SolicitanteService;
 
 import java.awt.*;
@@ -22,21 +25,27 @@ public class VentanaSolicitanteHorarios extends JFrame {
     private JScrollPane scrollPane;
     private JTextArea txtAreaActividades;
     private SolicitanteService ss;
+    private JLabel lbMatricular;
+    private JTextField txtId;
+    private JButton btMatricular;
+    private SolicitanteDto solicitante;
 
-    public VentanaSolicitanteHorarios() {
+    public VentanaSolicitanteHorarios(SolicitanteDto solicitante) {
+    	this.solicitante= solicitante;
     	ss = new SolicitanteService();
+    	ss.setSolicitante(solicitante.getDniSolicitantes());
         setTitle("Panel de Administración");
-        setSize(700, 492);
+        setSize(800, 577);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JPanel panel = new JPanel();
 
         JLabel lblTitulo = new JLabel("Menú Solicitante", SwingConstants.CENTER);
-        lblTitulo.setBounds(100, 0, 520, 103);
+        lblTitulo.setBounds(130, 0, 520, 103);
         lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 16));
         JButton btnSalir = new JButton("Cerrar sesión");
-        btnSalir.setBounds(27, 369, 226, 76);
+        btnSalir.setBounds(27, 471, 189, 59);
 
         btnSalir.addActionListener(e -> dispose());
         panel.setLayout(null);
@@ -51,17 +60,20 @@ public class VentanaSolicitanteHorarios extends JFrame {
         panel.add(getRdButtonTrimestre2());
         panel.add(getRdButtonTrimestre3());
         panel.add(getScrollPane());
+        panel.add(getLbMatricular());
+        panel.add(getTxtId());
+        panel.add(getBtMatricular());
     }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new VentanaSolicitanteHorarios().setVisible(true));
-    }
+//    public static void main(String[] args) {
+//        SwingUtilities.invokeLater(() -> new VentanaSolicitanteHorarios().setVisible(true));
+//    }
 	private JLabel getLbHorario() {
 		if (lbHorario == null) {
 			lbHorario = new JLabel("Horario semanal de actividades deportivas:");
 			lbHorario.setFont(new Font("Tahoma", Font.PLAIN, 14));
 			lbHorario.setHorizontalAlignment(SwingConstants.CENTER);
-			lbHorario.setBounds(197, 80, 333, 33);
+			lbHorario.setBounds(238, 79, 333, 33);
 		}
 		return lbHorario;
 	}
@@ -121,7 +133,7 @@ public class VentanaSolicitanteHorarios extends JFrame {
 	private JScrollPane getScrollPane() {
 		if (scrollPane == null) {
 			scrollPane = new JScrollPane();
-			scrollPane.setBounds(27, 173, 649, 192);
+			scrollPane.setBounds(27, 173, 749, 192);
 			scrollPane.setViewportView(getTxtAreaActividades());
 		}
 		return scrollPane;
@@ -133,5 +145,68 @@ public class VentanaSolicitanteHorarios extends JFrame {
 			txtAreaActividades.setEditable(false);
 		}
 		return txtAreaActividades;
+	}
+	private JLabel getLbMatricular() {
+		if (lbMatricular == null) {
+			lbMatricular = new JLabel("Escriba el Id de la actividad que quiera matricularse:");
+			lbMatricular.setHorizontalAlignment(SwingConstants.RIGHT);
+			lbMatricular.setBounds(27, 388, 253, 22);
+		}
+		return lbMatricular;
+	}
+	private JTextField getTxtId() {
+		if (txtId == null) {
+			txtId = new JTextField();
+			txtId.setBounds(290, 388, 96, 28);
+			txtId.setColumns(10);
+		}
+		return txtId;
+	}
+	private JButton getBtMatricular() {
+		if (btMatricular == null) {
+			btMatricular = new JButton("Matricular");
+			btMatricular.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					matricular();
+				}
+			});
+			btMatricular.setForeground(new Color(0, 128, 64));
+			btMatricular.setBounds(396, 389, 96, 27);
+		}
+		return btMatricular;
+	}
+
+	protected void matricular() {
+		String sid = (getTxtId().getText());
+		
+		if(sid.isBlank() || sid.isEmpty()) {
+			JOptionPane.showMessageDialog(null, "Rellene el id por favor");
+		}else {
+			int id = Integer.parseInt(sid) ;
+			String respuesta = ss.matricular(id);
+			if(respuesta.equals("no_activo")) {
+				JOptionPane.showMessageDialog(null, "Esta actividad no esta disponible");
+			}
+			else if(respuesta.equals("matriculado")){
+				JOptionPane.showMessageDialog(null, "Usted ya esta matriculado de esta actividad");
+			}else if(respuesta.equals("lleno")) {
+				JOptionPane.showMessageDialog(null, "La actividad esta llena");
+			}else if(respuesta.equals("fuera_plazo")) {
+				JOptionPane.showMessageDialog(null, "Ya termino el plazo para apuntarse a la actividad");
+			}else {
+				String[] opciones = {"Pagar", "Cancelar"};
+				int opcion = JOptionPane.showOptionDialog(null, "Realice el pago para confirmar la matrícula", "Confirmar pago"
+						,  JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE, null, 
+						opciones, opciones[0]);
+				
+				 if (opcion == 0) {
+					 	ss.pagarMatricula(id);
+				        System.out.println("Usuario ha confirmado el pago");
+				    } else {
+				        System.out.println("Usuario canceló el pago");
+				    }
+			}
+		}
+		
 	}
 }

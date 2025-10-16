@@ -75,6 +75,7 @@ CREATE TABLE Actividades (
     anulada INTEGER CHECK (anulada IN (0,1)) DEFAULT 0,
     estado TEXT CHECK (estado IN ('activo','borrado','plazo_libre','inactivo')) NOT NULL DEFAULT 'inactivo',
     idTrimestre INTEGER NOT NULL,
+    precio REAL NOT NULL,
     FOREIGN KEY (dniMonitores) REFERENCES Monitores(dniMonitores),
     FOREIGN KEY (idTrimestre) REFERENCES Trimestre(idTrimestre)
 );

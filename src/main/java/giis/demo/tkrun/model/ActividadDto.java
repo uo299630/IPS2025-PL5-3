@@ -1,6 +1,7 @@
 
 package giis.demo.tkrun.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class ActividadDto {
@@ -25,13 +26,14 @@ public class ActividadDto {
     private boolean anulada;        // 0/1 en BD → boolean en DTO
     private String estado;          // 'activo'/'borrado'
     private int idTrimestre;        // NOT NULL
+    private BigDecimal precio;
 
     public ActividadDto() { }
 
     public ActividadDto(int idActividad, String nombre, int plazasMin, int plazasMax,
                         LocalDate fechaIni, LocalDate fechaFin,
                         String tipo, String dniMonitores, String duracion, String dias,
-                        String responsable, boolean anulada, String estado, int idTrimestre) {
+                        String responsable, boolean anulada, String estado, int idTrimestre, BigDecimal precio) {
         this.idActividad = idActividad;
         this.nombre = nombre;
         this.plazasMin = plazasMin;
@@ -46,6 +48,7 @@ public class ActividadDto {
         this.anulada = anulada;
         this.estado = estado;
         this.idTrimestre = idTrimestre;
+        this.precio = precio;
     }
 
     public int getIdActividad() { return idActividad; }
@@ -89,6 +92,9 @@ public class ActividadDto {
 
     public int getIdTrimestre() { return idTrimestre; }
     public void setIdTrimestre(int idTrimestre) { this.idTrimestre = idTrimestre; }
+    
+    public BigDecimal getPrecio() { return precio; }
+    public void setPrecio(BigDecimal precio) { this.precio = precio; }
 
 }
 
