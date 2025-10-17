@@ -1,12 +1,29 @@
-package giis.demo.tkrun;
+package giis.demo.tkrun.view;
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableModel;
+
+import giis.demo.tkrun.model.TrimestreDTO;
+import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.TrimestreDao;
 
 /**
  * Ventana para configurar un trimestre con todas las fechas.
@@ -22,7 +39,6 @@ public class VentanaPlanificarTrimestre extends JFrame {
     private ActividadDao adao = new ActividadDao();
     private JTable tablaTrimestres;
     private DefaultTableModel modeloTabla;
-    //private int trimestreSeleccionado = -1;
 
     public VentanaPlanificarTrimestre() {
         setTitle("Configurar Trimestre");
@@ -86,18 +102,6 @@ public class VentanaPlanificarTrimestre extends JFrame {
         tablaTrimestres = new JTable(modeloTabla);
         tablaTrimestres.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
-
-
-//        tablaTrimestres.addMouseListener(new MouseAdapter() {
-//            public void mouseClicked(MouseEvent e) {
-//                int fila = tablaTrimestres.getSelectedRow();
-//                if (fila != -1) {
-//                    trimestreSeleccionado = (int) modeloTabla.getValueAt(fila, 0);
-//                    cargarTrimestreEnFormulario(trimestreSeleccionado);
-//                }
-//            }
-//        });
-
         JScrollPane scrollTabla = new JScrollPane(tablaTrimestres);
         scrollTabla.setBorder(BorderFactory.createTitledBorder("Trimestres existentes"));
 
@@ -111,19 +115,19 @@ public class VentanaPlanificarTrimestre extends JFrame {
         // === PANEL BOTONES (ABAJO) ===
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
         JButton btnGuardar = new JButton("Guardar trimestre");
-//        JButton btnActualizar = new JButton("Actualizar trimestre");
+
         JButton btnNuevo = new JButton("Nuevo trimestre");
         JButton btnAbrirPlazo = new JButton("Abrir plazo libre");
 
         panelBotones.add(btnGuardar);
-//        panelBotones.add(btnActualizar);
+
         panelBotones.add(btnNuevo);
         panelBotones.add(btnAbrirPlazo);
         add(panelBotones, BorderLayout.SOUTH);
 
         // === ACCIONES ===
         btnGuardar.addActionListener(e -> guardarTrimestre());
-//        btnActualizar.addActionListener(e -> actualizarTrimestre());
+
         btnNuevo.addActionListener(e -> limpiarFormulario());
         btnAbrirPlazo.addActionListener(e -> abrirPlazoLibre());
 
@@ -195,7 +199,7 @@ public class VentanaPlanificarTrimestre extends JFrame {
             
             if (actividades.isEmpty()) {
                 modeloTabla.addRow(new Object[]{
-                    t.getId(), t.getFechaIni(), t.getFechaFin(), t.getEstado(), "Sin actividades"
+                    t.getId(), t.getFechaIni(), t.getFechaFin(), "inactivo", "Sin actividades"
                 });
             } else {
                 for (Integer idActividad : actividades) {
@@ -206,50 +210,7 @@ public class VentanaPlanificarTrimestre extends JFrame {
             }
         }
     }
-
-//    private void cargarTrimestreEnFormulario(int id) {
-//        for (TrimestreDTO t : dao.getAllTrimestres()) {
-//            if (t.getId() == id) {
-//                txtFechaIni.setText(t.getFechaIni() != null ? t.getFechaIni().toString() : "");
-//                txtFechaFin.setText(t.getFechaFin() != null ? t.getFechaFin().toString() : "");
-//                txtIniMatUni.setText(t.getIniMatUni() != null ? t.getIniMatUni().toString() : "");
-//                txtFinMatUni.setText(t.getFinMatUni() != null ? t.getFinMatUni().toString() : "");
-//                txtIniMatFam.setText(t.getIniMatFam() != null ? t.getIniMatFam().toString() : "");
-//                txtFinMatFam.setText(t.getFinMatFam() != null ? t.getFinMatFam().toString() : "");
-//                txtIniMatPub.setText(t.getIniMatPub() != null ? t.getIniMatPub().toString() : "");
-//                txtFinMatPub.setText(t.getFinMatPub() != null ? t.getFinMatPub().toString() : "");
-//                break;
-//            }
-//        }
-//    }
-
-//    private void actualizarTrimestre() {
-//        if (trimestreSeleccionado == -1) {
-//            JOptionPane.showMessageDialog(this, "Seleccione un trimestre primero.");
-//            return;
-//        }
-//        try {
-//            TrimestreDTO t = new TrimestreDTO();
-//            t.setId(trimestreSeleccionado);
-//            t.setFechaIni(LocalDate.parse(txtFechaIni.getText().trim()));
-//            t.setFechaFin(LocalDate.parse(txtFechaFin.getText().trim()));
-//            t.setIniMatUni(LocalDate.parse(txtIniMatUni.getText().trim()));
-//            t.setFinMatUni(LocalDate.parse(txtFinMatUni.getText().trim()));
-//            t.setIniMatFam(LocalDate.parse(txtIniMatFam.getText().trim()));
-//            t.setFinMatFam(LocalDate.parse(txtFinMatFam.getText().trim()));
-//            t.setIniMatPub(LocalDate.parse(txtIniMatPub.getText().trim()));
-//            t.setFinMatPub(LocalDate.parse(txtFinMatPub.getText().trim()));
-//            
-//            //Mirar como hacer para que consiga el estado actual
-//            t.setEstado(dao.getEstado(trimestreSeleccionado));
-//
-//            dao.updateTrimestre(t);
-//            JOptionPane.showMessageDialog(this, "Trimestre actualizado correctamente.");
-//            cargarTrimestresEnTabla();
-//        } catch (Exception ex) {
-//            JOptionPane.showMessageDialog(this, "Error al actualizar trimestre: " + ex.getMessage());
-//        }
-//    }
+    
     private void limpiarFormulario() {
         txtFechaIni.setText("");
         txtFechaFin.setText("");
