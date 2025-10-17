@@ -126,7 +126,7 @@ public class VentanaSolicitante extends JFrame {
 			return;
 		}
 		
-		SolicitanteDto solicitante = new SolicitanteDto(dni, dni, dni, rootPaneCheckingEnabled, dni); //sD.findByDni(dni);
+		SolicitanteDto solicitante =sD.findByDni(dni); //new SolicitanteDto(dni, dni, dni, rootPaneCheckingEnabled, dni); //;
 		if(solicitante!=null) {
 			JOptionPane.showMessageDialog(this,
                     "Bienvenido/a, " + solicitante.getNombre() + " " + solicitante.getApellido(),

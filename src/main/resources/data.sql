@@ -19,7 +19,7 @@ DELETE FROM Trimestre;
 INSERT INTO Trimestre (fechaIni, fechaFin, numeroActividades, estado) VALUES
 ('2025-01-10', '2025-03-31', 3, 'activo'),
 ('2025-04-01', '2025-06-30', 2, 'activo'),
-('2025-10-01', '2025-12-30', 1, 'activo');
+('2025-10-01', '2025-12-30', 3, 'activo');
 
 DELETE FROM Actividades;
 INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio) VALUES
@@ -28,7 +28,9 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 ('Natacion', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', '1h30m', 'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2, 70.00),
 ('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 65.00),
 ('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 55.00),
-('Futbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 75.00);
+('Caminata por montaña p2', 1, 10, '2025-10-26', '2025-12-25', 'Aire libre', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00),
+('Caminata por montaña p3', 1, 10, '2025-10-27', '2025-12-25', 'Aire libre', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00),
+('Futbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', '1h30m', 'Martes', 'Miguel Sánchez', 0, 'activo', 3, 75.00);
 
 DELETE FROM ListaEspera;
 INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES

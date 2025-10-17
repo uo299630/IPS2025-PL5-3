@@ -26,11 +26,14 @@ public class MatriculaService {
 			return "lleno";
 		}
 		LocalDate finPlazo;
+		System.out.print(act.getTipo());
 		if(act.getTipo().equals("Aire libre")){
+			
 			finPlazo = act.getFechaIni().minusDays(10);
 		}else {
 			finPlazo = act.getFechaFin();
 		}
+		System.out.print(finPlazo);
 		if (hoy.isAfter(finPlazo)) {
 			return "fuera_plazo";
 		}

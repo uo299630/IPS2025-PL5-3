@@ -29,6 +29,8 @@ public class VentanaSolicitanteHorarios extends JFrame {
     private JTextField txtId;
     private JButton btMatricular;
     private SolicitanteDto solicitante;
+    private JLabel lbIDSolicitante;
+    private JLabel lbIDSolicitante2;
 
     public VentanaSolicitanteHorarios(SolicitanteDto solicitante) {
     	this.solicitante= solicitante;
@@ -63,6 +65,8 @@ public class VentanaSolicitanteHorarios extends JFrame {
         panel.add(getLbMatricular());
         panel.add(getTxtId());
         panel.add(getBtMatricular());
+        panel.add(getLbIDSolicitante());
+        panel.add(getLbIDSolicitante2());
     }
 
 //    public static void main(String[] args) {
@@ -150,14 +154,14 @@ public class VentanaSolicitanteHorarios extends JFrame {
 		if (lbMatricular == null) {
 			lbMatricular = new JLabel("Escriba el Id de la actividad que quiera matricularse:");
 			lbMatricular.setHorizontalAlignment(SwingConstants.RIGHT);
-			lbMatricular.setBounds(27, 388, 253, 22);
+			lbMatricular.setBounds(27, 388, 332, 22);
 		}
 		return lbMatricular;
 	}
 	private JTextField getTxtId() {
 		if (txtId == null) {
 			txtId = new JTextField();
-			txtId.setBounds(290, 388, 96, 28);
+			txtId.setBounds(369, 388, 96, 28);
 			txtId.setColumns(10);
 		}
 		return txtId;
@@ -171,7 +175,7 @@ public class VentanaSolicitanteHorarios extends JFrame {
 				}
 			});
 			btMatricular.setForeground(new Color(0, 128, 64));
-			btMatricular.setBounds(396, 389, 96, 27);
+			btMatricular.setBounds(475, 389, 96, 27);
 		}
 		return btMatricular;
 	}
@@ -201,12 +205,31 @@ public class VentanaSolicitanteHorarios extends JFrame {
 				
 				 if (opcion == 0) {
 					 	ss.pagarMatricula(id);
+					 	JOptionPane.showMessageDialog(null, "Matricula realizada con exito, gracias");
 				        System.out.println("Usuario ha confirmado el pago");
 				    } else {
+				    	JOptionPane.showMessageDialog(null, "Proceso cancelado");
 				        System.out.println("Usuario canceló el pago");
 				    }
 			}
 		}
+		getTxtId().setText("");
 		
+	}
+	private JLabel getLbIDSolicitante() {
+		if (lbIDSolicitante == null) {
+			lbIDSolicitante = new JLabel("Id Solicitante: ");
+			lbIDSolicitante.setFont(new Font("Tahoma", Font.PLAIN, 16));
+			lbIDSolicitante.setBounds(457, 120, 133, 28);
+		}
+		return lbIDSolicitante;
+	}
+	private JLabel getLbIDSolicitante2() {
+		if (lbIDSolicitante2 == null) {
+			lbIDSolicitante2 = new JLabel(solicitante.getDniSolicitantes());
+			lbIDSolicitante2.setFont(new Font("Tahoma", Font.PLAIN, 16));
+			lbIDSolicitante2.setBounds(561, 120, 133, 28);
+		}
+		return lbIDSolicitante2;
 	}
 }
