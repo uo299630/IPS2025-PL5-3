@@ -67,7 +67,7 @@ CREATE TABLE Actividades (
     fechaFin DATE NOT NULL,
     tipo TEXT,
     dniMonitores TEXT NOT NULL,
-    duracion TEXT,
+    duracion INTEGER NOT NULL,
     dias TEXT,
     responsable TEXT,
     anulada INTEGER CHECK (anulada IN (0,1)) DEFAULT 0,
@@ -85,6 +85,7 @@ CREATE TABLE Matriculas (
     fechaIni DATE NOT NULL,
     fechaFin DATE NOT NULL,
     estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo',
+    estadoActSolicitante TEXT CHECK (estadoActSolicitante IN ('matriculada', 'anulada', 'admitida')) NOT NULL DEFAULT 'matriculada',
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes),
     FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
 );

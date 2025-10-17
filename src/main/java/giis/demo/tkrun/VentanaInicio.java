@@ -27,9 +27,10 @@ public class VentanaInicio extends JFrame {
         JButton btnAdmin = new JButton("Entrar como administrador");
 
         // Por ahora, solo el administrador tiene funcionalidad
-        btnSolicitante.addActionListener(e ->
-            JOptionPane.showMessageDialog(this, "Funcionalidad aún no implementada.", "Aviso",
-                    JOptionPane.INFORMATION_MESSAGE)
+        btnSolicitante.addActionListener(e ->{
+        	VentanaSolicitante vS = new VentanaSolicitante();
+        	vS.setVisible(true);
+        }
         );
 
         btnMonitor.addActionListener(e ->
