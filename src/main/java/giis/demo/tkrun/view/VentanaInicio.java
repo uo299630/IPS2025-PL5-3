@@ -33,10 +33,10 @@ public class VentanaInicio extends JFrame {
         	ventanasoli.setVisible(true);
         });
 
-        btnMonitor.addActionListener(e ->
-            JOptionPane.showMessageDialog(this, "Funcionalidad aún no implementada.", "Aviso",
-                    JOptionPane.INFORMATION_MESSAGE)
-        );
+        btnMonitor.addActionListener(e -> {
+        	VentanaMonitor ventanaMonitor = new VentanaMonitor();
+        	ventanaMonitor.setVisible(true);
+        });
 
         btnAdmin.addActionListener(e -> {
             VentanaAdministrador ventanaAdmin = new VentanaAdministrador();

@@ -13,7 +13,7 @@ INSERT INTO Administradores (dniAdministradores, estado) VALUES
 DELETE FROM Monitores;
 INSERT INTO Monitores (dniMonitores, nombre, apellido, actividadesQueImparte, estado) VALUES
 ('77777777G', 'Ana', 'Rodríguez', 'Yoga, Pilates', 'activo'),
-('88888888H', 'Miguel', 'Sánchez', 'Fútbol, Baloncesto', 'activo');
+('88888888H', 'Miguel', 'Sánchez', 'Natación, Baloncesto, Tenis', 'activo');
 
 DELETE FROM Trimestre;
 INSERT INTO Trimestre (fechaIni, fechaFin, numeroActividades, estado) VALUES
@@ -66,7 +66,7 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('11111112M', 2, 60.00, '2025-01-21', '2025-03-25', 'activo', 'matriculada'),
 ('12121212N', 2, 60.00, '2025-01-22', '2025-03-25', 'activo', 'matriculada'),
 
--- Actividad 3: Fútbol infantil
+-- Actividad 3: Natación infantil
 ('66666666F', 3, 45.00, '2025-04-05', '2025-06-20', 'activo', 'matriculada'),
 ('77777777I', 3, 45.00, '2025-04-06', '2025-06-20', 'activo', 'matriculada'),
 ('88888888J', 3, 45.00, '2025-04-07', '2025-06-20', 'activo', 'matriculada'),

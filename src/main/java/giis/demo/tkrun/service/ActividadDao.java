@@ -11,6 +11,8 @@ import java.util.List;
 
 import giis.demo.tkrun.model.ActividadDisplayDto;
 import giis.demo.tkrun.model.ActividadDto;
+import giis.demo.tkrun.model.MatriculaDisplayDto;
+import giis.demo.tkrun.model.SolicitanteDto;
 import giis.demo.util.Database;
 
 public class ActividadDao {
@@ -296,6 +298,49 @@ public class ActividadDao {
 
         return lista.toArray(new String[0]);
     }
-
+	
+	public List<ActividadDto> getActividadesMonitor(String dniMonitor) {
+		List<ActividadDto> lista = new ArrayList<>();
+		
+		String sql = "SELECT * from Actividades WHERE dniMonitores = ? AND estado = 'activo'";
+		try (Connection cn = db.getConnection(); 
+				 PreparedStatement ps = cn.prepareStatement(sql)) {
+				ps.setString(1, dniMonitor);
+				try(ResultSet rs = ps.executeQuery()){
+					while(rs.next()) {
+						lista.add(mapActividad(rs));
+					}
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return lista;
+	}
+	
+	public List<MatriculaDisplayDto> getMatriculadosPorActividad(int idActividad){
+		List<MatriculaDisplayDto> lista = new ArrayList<>();
+		SolicitanteDao sD = new SolicitanteDao();
+		
+		String sql = "SELECT s.*, m.estadoActSolicitante "
+				+ "FROM Matriculas m "
+				+ "JOIN Solicitantes s ON s.dniSolicitantes = m.dniSolicitante "
+				+ "WHERE m.idActividad = ? AND m.estado = 'activo'";
+		
+		try (Connection cn = db.getConnection(); 
+				 PreparedStatement ps = cn.prepareStatement(sql)) {
+				ps.setInt(1, idActividad);
+				try(ResultSet rs = ps.executeQuery()){
+					while(rs.next()) {
+						SolicitanteDto solicitante = sD.mapSolicitante(rs);
+		                String estadoActSolicitante = rs.getString("estadoActSolicitante");
+		                
+						lista.add(new MatriculaDisplayDto(solicitante, estadoActSolicitante));
+					}
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return lista;
+	}
 }
 
