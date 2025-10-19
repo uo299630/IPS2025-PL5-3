@@ -27,6 +27,27 @@ public class ActividadDao {
 				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, "
 				+ "       a.duracion, a.dias, a.responsable, a.anulada, a.estado, a.idTrimestre, a.precio "
 				+ "FROM Actividades a " + "WHERE a.idTrimestre = ? " + "  AND a.anulada = 0 "
+				+ "  AND a.estado = 'inactivo' " + "ORDER BY a.fechaIni, a.nombre";
+
+		List<ActividadDto> out = new ArrayList<ActividadDto>();
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setInt(1, idTrimestre);
+			try (ResultSet rs = ps.executeQuery()) {
+				while (rs.next()) {
+					out.add(mapActividad(rs));
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("listarOfertaTrimestre(" + idTrimestre + "): " + e.getMessage(), e);
+		}
+		return out;
+	}
+	
+	public List<ActividadDto> listarActividadesTrimestre(int idTrimestre) {
+		String sql = "SELECT a.idActividad, a.nombre, a.plazasMin, a.plazasMax, "
+				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, "
+				+ "       a.duracion, a.dias, a.responsable, a.anulada, a.estado, a.idTrimestre, a.precio "
+				+ "FROM Actividades a " + "WHERE a.idTrimestre = ? " + "  AND a.anulada = 0 "
 				+ "  AND a.estado = 'activo' " + "ORDER BY a.fechaIni, a.nombre";
 
 		List<ActividadDto> out = new ArrayList<ActividadDto>();

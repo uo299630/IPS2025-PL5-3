@@ -11,7 +11,7 @@ public class HorarioService {
 	private TrimestreDao tdao = new TrimestreDao();
 
     public List<ActividadDto> getActividadesPorTrimestre(int trimestre) {
-        return adao.listarOfertaTrimestre(trimestre);
+        return adao.listarActividadesTrimestre(trimestre);
     }
     
     public List<TrimestreDTO> getTodosTrimestres() {
