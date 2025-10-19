@@ -2,7 +2,6 @@ package giis.demo.tkrun.service;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -256,29 +255,6 @@ public class MatriculaDao {
 	        }
 	    }
 	    
-	    public void mostrarMatriculas() {
-	        String sql = "SELECT idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado FROM Matriculas";
-
-	        try (Connection c = db.getConnection();
-	             PreparedStatement ps = c.prepareStatement(sql);
-	             ResultSet rs = ps.executeQuery()) {
-
-	            System.out.println("\n=== LISTADO DE MATRICULAS ===");
-	            while (rs.next()) {
-	                System.out.printf("ID: %d | Solicitante: %s | Actividad: %d | Precio: %s | Estado: %s | Inicio: %s | Fin: %s%n",
-	                        rs.getInt("idMatricula"),
-	                        rs.getString("dniSolicitante"),
-	                        rs.getInt("idActividad"),
-	                        rs.getBigDecimal("precio"),
-	                        rs.getString("estado"),
-	                        rs.getString("fechaIni"),
-	                        rs.getString("fechaFin"));
-	            }
-	            System.out.println("==============================\n");
-
-	        } catch (SQLException e) {
-	            throw new RuntimeException("Error mostrando matrículas", e);
-	        }
-	    }
+	    
 
 }

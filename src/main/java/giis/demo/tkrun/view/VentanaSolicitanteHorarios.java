@@ -2,7 +2,6 @@ package giis.demo.tkrun.view;
 
 import javax.swing.*;
 
-import com.sun.org.apache.xalan.internal.xsltc.compiler.Parser;
 
 import giis.demo.tkrun.model.SolicitanteDto;
 import giis.demo.tkrun.service.SolicitanteService;
@@ -206,10 +205,8 @@ public class VentanaSolicitanteHorarios extends JFrame {
 				 if (opcion == 0) {
 					 	ss.pagarMatricula(id);
 					 	JOptionPane.showMessageDialog(null, "Matricula realizada con exito, gracias");
-				        System.out.println("Usuario ha confirmado el pago");
 				    } else {
 				    	JOptionPane.showMessageDialog(null, "Proceso cancelado");
-				        System.out.println("Usuario canceló el pago");
 				    }
 			}
 		}

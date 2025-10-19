@@ -28,7 +28,7 @@ public class SolicitanteDao {
 		return null;
 	}
 
-	private SolicitanteDto mapSolicitante(ResultSet rs) throws SQLException{
+	public SolicitanteDto mapSolicitante(ResultSet rs) throws SQLException{
 		boolean tieneTarjeta = rs.getInt("tieneTarjeta") == 1;
 		return new SolicitanteDto(
                 rs.getString("dniSolicitantes"),

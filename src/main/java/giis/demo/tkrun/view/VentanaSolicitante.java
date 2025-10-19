@@ -1,6 +1,5 @@
 package giis.demo.tkrun.view;
 
-import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -126,7 +125,7 @@ public class VentanaSolicitante extends JFrame {
 			return;
 		}
 		
-		SolicitanteDto solicitante =sD.findByDni(dni); //new SolicitanteDto(dni, dni, dni, rootPaneCheckingEnabled, dni); //;
+		SolicitanteDto solicitante =sD.findByDni(dni);
 		if(solicitante!=null) {
 			JOptionPane.showMessageDialog(this,
                     "Bienvenido/a, " + solicitante.getNombre() + " " + solicitante.getApellido(),

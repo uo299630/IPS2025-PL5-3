@@ -6,10 +6,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
+import giis.demo.tkrun.model.ActividadDisplayDto;
 import giis.demo.tkrun.model.ActividadDto;
+import giis.demo.tkrun.model.MatriculaDisplayDto;
+import giis.demo.tkrun.model.SolicitanteDto;
 import giis.demo.util.Database;
 
 public class ActividadDao {
@@ -70,6 +74,87 @@ public class ActividadDao {
 		} catch (SQLException e) {
 			throw new RuntimeException("Error contando matriculados de actividad id=" + idActividad, e);
 		}
+	}
+	
+	public List<ActividadDisplayDto> getActividades(String dni) {
+		 List<ActividadDisplayDto> lista = new ArrayList<>();
+		 
+		 String sql = "SELECT a.nombre AS nombreActividad, "
+		 		+ "		                   a.dias, "
+		 		+ "		                   a.duracion, "
+		 		+ "		                   a.fechaIni, "
+		 		+ "		                   a.fechaFin, "
+		 		+ "		                   t.fechaIni AS fechaIniTrimestre, "
+		 		+ "		                   t.fechaFin AS fechaFinTrimestre, "
+		 		+ "		                   m.estadoActSolicitante AS estadoMatricula, "
+		 		+ "		                   l.estado AS estadoLista, "
+		 		+ "		                   l.puesto "
+		 		+ "		            FROM Actividades a "
+		 		+ "		            LEFT JOIN Matriculas m ON m.idActividad = a.idActividad AND m.dniSolicitante = ? "
+		 		+ "		            LEFT JOIN ListaEspera l ON l.idActividad = a.idActividad AND l.dniSolicitante = ? "
+		 		+ "		            JOIN Trimestre t ON a.idTrimestre = t.idTrimestre "
+		 		+ "		            WHERE m.dniSolicitante IS NOT NULL OR l.dniSolicitante IS NOT NULL "
+		 		+ "		            ORDER BY t.fechaIni;";
+		 
+		try (Connection cn = db.getConnection(); 
+			 PreparedStatement ps = cn.prepareStatement(sql)) {
+			ps.setString(1, dni);
+			ps.setString(2, dni);
+			try(ResultSet rs = ps.executeQuery()){
+				while(rs.next()) {
+					lista.add(mapActividadSolicitante(rs));
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return lista;
+	}
+	
+	private ActividadDisplayDto mapActividadSolicitante(ResultSet rs) throws SQLException{
+		String estadoMatricula = rs.getString("estadoMatricula");
+		String estadoLista = rs.getString("estadoLista");
+		int puestoLista = rs.getInt("puesto");
+		String estado;
+		
+		if(estadoMatricula!=null && !estadoMatricula.equals("borrado")) {
+			estado = rs.getString("estadoMatricula");
+		}
+		else if(estadoLista!=null && !estadoLista.equals("borrado")) {
+			estado = "Lista de espera (puesto " + puestoLista + ")";
+		}
+		else {
+			estado = "Desconocido";
+		}
+		
+		double horasTotales = horasAsistidas(rs);
+		
+		return new ActividadDisplayDto(
+               rs.getString("nombreActividad"),
+               rs.getString("dias"),
+               rs.getInt("duracion"),
+               rs.getString("FechaIni"),
+               rs.getString("FechaFin"),
+               rs.getString("fechaIniTrimestre"),
+               rs.getString("fechaFinTrimestre"),
+               estado,
+               horasTotales
+       );
+	}
+
+	private double horasAsistidas(ResultSet rs) throws SQLException {
+		LocalDate fechaIni = LocalDate.parse(rs.getString("fechaIni"));
+		LocalDate fechaFin = LocalDate.parse(rs.getString("fechaFin"));
+		double duracionMin = rs.getDouble("duracion");
+		
+		long semanas = ChronoUnit.WEEKS.between(fechaIni, fechaFin);
+		
+		if(semanas<1)
+			semanas = 1;
+		
+		double horasPorSesion = duracionMin/60.0;
+		double horasTotales = semanas*horasPorSesion;
+		return horasTotales;
 	}
 
 	// Añada esto dentro de ActividadDao
@@ -216,6 +301,50 @@ public class ActividadDao {
         return lista.toArray(new String[0]);
     }
 	
+
+	public List<ActividadDto> getActividadesMonitor(String dniMonitor) {
+		List<ActividadDto> lista = new ArrayList<>();
+		
+		String sql = "SELECT * from Actividades WHERE dniMonitores = ? AND estado = 'activo'";
+		try (Connection cn = db.getConnection(); 
+				 PreparedStatement ps = cn.prepareStatement(sql)) {
+				ps.setString(1, dniMonitor);
+				try(ResultSet rs = ps.executeQuery()){
+					while(rs.next()) {
+						lista.add(mapActividad(rs));
+					}
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return lista;
+	}
+	
+	public List<MatriculaDisplayDto> getMatriculadosPorActividad(int idActividad){
+		List<MatriculaDisplayDto> lista = new ArrayList<>();
+		SolicitanteDao sD = new SolicitanteDao();
+		
+		String sql = "SELECT s.*, m.estadoActSolicitante "
+				+ "FROM Matriculas m "
+				+ "JOIN Solicitantes s ON s.dniSolicitantes = m.dniSolicitante "
+				+ "WHERE m.idActividad = ? AND m.estado = 'activo'";
+		
+		try (Connection cn = db.getConnection(); 
+				 PreparedStatement ps = cn.prepareStatement(sql)) {
+				ps.setInt(1, idActividad);
+				try(ResultSet rs = ps.executeQuery()){
+					while(rs.next()) {
+						SolicitanteDto solicitante = sD.mapSolicitante(rs);
+		                String estadoActSolicitante = rs.getString("estadoActSolicitante");
+		                
+						lista.add(new MatriculaDisplayDto(solicitante, estadoActSolicitante));
+					}
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return lista;
+	}
 
 }
 
