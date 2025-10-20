@@ -14,7 +14,7 @@ public class VentanaAdministrador extends JFrame {
 
 	public VentanaAdministrador() {
 		setTitle("Panel de Administración");
-		setSize(649, 499);
+		setSize(900, 590);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
@@ -58,6 +58,15 @@ public class VentanaAdministrador extends JFrame {
 			}
 		});
 		panel.add(btnReservar);
+		
+		JButton btnEstadoSolicitante = new JButton("Ver estado de solicitantes");
+		btnEstadoSolicitante.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				new VentanaEstadoSolicitante().setVisible(true);
+			}
+		});
+		panel.add(btnEstadoSolicitante);
 		panel.add(btnPublicarActividades);
 		
 		JButton btnAnularMatricula = new JButton("Anular Matricula");

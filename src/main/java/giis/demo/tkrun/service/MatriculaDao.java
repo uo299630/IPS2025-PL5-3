@@ -11,6 +11,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
+import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.MatriculaDto;
 import giis.demo.util.Database;
 
@@ -228,7 +229,33 @@ public class MatriculaDao {
 	            throw new RuntimeException("Leyendo precio de matrícula " + idMatricula, e);
 	        }
 	    }
+	    public List<ActividadDto> listarActividadesDeSolicitanteEnTrimestre_actividades(
+	            String dniSolicitante, int idTrimestre) {
 
+	        final String sql =
+	            "SELECT a.* " +
+	            "FROM Matriculas m " +
+	            "JOIN Actividades a ON a.idActividad = m.idActividad " +
+	            "WHERE m.dniSolicitante = ? AND a.idTrimestre = ? " +
+	            "ORDER BY a.fechaIni, a.idActividad";
+
+	        List<ActividadDto> out = new ArrayList<>();
+	        try (Connection c = db.getConnection();
+	             PreparedStatement ps = c.prepareStatement(sql)) {
+
+	            ps.setString(1, dniSolicitante);
+	            ps.setInt(2, idTrimestre);
+
+	            try (ResultSet rs = ps.executeQuery()) {
+	                while (rs.next()) {
+	                    out.add(ActividadDao.mapActividad(rs)); 
+	                }
+	            }
+	        } catch (SQLException e) {
+	            throw new RuntimeException("Error listando actividades (solo actividades) del solicitante", e);
+	        }
+	        return out;
+	    }
 	    
 	    private MatriculaDto map(ResultSet rs) throws SQLException {
 	        int idMatricula     = rs.getInt("idMatricula");

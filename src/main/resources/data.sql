@@ -109,5 +109,3 @@ INSERT INTO Instalaciones (idActividad, fechaIniReserva, fechaFinReserva, precio
 (NULL, NULL, NULL, 55.00, NULL, NULL, 'sin reservar'),
 (NULL, NULL, NULL, 60.00, NULL, NULL, 'sin reservar'),
 (NULL, NULL, NULL, 70.00, NULL, NULL, 'sin reservar');
-
-

@@ -100,8 +100,6 @@ public class ActividadDto {
 	public String toString() {
 		return "Actividad nombre= " + nombre + ", estado= " + estado + " ";
 	}
-    
-    
 
 }
 

@@ -30,23 +30,7 @@ public class VentanaSolicitante extends JFrame {
 	private JTextField txDni;
 	
 	private SolicitanteDao sD = new SolicitanteDao();
-
-	/**
-	 * Launch the application.
-	 */
-//	public static void main(String[] args) {
-//		EventQueue.invokeLater(new Runnable() {
-//			public void run() {
-//				try {
-//					VentanaSolicitante frame = new VentanaSolicitante();
-//					frame.setVisible(true);
-//				} catch (Exception e) {
-//					e.printStackTrace();
-//				}
-//			}
-//		});
-//	}
-
+	
 	/**
 	 * Create the frame.
 	 */
@@ -125,6 +109,7 @@ public class VentanaSolicitante extends JFrame {
 			return;
 		}
 		
+
 		SolicitanteDto solicitante =sD.findByDni(dni);
 		if(solicitante!=null) {
 			JOptionPane.showMessageDialog(this,

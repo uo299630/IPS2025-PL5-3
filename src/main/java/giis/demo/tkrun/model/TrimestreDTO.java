@@ -1,9 +1,10 @@
 package giis.demo.tkrun.model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class TrimestreDTO {
-	private int id;
+private int id;
 private LocalDate fechaIni, fechaFin;
 private LocalDate iniMatUni, finMatUni;
 private LocalDate iniMatFam, finMatFam;
@@ -34,7 +35,11 @@ public void setEstado(String estado) { this.estado = estado; }
 
 @Override
 public String toString() {
+
     return "Trimestre " + id + " (" + fechaIni + " a " + fechaFin + ")";
 }
+
+
+
 
 }

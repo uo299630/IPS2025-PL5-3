@@ -178,7 +178,7 @@ public class ActividadDao {
 
 	// Añada esto dentro de ActividadDao
 
-	private ActividadDto mapActividad(ResultSet rs) {
+	static ActividadDto mapActividad(ResultSet rs) {
 		try {
 			int idActividad = rs.getInt("idActividad");
 			String nombre = rs.getString("nombre");
