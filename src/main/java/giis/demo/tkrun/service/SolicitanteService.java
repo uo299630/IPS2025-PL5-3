@@ -8,9 +8,6 @@ import giis.demo.tkrun.model.TrimestreDTO;
 
 public class SolicitanteService {
 	
-	private ActividadDao dao = new ActividadDao(); 
-
-	
 	private List<ActividadDto> actividades;
 	private List<TrimestreDTO> trimestres;
 	 private HorarioService hs = new HorarioService();

@@ -12,11 +12,7 @@ public class VentanaSolicitanteOpciones extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private JPanel contentPane;
-    private SolicitanteDto solicitante;
-
     public VentanaSolicitanteOpciones(SolicitanteDto solicitante) {
-        this.solicitante = solicitante;
-
         setTitle("Panel del Solicitante");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 500, 350);
@@ -45,7 +41,7 @@ public class VentanaSolicitanteOpciones extends JFrame {
         btnMisActividades.setFont(new Font("Tahoma", Font.PLAIN, 16));
         btnMisActividades.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-               // new VentanaSolicitanteHorarios(solicitante).setVisible(true);
+
             }
         });
         contentPane.add(btnMisActividades);

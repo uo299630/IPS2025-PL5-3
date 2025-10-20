@@ -78,7 +78,7 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
         contentPane.add(getBtnPublicar());
 
         // Eventos
-        getBtnCancelar().addActionListener(e -> dispose());
+        getBtnCancelar().addActionListener(e -> iniciar());
         getBtnPublicar().addActionListener(e -> onPublicar());
         getComboBoxTrimestres().addActionListener(e -> onTrimestreSeleccionado());
 

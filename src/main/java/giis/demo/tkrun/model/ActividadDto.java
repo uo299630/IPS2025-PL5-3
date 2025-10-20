@@ -96,5 +96,10 @@ public class ActividadDto {
     public BigDecimal getPrecio() { return precio; }
     public void setPrecio(BigDecimal precio) { this.precio = precio; }
 
+	@Override
+	public String toString() {
+		return "Actividad nombre= " + nombre + ", estado= " + estado + " ";
+	}
+
 }
 

@@ -26,9 +26,9 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 ('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', '1h', 'Lunes', 'Ana Rodríguez', 0, 'inactivo', 1, 50.00),
 ('Caminata por montaña', 5, 15, '2025-01-20', '2025-03-25', 'Aire libre', '77777777G', '1h', 'Martes', 'Ana Rodríguez', 0, 'activo', 1, 60.00),
 ('Natacion', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', '1h30m', 'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2, 70.00),
-('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 65.00),
-('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 55.00),
-('Futbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 75.00);
+('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'inactivo', 2, 65.00),
+('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'inactivo', 2, 55.00),
+('Futbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'inactivo', 3, 75.00);
 
 DELETE FROM ListaEspera;
 INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES

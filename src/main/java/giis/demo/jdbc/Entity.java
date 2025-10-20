@@ -4,16 +4,9 @@ public class Entity {
 	private Integer id;
 	private Integer id2;
 	private String text;
-	private String text2;
 	
-	
-	// Test en casa 
-	private String text3;
 	
 	//Comentario Rama
-	
-	//Prueba merge branchAux- Main  
-	private String prueba;   
 	
 	public Integer getId() { return this.id; }
 	public Integer getId2() { return this.id2; }

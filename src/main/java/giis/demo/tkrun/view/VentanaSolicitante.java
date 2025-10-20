@@ -5,8 +5,6 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.SolicitanteDto;
-import giis.demo.tkrun.service.SolicitanteDao;
-
 import java.awt.GridLayout;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -28,10 +26,6 @@ public class VentanaSolicitante extends JFrame {
 	private JButton btnIniciarSesion;
 	private JTextField txDni;
 	
-	private SolicitanteDao sD = new SolicitanteDao();
-
-
-
 	/**
 	 * Create the frame.
 	 */
@@ -111,16 +105,11 @@ public class VentanaSolicitante extends JFrame {
 		}
 		
 		SolicitanteDto solicitante = new SolicitanteDto(dni, dni, dni, rootPaneCheckingEnabled, dni); //sD.findByDni(dni);
-		if(solicitante!=null) {
-			JOptionPane.showMessageDialog(this,
-                    "Bienvenido/a, " + solicitante.getNombre() + " " + solicitante.getApellido(),
-                    "Acceso concedido", JOptionPane.INFORMATION_MESSAGE);
-			
-			new VentanaSolicitanteOpciones(solicitante).setVisible(true);
-		}
-		else {
-			JOptionPane.showMessageDialog(this, "El DNI introducido no está registrado o está inactivo.", "Acceso denegado", JOptionPane.ERROR_MESSAGE);
-		}	
+		JOptionPane.showMessageDialog(this,
+		        "Bienvenido/a, " + solicitante.getNombre() + " " + solicitante.getApellido(),
+		        "Acceso concedido", JOptionPane.INFORMATION_MESSAGE);
+		
+		new VentanaSolicitanteOpciones(solicitante).setVisible(true);	
 	}
 	
 	private JTextField getTxDni() {
