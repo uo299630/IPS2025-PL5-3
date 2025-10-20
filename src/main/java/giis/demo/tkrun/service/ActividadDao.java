@@ -23,11 +23,9 @@ public class ActividadDao {
 	private static final java.time.format.DateTimeFormatter FMT = java.time.format.DateTimeFormatter.ISO_LOCAL_DATE;
 
 	public List<ActividadDto> listarOfertaTrimestre(int idTrimestre) {
-		String sql = "SELECT a.idActividad, a.nombre, a.plazasMin, a.plazasMax, "
-				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, "
-				+ "       a.duracion, a.dias, a.responsable, a.anulada, a.estado, a.idTrimestre, a.precio "
-				+ "FROM Actividades a " + "WHERE a.idTrimestre = ? " + "  AND a.anulada = 0 "
-				+ "  AND a.estado = 'inactivo' " + "ORDER BY a.fechaIni, a.nombre";
+		String sql = "SELECT * FROM Actividades "
+				+ "WHERE idTrimestre = ? " + "  AND anulada = 0 "
+				+ "  AND estado = 'inactivo' " + "ORDER BY fechaIni, nombre";
 
 		List<ActividadDto> out = new ArrayList<ActividadDto>();
 		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -322,11 +320,10 @@ public class ActividadDao {
         return lista.toArray(new String[0]);
     }
 	
-
 	public List<ActividadDto> getActividadesMonitor(String dniMonitor) {
 		List<ActividadDto> lista = new ArrayList<>();
 		
-		String sql = "SELECT * from Actividades WHERE dniMonitores = ? AND estado = 'activo'";
+		String sql = "SELECT * FROM Actividades WHERE dniMonitores = ? AND anulada = 0 AND estado = 'activo'";
 		try (Connection cn = db.getConnection(); 
 				 PreparedStatement ps = cn.prepareStatement(sql)) {
 				ps.setString(1, dniMonitor);
@@ -366,6 +363,29 @@ public class ActividadDao {
 			}
 			return lista;
 	}
-
+	
+	public List<ActividadDto> getActividadesPorMonitorYTrimestre(String dniMonitor, int idTrimestre){
+//		List<ActividadDto> lista = new ArrayList<>();
+//		
+//		String sql = "SELECT * FROM Actividades WHERE dniMonitores = ? AND idTrimestre = ? "
+//				+ "estado = 'activo' AND anulada = 0";
+//		try (Connection cn = db.getConnection(); 
+//				 PreparedStatement ps = cn.prepareStatement(sql)) {
+//				ps.setString(1, dniMonitor);
+//				ps.setInt(2,idTrimestre);
+//				try(ResultSet rs = ps.executeQuery()){
+//					while(rs.next()) {
+//						lista.add(mapActividad(rs));
+//					}
+//				}
+//			} catch (SQLException e) {
+//				e.printStackTrace();
+//			}
+//			return lista;
+		return getActividadesMonitor(dniMonitor)
+	            .stream()
+	            .filter(a -> a.getIdTrimestre() == idTrimestre)
+	            .toList();
+	}
 }
 

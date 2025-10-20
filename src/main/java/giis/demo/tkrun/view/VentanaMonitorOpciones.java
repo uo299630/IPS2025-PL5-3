@@ -22,6 +22,7 @@ public class VentanaMonitorOpciones extends JFrame {
 	private MonitorDto mDto;
 	private JLabel lblNewLabel;
 	private JPanel pnActividades;
+	private JButton btHorario;
 
 	/**
 	 * Create the frame.
@@ -39,20 +40,21 @@ public class VentanaMonitorOpciones extends JFrame {
 		contentPane.setLayout(null);
 		contentPane.add(getLblNewLabel());
 		contentPane.add(getPnActividades());
+		contentPane.add(getBtHorario());
 	}
 	private JLabel getLblNewLabel() {
 		if (lblNewLabel == null) {
 			lblNewLabel = new JLabel("Sus actividades, " + mDto.getNombre() + " " + mDto.getApellido());
 			lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 			lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 24));
-			lblNewLabel.setBounds(10, 10, 466, 79);
+			lblNewLabel.setBounds(10, 10, 466, 60);
 		}
 		return lblNewLabel;
 	}
 	private JPanel getPnActividades() {
 		if (pnActividades == null) {
 			pnActividades = new JPanel();
-			pnActividades.setBounds(10, 117, 466, 186);
+			pnActividades.setBounds(10, 80, 466, 166);
 			pnActividades.setLayout(new GridLayout(0, 1, 0, 0));
 			crearBotonesActividades();
 		}
@@ -65,6 +67,7 @@ public class VentanaMonitorOpciones extends JFrame {
 		if(mDto.getActividadesQueImparte() != null) {
 			for(ActividadDto a : mDto.getActividadesQueImparte()) {
 				JButton btnActividad = new JButton(a.getNombre());
+				btnActividad.setFont(new Font("Tahoma", Font.PLAIN, 18));
 				
 				btnActividad.addActionListener(new ActionListener(){
 					public void actionPerformed(ActionEvent e) {
@@ -80,5 +83,18 @@ public class VentanaMonitorOpciones extends JFrame {
 		
 		pnActividades.revalidate();
 		pnActividades.repaint();
+	}
+	private JButton getBtHorario() {
+		if (btHorario == null) {
+			btHorario = new JButton("Ver horario");
+			btHorario.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					new VentanaMonitorHorario(mDto).setVisible(true);
+				}
+			});
+			btHorario.setFont(new Font("Tahoma", Font.PLAIN, 18));
+			btHorario.setBounds(10, 267, 466, 36);
+		}
+		return btHorario;
 	}
 }
