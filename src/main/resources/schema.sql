@@ -12,6 +12,7 @@ DROP TABLE IF EXISTS Trimestre;
 DROP TABLE IF EXISTS Monitores;
 DROP TABLE IF EXISTS Solicitantes;
 DROP TABLE IF EXISTS Administradores;
+DROP TABLE IF EXISTS Asistencias;
 
 CREATE TABLE Administradores (
     dniAdministradores TEXT PRIMARY KEY,
@@ -102,4 +103,15 @@ CREATE TABLE ListaEspera (
     PRIMARY KEY (dniSolicitante, idActividad),
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes),
     FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
+);
+
+CREATE TABLE Asistencias (
+	idAsistencia INTEGER PRIMARY KEY AUTOINCREMENT,
+	idActividad INTEGER NOT NULL,
+	dniSolicitante TEXT NOT NULL,
+	fecha DATE NOT NULL,
+	presente INTEGER CHECK (presente IN (0,1)) DEFAULT 0,
+	estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo',
+	FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad),
+    FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes)
 );
