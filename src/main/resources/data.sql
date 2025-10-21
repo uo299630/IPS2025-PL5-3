@@ -24,14 +24,14 @@ INSERT INTO Trimestre (fechaIni, fechaFin, numeroActividades, estado) VALUES
 
 DELETE FROM Actividades;
 INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio) VALUES
-('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', '1h', 'Lunes', 'Ana Rodríguez', 0, 'inactivo', 1, 50.00),
-('Caminata por montaña', 5, 15, '2025-01-20', '2025-03-25', 'Aire libre', '77777777G', '1h', 'Martes', 'Ana Rodríguez', 0, 'activo', 1, 60.00),
-('Natacion', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', '1h30m', 'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2, 70.00),
-('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 65.00),
-('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 55.00),
-('Caminata por montaña p2', 1, 10, '2025-10-26', '2025-12-25', 'Aire libre', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00),
-('Caminata por montaña p3', 1, 10, '2025-10-27', '2025-12-25', 'Aire libre', '88888888H', '1h30m', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00),
-('Futbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', '1h30m', 'Martes', 'Miguel Sánchez', 0, 'activo', 3, 75.00);
+('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', '60', 'Lunes', 'Ana Rodríguez', 0, 'inactivo', 1, 50.00),
+('Caminata por montaña', 5, 15, '2025-01-20', '2025-03-25', 'Aire libre', '77777777G', '60', 'Martes', 'Ana Rodríguez', 0, 'activo', 1, 60.00),
+('Natacion', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', '90', 'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2, 70.00),
+('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 65.00),
+('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 55.00),
+('Caminata por montaña p2', 1, 10, '2025-10-26', '2025-12-25', 'Aire libre', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00),
+('Caminata por montaña p3', 1, 10, '2025-10-27', '2025-12-25', 'Aire libre', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00),
+('Futbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', '90', 'Martes', 'Miguel Sánchez', 0, 'activo', 3, 75.00);
 
 DELETE FROM ListaEspera;
 INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES
@@ -71,25 +71,25 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('11111112M', 2, 60.00, '2025-01-21', '2025-03-25', 'activo'),
 ('12121212N', 2, 60.00, '2025-01-22', '2025-03-25', 'activo'),
 
--- Actividad 3: Fútbol infantil
-('66666666F', 3, 45.00, '2025-04-05', '2025-06-20', 'activo'),
-('77777777I', 3, 45.00, '2025-04-06', '2025-06-20', 'activo'),
-('88888888J', 3, 45.00, '2025-04-07', '2025-06-20', 'activo'),
-('10101010L', 3, 45.00, '2025-04-07', '2025-06-20', 'activo'),
+-- Actividad 3: Natación
+('66666666F', 3, 70.00, '2025-04-05', '2025-06-20', 'activo'),
+('77777777I', 3, 70.00, '2025-04-06', '2025-06-20', 'activo'),
+('88888888J', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
+('10101010L', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
 
--- Actividad 4: Baloncesto juvenil
-('99999999K', 4, 55.00, '2025-04-10', '2025-06-25', 'activo'),
-('11111112M', 4, 55.00, '2025-04-11', '2025-06-25', 'activo'),
-('12121212N', 4, 55.00, '2025-04-12', '2025-06-25', 'activo'),
-('33333333C', 4, 55.00, '2025-04-12', '2025-06-25', 'activo'),
+-- Actividad 4: Baloncesto
+('99999999K', 4, 65.00, '2025-04-10', '2025-06-25', 'activo'),
+('11111112M', 4, 65.00, '2025-04-11', '2025-06-25', 'activo'),
+('12121212N', 4, 65.00, '2025-04-12', '2025-06-25', 'activo'),
+('33333333C', 4, 65.00, '2025-04-12', '2025-06-25', 'activo'),
 
 -- Tenis
 ('12121212N', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 ('11111112M', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 
 -- Futbol
-('12121212N', 6, 55.00, '2025-11-12', '2025-12-25', 'activo'),
-('99999999K', 6, 55.00, '2025-10-12', '2025-12-25', 'activo');
+('12121212N', 8, 75.00, '2025-11-12', '2025-12-25', 'activo'),
+('99999999K', 8, 75.00, '2025-10-12', '2025-12-25', 'activo');
 
 
 
@@ -109,5 +109,4 @@ INSERT INTO Instalaciones (idActividad, fechaIniReserva, fechaFinReserva, precio
 (NULL, NULL, NULL, 55.00, NULL, NULL, 'sin reservar'),
 (NULL, NULL, NULL, 60.00, NULL, NULL, 'sin reservar'),
 (NULL, NULL, NULL, 70.00, NULL, NULL, 'sin reservar');
-
 

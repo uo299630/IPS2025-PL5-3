@@ -365,23 +365,6 @@ public class ActividadDao {
 	}
 	
 	public List<ActividadDto> getActividadesPorMonitorYTrimestre(String dniMonitor, int idTrimestre){
-//		List<ActividadDto> lista = new ArrayList<>();
-//		
-//		String sql = "SELECT * FROM Actividades WHERE dniMonitores = ? AND idTrimestre = ? "
-//				+ "estado = 'activo' AND anulada = 0";
-//		try (Connection cn = db.getConnection(); 
-//				 PreparedStatement ps = cn.prepareStatement(sql)) {
-//				ps.setString(1, dniMonitor);
-//				ps.setInt(2,idTrimestre);
-//				try(ResultSet rs = ps.executeQuery()){
-//					while(rs.next()) {
-//						lista.add(mapActividad(rs));
-//					}
-//				}
-//			} catch (SQLException e) {
-//				e.printStackTrace();
-//			}
-//			return lista;
 		return getActividadesMonitor(dniMonitor)
 	            .stream()
 	            .filter(a -> a.getIdTrimestre() == idTrimestre)
