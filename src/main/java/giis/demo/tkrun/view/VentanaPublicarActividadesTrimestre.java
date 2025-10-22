@@ -215,9 +215,9 @@ public class VentanaPublicarActividadesTrimestre extends JFrame {
                 if (fin != null) label += " a " + fin;
                 getComboBoxTrimestres().addItem(new ComboItem(t.getId(), label));
             }
-            getComboBoxTrimestres().setSelectedIndex(0);
+           
             getBtnPublicar().setEnabled(true);
-            onTrimestreSeleccionado();
+     
         } else {
             getBtnPublicar().setEnabled(false);
             getComboBoxActividades().removeAllItems();
