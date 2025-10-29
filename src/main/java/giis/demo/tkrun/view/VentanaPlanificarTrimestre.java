@@ -199,7 +199,7 @@ public class VentanaPlanificarTrimestre extends JFrame {
      * Valida que las fechas del trimestre sean coherentes:
      * - El trimestre tiene inicio < fin
      * - Todas las matrículas terminan antes del inicio de actividades
-     * - Los plazos de matrícula son consecutivos y en orden
+     * - Los plazos de matrícula son consecutivos y en orden (no necesariamente día siguiente)
      */
     private boolean validarFechasTrimestre(LocalDate fechaIni, LocalDate fechaFin,
                                            LocalDate iniMatUni, LocalDate finMatUni,
@@ -222,23 +222,23 @@ public class VentanaPlanificarTrimestre extends JFrame {
             return false;
         }
 
-        // Validar orden y continuidad entre los plazos
+        // Validar orden entre los plazos (ya no exige que sean consecutivos exactos, solo en orden)
         if (!(iniMatUni.isBefore(finMatUni) &&
-              finMatUni.plusDays(1).isEqual(iniMatFam) &&
+              finMatUni.isBefore(iniMatFam) &&
               iniMatFam.isBefore(finMatFam) &&
-              finMatFam.plusDays(1).isEqual(iniMatPub) &&
+              finMatFam.isBefore(iniMatPub) &&
               iniMatPub.isBefore(finMatPub))) {
 
             JOptionPane.showMessageDialog(this,
-                    "Las fechas de matrícula deben ser consecutivas y en orden:\n" +
-                    "Universitarios → Familiares → Público general\n" +
-                    "Ejemplo: finMatUni + 1 día = iniMatFam, finMatFam + 1 día = iniMatPub",
+                    "Las fechas de matrícula deben estar en orden cronológico:\n" +
+                    "Universitarios → Familiares → Público general",
                     "Error de fechas", JOptionPane.ERROR_MESSAGE);
             return false;
         }
 
         return true; // Todas las validaciones superadas
     }
+
 
     
     private void abrirPlazoLibre() {
