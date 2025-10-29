@@ -39,6 +39,8 @@ public class VentanaPlanificarTrimestre extends JFrame {
     private ActividadDao adao = new ActividadDao();
     private JTable tablaTrimestres;
     private DefaultTableModel modeloTabla;
+    private JTextField txtNombreTrimestre;
+
 
     public VentanaPlanificarTrimestre() {
         setTitle("Configurar Trimestre");
@@ -51,10 +53,16 @@ public class VentanaPlanificarTrimestre extends JFrame {
         lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 18));
         add(lblTitulo, BorderLayout.NORTH);
 
-        // === PANEL FORMULARIO ===
-        JPanel panelForm = new JPanel(new GridLayout(8, 2, 10, 8));
+     // === PANEL FORMULARIO ===
+        JPanel panelForm = new JPanel(new GridLayout(9, 2, 10, 8));
         panelForm.setBorder(BorderFactory.createTitledBorder("Datos del trimestre"));
 
+        // Nombre del trimestre
+        panelForm.add(new JLabel("Nombre del trimestre:"));
+        txtNombreTrimestre = new JTextField();
+        panelForm.add(txtNombreTrimestre);
+
+        // Fechas de actividades
         panelForm.add(new JLabel("Fecha inicio actividades:"));
         txtFechaIni = new JTextField();
         panelForm.add(txtFechaIni);
@@ -63,6 +71,7 @@ public class VentanaPlanificarTrimestre extends JFrame {
         txtFechaFin = new JTextField();
         panelForm.add(txtFechaFin);
 
+        // Matrícula personal Universidad
         panelForm.add(new JLabel("Inicio matrícula personal Uni:"));
         txtIniMatUni = new JTextField();
         panelForm.add(txtIniMatUni);
@@ -71,6 +80,7 @@ public class VentanaPlanificarTrimestre extends JFrame {
         txtFinMatUni = new JTextField();
         panelForm.add(txtFinMatUni);
 
+        // Matrícula familiares
         panelForm.add(new JLabel("Inicio matrícula familiares:"));
         txtIniMatFam = new JTextField();
         panelForm.add(txtIniMatFam);
@@ -79,6 +89,7 @@ public class VentanaPlanificarTrimestre extends JFrame {
         txtFinMatFam = new JTextField();
         panelForm.add(txtFinMatFam);
 
+        // Matrícula público general
         panelForm.add(new JLabel("Inicio matrícula público general:"));
         txtIniMatPub = new JTextField();
         panelForm.add(txtIniMatPub);
@@ -88,7 +99,7 @@ public class VentanaPlanificarTrimestre extends JFrame {
         panelForm.add(txtFinMatPub);
 
         // === TABLA ===
-        String[] datos = new String[]{"ID", "Inicio", "Fin", "Estado", "Actividad"};
+        String[] datos = new String[]{"ID", "Nombre", "Inicio", "Fin", "Estado", "Actividad"};
         int columnas = 0;
         DefaultTableModel modeloNoEditable = new DefaultTableModel(datos, columnas) {
 			private static final long serialVersionUID = 1L;
@@ -139,6 +150,14 @@ public class VentanaPlanificarTrimestre extends JFrame {
 
     private void guardarTrimestre() {
         try {
+            String nombre = txtNombreTrimestre.getText().trim();
+            if (nombre.isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Debe ingresar un nombre para el trimestre.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
             LocalDate fechaIni = LocalDate.parse(txtFechaIni.getText().trim());
             LocalDate fechaFin = LocalDate.parse(txtFechaFin.getText().trim());
             LocalDate iniMatUni = LocalDate.parse(txtIniMatUni.getText().trim());
@@ -148,27 +167,86 @@ public class VentanaPlanificarTrimestre extends JFrame {
             LocalDate iniMatPub = LocalDate.parse(txtIniMatPub.getText().trim());
             LocalDate finMatPub = LocalDate.parse(txtFinMatPub.getText().trim());
 
-            dao.insertarTrimestre(fechaIni, fechaFin,
+            if (!validarFechasTrimestre(fechaIni, fechaFin,
+                    iniMatUni, finMatUni,
+                    iniMatFam, finMatFam,
+                    iniMatPub, finMatPub)) {
+                return;
+            }
+
+            dao.insertarTrimestre(nombre, fechaIni, fechaFin,
                     iniMatUni, finMatUni,
                     iniMatFam, finMatFam,
                     iniMatPub, finMatPub,
                     "activo");
 
-            JOptionPane.showMessageDialog(this, "Trimestre guardado correctamente.", "Éxito",
-                    JOptionPane.INFORMATION_MESSAGE);
-            	cargarTrimestresEnTabla();
+            JOptionPane.showMessageDialog(this,
+                    "Trimestre '" + nombre + "' guardado correctamente.",
+                    "Éxito", JOptionPane.INFORMATION_MESSAGE);
+
+            cargarTrimestresEnTabla();
+
         } catch (DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(this, "Formato de fecha incorrecto. Use YYYY-MM-DD.", "Error",
-                    JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    "Formato de fecha incorrecto. Use el formato YYYY-MM-DD (ejemplo: 2025-01-15).",
+                    "Error de formato", JOptionPane.ERROR_MESSAGE);
         }
     }
 
+
+
+    /**
+     * Valida que las fechas del trimestre sean coherentes:
+     * - El trimestre tiene inicio < fin
+     * - Todas las matrículas terminan antes del inicio de actividades
+     * - Los plazos de matrícula son consecutivos y en orden
+     */
+    private boolean validarFechasTrimestre(LocalDate fechaIni, LocalDate fechaFin,
+                                           LocalDate iniMatUni, LocalDate finMatUni,
+                                           LocalDate iniMatFam, LocalDate finMatFam,
+                                           LocalDate iniMatPub, LocalDate finMatPub) {
+
+        // Comprobar que el trimestre tenga fechas válidas
+        if (!fechaIni.isBefore(fechaFin)) {
+            JOptionPane.showMessageDialog(this,
+                    "La fecha de inicio del trimestre debe ser anterior a la fecha de fin.",
+                    "Error de fechas", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        // Comprobar que todas las matrículas terminan antes del inicio del trimestre
+        if (!finMatPub.isBefore(fechaIni)) {
+            JOptionPane.showMessageDialog(this,
+                    "Las matrículas deben finalizar antes del inicio de actividades (" + fechaIni + ").",
+                    "Error de fechas", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        // Validar orden y continuidad entre los plazos
+        if (!(iniMatUni.isBefore(finMatUni) &&
+              finMatUni.plusDays(1).isEqual(iniMatFam) &&
+              iniMatFam.isBefore(finMatFam) &&
+              finMatFam.plusDays(1).isEqual(iniMatPub) &&
+              iniMatPub.isBefore(finMatPub))) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Las fechas de matrícula deben ser consecutivas y en orden:\n" +
+                    "Universitarios → Familiares → Público general\n" +
+                    "Ejemplo: finMatUni + 1 día = iniMatFam, finMatFam + 1 día = iniMatPub",
+                    "Error de fechas", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        return true; // Todas las validaciones superadas
+    }
+
+    
     private void abrirPlazoLibre() {
     	//Hacer que se muestre si el plazo esta libre o no
     	int selectedRow = tablaTrimestres.getSelectedRow();
     	if (selectedRow != -1) {
     	    int idTrimestre = (int) modeloTabla.getValueAt(selectedRow, 0); // columna 0 = idTrimestre
-    	    Object actividadObj = modeloTabla.getValueAt(selectedRow, 4);   // columna 4 = idActividad o "Sin actividades"
+    	    Object actividadObj = modeloTabla.getValueAt(selectedRow, 5);   // columna 4 = idActividad o "Sin actividades"
     	    
     	    if (actividadObj instanceof Integer) {
     	        int idActividad = (int) actividadObj;
@@ -194,22 +272,36 @@ public class VentanaPlanificarTrimestre extends JFrame {
     }
     private void cargarTrimestresEnTabla() {
         modeloTabla.setRowCount(0);
+
         for (TrimestreDTO t : dao.getAllTrimestres()) {
             ArrayList<Integer> actividades = adao.getActividadesPorTrimestre(t.getId());
-            
+
             if (actividades.isEmpty()) {
+                // Si el trimestre no tiene actividades
                 modeloTabla.addRow(new Object[]{
-                    t.getId(), t.getFechaIni(), t.getFechaFin(), "inactivo", "Sin actividades"
+                    t.getId(),
+                    t.getNombre(),                 
+                    t.getFechaIni(),
+                    t.getFechaFin(),
+                    "inactivo",
+                    "Sin actividades"
                 });
             } else {
+                // Si tiene actividades
                 for (Integer idActividad : actividades) {
                     modeloTabla.addRow(new Object[]{
-                        t.getId(), t.getFechaIni(), t.getFechaFin(), adao.getEstadoActividad(idActividad), idActividad
+                        t.getId(),
+                        t.getNombre(),             
+                        t.getFechaIni(),
+                        t.getFechaFin(),
+                        adao.getEstadoActividad(idActividad),
+                        idActividad
                     });
                 }
             }
         }
     }
+
     
     private void limpiarFormulario() {
         txtFechaIni.setText("");

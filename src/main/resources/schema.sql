@@ -37,6 +37,7 @@ CREATE TABLE Monitores (
 
 CREATE TABLE Trimestre (
     idTrimestre INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
     fechaIni DATE NOT NULL,
     fechaFin DATE NOT NULL,
     numeroActividades INTEGER NOT NULL,

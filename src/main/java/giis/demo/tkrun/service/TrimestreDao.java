@@ -9,32 +9,34 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-
 /**
  * DAO para la gestión de trimestres.
  */
 public class TrimestreDao {
 	private Database db = new Database();
 
-	public void insertarTrimestre(LocalDate fechaIni, LocalDate fechaFin, LocalDate iniMatUni, LocalDate finMatUni,
-			LocalDate iniMatFam, LocalDate finMatFam, LocalDate iniMatPub, LocalDate finMatPub, String estado) {
+	public void insertarTrimestre(String nombre, LocalDate fechaIni, LocalDate fechaFin, LocalDate iniMatUni,
+			LocalDate finMatUni, LocalDate iniMatFam, LocalDate finMatFam, LocalDate iniMatPub, LocalDate finMatPub,
+			String estado) {
 
-		String sql = "INSERT INTO Trimestre (" + "fechaIni, fechaFin, numeroActividades, estado, "
-				+ "fechaIniMatUni, fechaFinMatUni, fechaIniMatFam, fechaFinMatFam, fechaIniMatPub, fechaFinMatPub"
-				+ ") VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, ?)";
+		String sql = "INSERT INTO Trimestre (nombre, fechaIni, fechaFin, numeroActividades, estado, "
+				+ "fechaIniMatUni, fechaFinMatUni, fechaIniMatFam, fechaFinMatFam, fechaIniMatPub, fechaFinMatPub) "
+				+ "VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?)";
 
 		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
 
-			pst.setString(1, fechaIni.toString());
-			pst.setString(2, fechaFin.toString());
-			pst.setString(3, estado);
-			pst.setString(4, iniMatUni.toString());
-			pst.setString(5, finMatUni.toString());
-			pst.setString(6, iniMatFam.toString());
-			pst.setString(7, finMatFam.toString());
-			pst.setString(8, iniMatPub.toString());
-			pst.setString(9, finMatPub.toString());
+			pst.setString(1, nombre);
+			pst.setString(2, fechaIni.toString());
+			pst.setString(3, fechaFin.toString());
+			pst.setString(4, estado);
+			pst.setString(5, iniMatUni.toString());
+			pst.setString(6, finMatUni.toString());
+			pst.setString(7, iniMatFam.toString());
+			pst.setString(8, finMatFam.toString());
+			pst.setString(9, iniMatPub.toString());
+			pst.setString(10, finMatPub.toString());
 			pst.executeUpdate();
+
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -73,6 +75,7 @@ public class TrimestreDao {
 			while (rs.next()) {
 				TrimestreDTO t = new TrimestreDTO();
 				t.setId(rs.getInt("idTrimestre"));
+				t.setNombre(rs.getString("nombre"));
 				t.setFechaIni(parseDate(rs.getString("fechaIni")));
 				t.setFechaFin(parseDate(rs.getString("fechaFin")));
 				t.setIniMatUni(parseDate(rs.getString("fechaIniMatUni")));
@@ -119,8 +122,4 @@ public class TrimestreDao {
 		return LocalDate.parse(dateStr);
 	}
 
-
-	
-
 }
-
