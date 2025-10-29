@@ -68,9 +68,8 @@ public class VentanaSolicitanteHorarios extends JFrame {
         panel.add(getLbIDSolicitante2());
     }
 
-//    public static void main(String[] args) {
-//        SwingUtilities.invokeLater(() -> new VentanaSolicitanteHorarios().setVisible(true));
-//    }
+
+
 	private JLabel getLbHorario() {
 		if (lbHorario == null) {
 			lbHorario = new JLabel("Horario semanal de actividades deportivas:");
