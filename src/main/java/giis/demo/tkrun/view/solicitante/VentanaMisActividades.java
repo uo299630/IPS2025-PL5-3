@@ -1,4 +1,4 @@
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.solicitante;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;

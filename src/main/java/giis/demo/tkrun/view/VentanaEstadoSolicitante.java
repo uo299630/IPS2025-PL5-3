@@ -23,6 +23,7 @@ import giis.demo.tkrun.model.TrimestreDTO;
 import giis.demo.tkrun.service.MatriculaDao;
 import giis.demo.tkrun.service.SolicitanteDao;
 import giis.demo.tkrun.service.TrimestreDao;
+import giis.demo.tkrun.view.administrador.VentanaSolicitantesEnListaDeEspera;
 
 public class VentanaEstadoSolicitante extends JFrame {
     private static final long serialVersionUID = 1L;

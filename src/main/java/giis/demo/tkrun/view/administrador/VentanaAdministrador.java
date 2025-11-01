@@ -1,7 +1,10 @@
 
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.administrador;
 
 import javax.swing.*;
+
+import giis.demo.tkrun.view.VentanaAnularMatricula;
+
 import java.awt.*;
 import java.awt.event.*;
 
