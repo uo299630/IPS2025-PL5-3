@@ -23,17 +23,6 @@ INSERT INTO Trimestre (nombre,fechaIni, fechaFin, numeroActividades, estado) VAL
 ('Trimestre 3','2025-10-01', '2025-12-30', 3, 'activo');
 
 DELETE FROM Actividades;
-<<<<<<< HEAD
-INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio) VALUES
-('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', '60', 'Lunes', 'Ana Rodríguez', 0, 'activo', 1, 50.00),
-('Caminata por montaña', 5, 15, '2025-01-20', '2025-03-25', 'Aire libre', '77777777G', '60', 'Martes', 'Ana Rodríguez', 0, 'activo', 1, 60.00),
-('Natacion', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', '90', 'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2, 70.00),
-('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'inactivo', 2, 65.00),
-('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 55.00),
-('Caminata por montaña p2', 1, 10, '2025-10-26', '2025-12-25', 'Aire libre', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'inactivo', 3, 55.00),
-('Caminata por montaña p3', 1, 10, '2025-10-27', '2025-12-25', 'Aire libre', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00),
-('Futbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', '90', 'Martes, Jueves', 'Miguel Sánchez', 0, 'activo', 3, 75.00);
-=======
 INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio, horaIni,horaFin) VALUES
 ('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', 60,
  'Lunes', 'Ana Rodríguez', 0, 'inactivo', 1, 50.00, '09:00', '10:00'),
@@ -73,7 +62,6 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 -- Caso 4: MISMA SALA, PARCIALMENTE SOLAPADO → DEBE DETECTAR COLISIÓN
 ('Pilates parcial conflicto', 5, 10, '2025-01-20', '2025-03-25', 'Interior', '77777777G', 60,
  'Martes', 'Ana Rodríguez', 0, 'activo', 1, 45.00, '10:30', '11:30');
->>>>>>> refs/heads/31543_Historia_de_arreglo
 
 DELETE FROM ListaEspera;
 INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES
