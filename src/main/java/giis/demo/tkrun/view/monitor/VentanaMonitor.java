@@ -1,4 +1,4 @@
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.monitor;
 
 import java.awt.EventQueue;
 

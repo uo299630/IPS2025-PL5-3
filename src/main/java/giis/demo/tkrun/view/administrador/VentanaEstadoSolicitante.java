@@ -1,7 +1,8 @@
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.administrador;
 
 import java.awt.Font;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.List;
 
 import javax.swing.JButton;
@@ -42,6 +43,7 @@ public class VentanaEstadoSolicitante extends JFrame {
 
     private boolean cargando = false;
     private JButton btnVolver;
+    private JButton btnListaDeEspera;
 
     public VentanaEstadoSolicitante() {
 	setTitle("Ventana Estado Solicitante");
@@ -59,6 +61,7 @@ public class VentanaEstadoSolicitante extends JFrame {
 	contentPane.add(getScrollSolicitantes());
 	contentPane.add(getTextAreaEstadoActividades());
 	contentPane.add(getBtnVolver());
+	contentPane.add(getBtnListaDeEspera());
 
 	// Carga inicial
 	cargarTrimestres();
@@ -83,7 +86,7 @@ public class VentanaEstadoSolicitante extends JFrame {
 		}
 	    });
 	    comboBoxTrimestres.setFont(new Font("Tahoma", Font.PLAIN, 14));
-	    comboBoxTrimestres.setBounds(154, 65, 258, 34);
+	    comboBoxTrimestres.setBounds(149, 65, 290, 34);
 	}
 	return comboBoxTrimestres;
     }
@@ -92,7 +95,7 @@ public class VentanaEstadoSolicitante extends JFrame {
 	if (lblSolicitante == null) {
 	    lblSolicitante = new JLabel("Seleccione solicitante:");
 	    lblSolicitante.setFont(new Font("Tahoma", Font.PLAIN, 14));
-	    lblSolicitante.setBounds(424, 65, 160, 34);
+	    lblSolicitante.setBounds(449, 65, 147, 34);
 	}
 	return lblSolicitante;
     }
@@ -112,7 +115,7 @@ public class VentanaEstadoSolicitante extends JFrame {
 	    });
 
 	    scrollSolicitantes = new JScrollPane(listSolicitantes);
-	    scrollSolicitantes.setBounds(563, 23, 325, 131);
+	    scrollSolicitantes.setBounds(596, 23, 292, 131);
 	}
 	return scrollSolicitantes;
     }
@@ -261,5 +264,22 @@ public class VentanaEstadoSolicitante extends JFrame {
 		"Error cargando estado: " + ex.getMessage(), "Error",
 		JOptionPane.ERROR_MESSAGE);
 	}
+    }
+
+    private JButton getBtnListaDeEspera() {
+	if (btnListaDeEspera == null) {
+	    btnListaDeEspera = new JButton(
+		"Ver solicitantes en lista de espera");
+	    btnListaDeEspera.addActionListener(new ActionListener() {
+		@Override
+		public void actionPerformed(ActionEvent e) {
+		    new VentanaSolicitantesEnListaDeEspera().setVisible(true);
+		    ;
+		}
+	    });
+	    btnListaDeEspera.setFont(new Font("Tahoma", Font.PLAIN, 14));
+	    btnListaDeEspera.setBounds(35, 370, 258, 46);
+	}
+	return btnListaDeEspera;
     }
 }

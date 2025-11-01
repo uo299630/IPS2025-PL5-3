@@ -39,8 +39,8 @@ public class InstalacionesDao {
      */
     public void guardarEnBaseDeDatos(int idInstalacion, int idActividad,
                                      String fechaIni, String fechaFin,
-                                     String horaIni, String horaFin, double precio) {
-        String sql = "UPDATE Instalaciones SET fechaIniReserva=?, fechaFinReserva=?, horaIniReserva=?, horaFinReserva=?, precio=?, estado='reservado', idActividad=? WHERE idInstalaciones=?";
+                                     String horaIni, String horaFin) {
+        String sql = "UPDATE Instalaciones SET fechaIniReserva=?, fechaFinReserva=?, horaIniReserva=?, horaFinReserva=?, estado='reservado', idActividad=? WHERE idInstalaciones=?";
         try (Connection conn = db.getConnection();
              PreparedStatement pst = conn.prepareStatement(sql)) {
 
@@ -48,9 +48,8 @@ public class InstalacionesDao {
             pst.setString(2, fechaFin);
             pst.setString(3, horaIni);
             pst.setString(4, horaFin);
-            pst.setDouble(5, precio);
-            pst.setInt(6, idActividad);
-            pst.setInt(7, idInstalacion);
+            pst.setInt(5, idActividad);
+            pst.setInt(6, idInstalacion);
             pst.executeUpdate();
 
         } catch (SQLException e) {
@@ -106,4 +105,34 @@ public class InstalacionesDao {
 
         return dinero;
     }
+    
+    public boolean existeReserva(int idSala, String fechaIni, String fechaFin, String horaIni, String horaFin) {
+        String sql = "SELECT COUNT(*) FROM ReservasSalas\r\n"
+        		+ "WHERE idSala = ?\r\n"
+        		+ "  AND estado = 'reservado'\r\n"
+        		+ "  AND (\r\n"
+        		+ "       (? BETWEEN fechaIni AND fechaFin)\r\n"
+        		+ "    OR  (? BETWEEN fechaIni AND fechaFin)\r\n"
+        		+ "    OR  (fechaIni BETWEEN ? AND ?)\r\n"
+        		+ "  )\r\n"
+        		+ "  AND (\r\n"
+        		+ "       (? < horaFin AND ? > horaInicio)\r\n"
+        		+ "  )";
+        try (Connection con = db.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idSala);
+            ps.setString(2, fechaFin);
+            ps.setString(3, fechaIni);
+            ps.setString(4, horaFin);
+            ps.setString(5, horaIni);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0; // true si hay colisión
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
 }

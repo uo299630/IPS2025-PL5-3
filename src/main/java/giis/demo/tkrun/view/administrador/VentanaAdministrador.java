@@ -1,5 +1,5 @@
 
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.administrador;
 
 import javax.swing.*;
 import java.awt.*;

@@ -1,4 +1,4 @@
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.monitor;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -7,6 +7,8 @@ import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.MonitorDto;
+import giis.demo.tkrun.view.VentanaMatriculados;
+
 import javax.swing.JLabel;
 import java.awt.Font;
 import javax.swing.SwingConstants;

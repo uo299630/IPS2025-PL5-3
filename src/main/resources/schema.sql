@@ -13,6 +13,8 @@ DROP TABLE IF EXISTS Monitores;
 DROP TABLE IF EXISTS Solicitantes;
 DROP TABLE IF EXISTS Administradores;
 DROP TABLE IF EXISTS Asistencias;
+DROP TABLE IF EXISTS Salas;
+DROP TABLE IF EXISTS ReservasSalas;
 
 CREATE TABLE Administradores (
     dniAdministradores TEXT PRIMARY KEY,
@@ -62,6 +64,8 @@ CREATE TABLE Instalaciones (
     FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
 );
 
+
+
 CREATE TABLE Actividades (
     idActividad INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
@@ -74,6 +78,8 @@ CREATE TABLE Actividades (
     duracion INTEGER NOT NULL,
     dias TEXT,
     responsable TEXT,
+    horaIni TIME,
+    horaFin TIME,
     anulada INTEGER CHECK (anulada IN (0,1)) DEFAULT 0,
     estado TEXT CHECK (estado IN ('activo','borrado','plazo_libre','inactivo')) NOT NULL DEFAULT 'inactivo',
     idTrimestre INTEGER NOT NULL,
@@ -82,6 +88,27 @@ CREATE TABLE Actividades (
     FOREIGN KEY (idTrimestre) REFERENCES Trimestre(idTrimestre)
 );
 
+CREATE TABLE Salas(
+	idSala INTEGER PRIMARY KEY AUTOINCREMENT,
+	nombre text not null,
+	idActividad INTEGER,
+	idInstalaciones INTEGER NOT NULL,
+	estado TEXT CHECK (estado IN ('reservado','sin reservar')) NOT NULL DEFAULT 'sin reservar',
+	FOREIGN KEY (idInstalaciones) References Instalaciones(idInstalaciones)
+);
+
+CREATE TABLE ReservasSalas (
+    idReservaSala INTEGER PRIMARY KEY AUTOINCREMENT,
+    idSala INTEGER NOT NULL,
+    idActividad INTEGER,
+    fechaIni DATE NOT NULL,
+    fechaFin DATE NOT NULL,
+    horaInicio TIME NOT NULL,
+    horaFin TIME NOT NULL,
+    estado TEXT CHECK (estado IN ('reservado','cancelado','finalizado')) NOT NULL DEFAULT 'reservado',
+    FOREIGN KEY (idSala) REFERENCES Salas(idSala),
+    FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
+);
 CREATE TABLE Matriculas (
     idMatricula INTEGER PRIMARY KEY AUTOINCREMENT,
     dniSolicitante TEXT NOT NULL,

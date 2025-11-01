@@ -42,44 +42,48 @@ public class ActividadDao {
 	}
 	
 	public List<ActividadDto> listarActividadesTrimestre(int idTrimestre) {
-		String sql = "SELECT a.idActividad, a.nombre, a.plazasMin, a.plazasMax, "
-				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, "
-				+ "       a.duracion, a.dias, a.responsable, a.anulada, a.estado, a.idTrimestre, a.precio "
-				+ "FROM Actividades a " + "WHERE a.idTrimestre = ? " + "  AND a.anulada = 0 "
-				+ "  AND a.estado = 'activo' " + "ORDER BY a.fechaIni, a.nombre";
+	    String sql = "SELECT idActividad, nombre, plazasMin, plazasMax, "
+	               + "fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, "
+	               + "responsable, anulada, estado, idTrimestre "
+	               + "FROM Actividades "
+	               + "WHERE idTrimestre = ? AND anulada = 0 AND estado = 'activo' "
+	               + "ORDER BY fechaIni, nombre";
 
-		List<ActividadDto> out = new ArrayList<ActividadDto>();
-		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-			ps.setInt(1, idTrimestre);
-			try (ResultSet rs = ps.executeQuery()) {
-				while (rs.next()) {
-					out.add(mapActividad(rs));
-				}
-			}
-		} catch (SQLException e) {
-			throw new RuntimeException("listarOfertaTrimestre(" + idTrimestre + "): " + e.getMessage(), e);
-		}
-		return out;
+	    List<ActividadDto> out = new ArrayList<>();
+	    try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+	        ps.setInt(1, idTrimestre);
+	        try (ResultSet rs = ps.executeQuery()) {
+	            while (rs.next()) {
+	                out.add(mapActividad(rs));
+	            }
+	        }
+	    } catch (SQLException e) {
+	        throw new RuntimeException("listarActividadesTrimestre(" + idTrimestre + "): " + e.getMessage(), e);
+	    }
+	    return out;
 	}
 
 	// Devuelve la actividad (activa y no anulada) o null si no existe/no está
 	// disponible
 	public ActividadDto findById(int idActividad) {
-		String sql = "SELECT a.idActividad, a.nombre, a.plazasMin, a.plazasMax, "
-				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, a.duracion, a.dias, "
-				+ "       a.responsable, a.anulada, a.estado, a.idTrimestre, a.precio " + "FROM Actividades a "
-				+ "WHERE a.idActividad = ? " + "  AND a.anulada = 0 " + "  AND a.estado = 'activo' " + "LIMIT 1";
-		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-			ps.setInt(1, idActividad);
-			try (ResultSet rs = ps.executeQuery()) {
-				if (rs.next())
-					return mapActividad(rs);
-				return null;
-			}
-		} catch (SQLException e) {
-			throw new RuntimeException("findById(" + idActividad + "): " + e.getMessage(), e);
-		}
+	    String sql = "SELECT idActividad, nombre, plazasMin, plazasMax, "
+	               + "fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, "
+	               + "responsable, anulada, estado, idTrimestre "
+	               + "FROM Actividades "
+	               + "WHERE idActividad = ? AND anulada = 0 AND estado = 'activo' "
+	               + "LIMIT 1";
+	    try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+	        ps.setInt(1, idActividad);
+	        try (ResultSet rs = ps.executeQuery()) {
+	            if (rs.next())
+	                return mapActividad(rs);
+	            return null;
+	        }
+	    } catch (SQLException e) {
+	        throw new RuntimeException("findById(" + idActividad + "): " + e.getMessage(), e);
+	    }
 	}
+
 
 	// Cuenta matriculados activos en una actividad (ajuste el filtro estado si su
 	// tabla no lo usa)
@@ -179,45 +183,34 @@ public class ActividadDao {
 	// Añada esto dentro de ActividadDao
 
 	static ActividadDto mapActividad(ResultSet rs) {
-		try {
-			int idActividad = rs.getInt("idActividad");
-			String nombre = rs.getString("nombre");
-			int plazasMin = rs.getInt("plazasMin");
-			int plazasMax = rs.getInt("plazasMax");
+	    try {
+	        int idActividad = rs.getInt("idActividad");
+	        String nombre = rs.getString("nombre");
+	        int plazasMin = rs.getInt("plazasMin");
+	        int plazasMax = rs.getInt("plazasMax");
+	        LocalDate fechaIni = parseFecha(rs.getString("fechaIni"));
+	        LocalDate fechaFin = parseFecha(rs.getString("fechaFin"));
+	        String tipo = rs.getString("tipo");
+	        String dniMonitores = rs.getString("dniMonitores");
+	        String duracion = rs.getString("duracion");
+	        String dias = rs.getString("dias");
+	        String responsable = rs.getString("responsable");
+	        boolean anulada = rs.getInt("anulada") == 1;
+	        String estado = rs.getString("estado");
+	        int idTrimestre = rs.getInt("idTrimestre");
 
-			// leer como String y parsear
-			LocalDate fechaIni = parseFecha(rs.getString("fechaIni"));
-			LocalDate fechaFin = parseFecha(rs.getString("fechaFin"));
-
-			String tipo = rs.getString("tipo");
-			String dniMonitores = rs.getString("dniMonitores");
-			String duracion = rs.getString("duracion");
-			String dias = rs.getString("dias");
-			String responsable = rs.getString("responsable");
-
-			boolean anulada = rs.getInt("anulada") == 1;
-			String estado = rs.getString("estado");
-			int idTrimestre = rs.getInt("idTrimestre");
-			BigDecimal precio = rs.getBigDecimal("precio");
-
-			return new ActividadDto(idActividad, nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores,
-					duracion, dias, responsable, anulada, estado, idTrimestre, precio);
-		} catch (SQLException e) {
-			throw new RuntimeException("mapActividad(): " + e.getMessage(), e);
-		} catch (java.time.format.DateTimeParseException e) {
-			throw new RuntimeException(
-					"mapActividad(): fecha inválida (usar 'yyyy-MM-dd'). Detalle: " + e.getParsedString(), e);
-		}
+	        return new ActividadDto(idActividad, nombre, plazasMin, plazasMax, fechaIni, fechaFin,
+	                tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre);
+	    } catch (SQLException e) {
+	        throw new RuntimeException("mapActividad(): " + e.getMessage(), e);
+	    }
 	}
 
-	private static LocalDate parseFecha(String s) {
-		if (s == null)
-			return null;
-		String t = s.trim();
-		if (t.isEmpty())
-			return null;
-		return LocalDate.parse(t, FMT); // espera 'yyyy-MM-dd'
-	}
+
+	    private static LocalDate parseFecha(String s) {
+	        if (s == null || s.trim().isEmpty()) return null;
+	        return LocalDate.parse(s.trim(), FMT);
+	    }
 
 	public boolean hayPlazas(int idActividad) {
 		String sql = " SELECT A.plazasMax, \r\n" + " (SELECT COUNT(*) \r\n" + " FROM Matriculas M \r\n"
@@ -370,5 +363,136 @@ public class ActividadDao {
 	            .filter(a -> a.getIdTrimestre() == idTrimestre)
 	            .toList();
 	}
+	
+	public ActividadDto getActividadPorId(int idActividad) {
+        String sql = "SELECT * FROM Actividades WHERE idActividad=?";
+        try (Connection conn = db.getConnection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setInt(1, idActividad);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    return mapActividad(rs);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al obtener actividad: " + e.getMessage(), e);
+        }
+        return null;
+    }
+	
+	public List<ActividadDto> getAllActividades() {
+	    List<ActividadDto> actividades = new ArrayList<>();
+	    String sql = "SELECT idActividad, nombre, dias, horaIni, horaFin "
+	               + "FROM Actividades WHERE anulada = 0 AND estado = 'activo'";
+
+	    try (Connection conn = db.getConnection();
+	         PreparedStatement pst = conn.prepareStatement(sql);
+	         ResultSet rs = pst.executeQuery()) {
+
+	        while (rs.next()) {
+	            ActividadDto a = new ActividadDto();
+	            a.setIdActividad(rs.getInt("idActividad"));
+	            a.setNombre(rs.getString("nombre"));
+	            a.setDias(rs.getString("dias"));
+	            a.setHoraIni(rs.getString("horaIni"));
+	            a.setHoraFin(rs.getString("horaFin"));
+	            actividades.add(a);
+	        }
+
+	    } catch (SQLException e) {
+	        throw new RuntimeException("Error al obtener todas las actividades: " + e.getMessage(), e);
+	    }
+
+	    return actividades;
+	}
+
+	public ActividadDto findByNombre(String nombre) {
+	    String sql = "SELECT idActividad, nombre, dias, horaIni, horaFin "
+	               + "FROM Actividades WHERE nombre = ? AND anulada = 0 AND estado = 'activo' LIMIT 1";
+
+	    try (Connection conn = db.getConnection();
+	         PreparedStatement pst = conn.prepareStatement(sql)) {
+
+	        pst.setString(1, nombre);
+	        try (ResultSet rs = pst.executeQuery()) {
+	            if (rs.next()) {
+	                ActividadDto a = new ActividadDto();
+	                a.setIdActividad(rs.getInt("idActividad"));
+	                a.setNombre(rs.getString("nombre"));
+	                a.setDias(rs.getString("dias"));
+	                a.setHoraIni(rs.getString("horaIni"));
+	                a.setHoraFin(rs.getString("horaFin"));
+	                return a;
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        throw new RuntimeException("Error al buscar actividad por nombre: " + e.getMessage(), e);
+	    }
+
+	    return null;
+	}
+
+    public int contarPlazasDisponibles(int idActividad) {
+	final String sql = "SELECT (a.plazasMax - COUNT(m.idMatricula)) AS disponibles "
+	    + "FROM Actividades a "
+	    + "LEFT JOIN Matriculas m ON a.idActividad = m.idActividad AND m.estado='activo' "
+	    + "WHERE a.idActividad=? " + "GROUP BY a.plazasMax";
+
+	try (Connection c = db.getConnection();
+	    PreparedStatement ps = c.prepareStatement(sql)) {
+	    ps.setInt(1, idActividad);
+	    try (ResultSet rs = ps.executeQuery()) {
+		if (rs.next()) {
+		    return rs.getInt("disponibles");
+		}
+		return 0;
+	    }
+	} catch (SQLException e) {
+	    throw new RuntimeException(
+		"Error calculando plazas disponibles para actividad "
+		    + idActividad,
+		e);
+	}
+    }
+
+    public BigDecimal obtenerPrecioPorActividad(int idActividad) {
+	final String sql = "SELECT precio FROM Actividades WHERE idActividad=?";
+	try (Connection c = db.getConnection();
+	    PreparedStatement ps = c.prepareStatement(sql)) {
+	    ps.setInt(1, idActividad);
+	    try (ResultSet rs = ps.executeQuery()) {
+		if (rs.next()) {
+		    return rs.getBigDecimal("precio");
+		}
+		return BigDecimal.ZERO;
+	    }
+	} catch (SQLException e) {
+	    throw new RuntimeException(
+		"Error obteniendo precio de la actividad " + idActividad, e);
+	}
+    }
+
+    public List<ActividadDto> listarTodas() {
+	final String sql = "SELECT idActividad, nombre FROM Actividades "
+	    + "WHERE anulada=0 AND estado='activo' " + "ORDER BY idActividad";
+	List<ActividadDto> out = new ArrayList<>();
+	try (Connection c = db.getConnection();
+	    PreparedStatement ps = c.prepareStatement(sql);
+	    ResultSet rs = ps.executeQuery()) {
+
+	    while (rs.next()) {
+		ActividadDto dto = new ActividadDto();
+		dto.setIdActividad(rs.getInt("idActividad"));
+		dto.setNombre(rs.getString("nombre"));
+		out.add(dto);
+	    }
+	} catch (SQLException e) {
+	    throw new RuntimeException("Error listando todas las actividades",
+		e);
+	}
+	return out;
+    }
+
 }
 
