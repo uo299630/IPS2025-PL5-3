@@ -24,8 +24,8 @@ INSERT INTO Trimestre (nombre,fechaIni, fechaFin, numeroActividades, estado) VAL
 
 DELETE FROM Actividades;
 INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio) VALUES
-('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', '60', 'Lunes', 'Ana Rodríguez', 0, 'inactivo', 1, 50.00),
-('Caminata por montaña', 5, 15, '2025-01-20', '2025-03-25', 'Aire libre', '77777777G', '60', 'Martes', 'Ana Rodríguez', 0, 'inactivo', 1, 60.00),
+('Caminata por ciudad', 5, 20, '2025-01-15', '2025-03-15', 'Aire libre', '77777777G', '60', 'Lunes', 'Ana Rodríguez', 0, 'activo', 1, 50.00),
+('Caminata por montaña', 5, 15, '2025-01-20', '2025-03-25', 'Aire libre', '77777777G', '60', 'Martes', 'Ana Rodríguez', 0, 'activo', 1, 60.00),
 ('Natacion', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', '90', 'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2, 70.00),
 ('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'inactivo', 2, 65.00),
 ('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', '90', 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 55.00),
@@ -36,7 +36,12 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 DELETE FROM ListaEspera;
 INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES
 ('55555555E', 1, '2025-01-10', 1, 'activo'),
-('66666666F', 2, '2025-01-18', 2, 'activo');
+('66666666F', 2, '2025-01-18', 2, 'activo'),
+('66666466F', 4, '2025-01-18', 3, 'activo'),
+('66663666F', 2, '2025-01-19', 4, 'activo'),
+('66616666F', 2, '2025-01-20', 5, 'activo'),
+('66669666F', 2, '2025-01-21', 6, 'activo');
+
 
 -- =============================
 -- SOLICITANTES
