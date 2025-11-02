@@ -2,6 +2,10 @@ package giis.demo.tkrun.view;
 
 import javax.swing.*;
 
+import giis.demo.tkrun.view.administrador.VentanaAdministrador;
+import giis.demo.tkrun.view.monitor.VentanaMonitor;
+import giis.demo.tkrun.view.solicitante.VentanaSolicitante;
+
 import java.awt.*;
 
 /**

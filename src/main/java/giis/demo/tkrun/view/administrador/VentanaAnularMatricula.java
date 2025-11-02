@@ -1,4 +1,4 @@
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.administrador;
 
 import java.awt.EventQueue;
 import java.awt.Font;

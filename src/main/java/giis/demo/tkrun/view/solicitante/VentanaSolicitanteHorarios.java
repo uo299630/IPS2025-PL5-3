@@ -1,4 +1,4 @@
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.solicitante;
 
 import java.awt.Color;
 import java.awt.Font;
