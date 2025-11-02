@@ -364,4 +364,139 @@ public class ActividadDao {
 	public List<ActividadDto> getActividadesPorMonitorYTrimestre(String dniMonitor, int idTrimestre) {
 		return getActividadesMonitor(dniMonitor).stream().filter(a -> a.getIdTrimestre() == idTrimestre).toList();
 	}
+
+	public ActividadDto getActividadPorId(int idActividad) {
+		String sql = "SELECT * FROM Actividades WHERE idActividad=?";
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idActividad);
+			try (ResultSet rs = pst.executeQuery()) {
+				if (rs.next()) {
+					return mapActividad(rs);
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener actividad: " + e.getMessage(), e);
+		}
+		return null;
+	}
+
+	public List<ActividadDto> getAllActividades() {
+		List<ActividadDto> actividades = new ArrayList<>();
+		String sql = "SELECT idActividad, nombre, dias, horaIni, horaFin "
+				+ "FROM Actividades WHERE anulada = 0 AND estado = 'activo'";
+
+		try (Connection conn = db.getConnection();
+				PreparedStatement pst = conn.prepareStatement(sql);
+				ResultSet rs = pst.executeQuery()) {
+
+			while (rs.next()) {
+				ActividadDto a = new ActividadDto();
+				a.setIdActividad(rs.getInt("idActividad"));
+				a.setNombre(rs.getString("nombre"));
+				a.setDias(rs.getString("dias"));
+				String horaIniStr = rs.getString("horaIni");
+				String horaFinStr = rs.getString("horaFin");
+
+				if (horaIniStr != null && !horaIniStr.isEmpty()) {
+					a.setHoraIni(Time.valueOf(horaIniStr + ":00"));
+				}
+				if (horaFinStr != null && !horaFinStr.isEmpty()) {
+					a.setHoraFin(Time.valueOf(horaFinStr + ":00"));
+				}
+				actividades.add(a);
+			}
+
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener todas las actividades: " + e.getMessage(), e);
+		}
+
+		return actividades;
+	}
+
+	public ActividadDto findByNombre(String nombre) {
+		String sql = "SELECT idActividad, nombre, dias, horaIni, horaFin "
+				+ "FROM Actividades WHERE nombre = ? AND anulada = 0 AND estado = 'activo' LIMIT 1";
+
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+
+			pst.setString(1, nombre);
+			try (ResultSet rs = pst.executeQuery()) {
+				if (rs.next()) {
+					ActividadDto a = new ActividadDto();
+					a.setIdActividad(rs.getInt("idActividad"));
+					a.setNombre(rs.getString("nombre"));
+					a.setDias(rs.getString("dias"));
+					String horaIniStr = rs.getString("horaIni");
+					String horaFinStr = rs.getString("horaFin");
+
+					if (horaIniStr != null && !horaIniStr.isEmpty()) {
+						a.setHoraIni(Time.valueOf(horaIniStr + ":00"));
+					}
+					if (horaFinStr != null && !horaFinStr.isEmpty()) {
+						a.setHoraFin(Time.valueOf(horaFinStr + ":00"));
+					}
+					return a;
+				}
+			}
+
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al buscar actividad por nombre: " + e.getMessage(), e);
+		}
+
+		return null;
+	}
+
+	public int contarPlazasDisponibles(int idActividad) {
+		final String sql = "SELECT (a.plazasMax - COUNT(m.idMatricula)) AS disponibles " + "FROM Actividades a "
+				+ "LEFT JOIN Matriculas m ON a.idActividad = m.idActividad AND m.estado='activo' "
+				+ "WHERE a.idActividad=? " + "GROUP BY a.plazasMax";
+
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setInt(1, idActividad);
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
+					return rs.getInt("disponibles");
+				}
+				return 0;
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error calculando plazas disponibles para actividad " + idActividad, e);
+		}
+	}
+
+	public BigDecimal obtenerPrecioPorActividad(int idActividad) {
+		final String sql = "SELECT precio FROM Actividades WHERE idActividad=?";
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setInt(1, idActividad);
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
+					return rs.getBigDecimal("precio");
+				}
+				return BigDecimal.ZERO;
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error obteniendo precio de la actividad " + idActividad, e);
+		}
+	}
+
+	public List<ActividadDto> listarTodas() {
+		final String sql = "SELECT idActividad, nombre FROM Actividades " + "WHERE anulada=0 AND estado='activo' "
+				+ "ORDER BY idActividad";
+		List<ActividadDto> out = new ArrayList<>();
+		try (Connection c = db.getConnection();
+				PreparedStatement ps = c.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery()) {
+
+			while (rs.next()) {
+				ActividadDto dto = new ActividadDto();
+				dto.setIdActividad(rs.getInt("idActividad"));
+				dto.setNombre(rs.getString("nombre"));
+				out.add(dto);
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error listando todas las actividades", e);
+		}
+		return out;
+	}
+
 }

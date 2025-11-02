@@ -1,10 +1,19 @@
 
 package giis.demo.tkrun.view.administrador;
 
-import javax.swing.*;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-import java.awt.*;
-import java.awt.event.*;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+
+import giis.demo.tkrun.view.VentanaAnularMatricula;
 
 /**
  * Ventana principal del administrador. Desde aquí se accede a la planificación
@@ -21,25 +30,23 @@ public class VentanaAdministrador extends JFrame {
 
 		JPanel panel = new JPanel();
 		panel.setLayout(new GridLayout(3, 1, 10, 10));
-		
-		
 
 		JLabel lblTitulo = new JLabel("Menú de Administrador", SwingConstants.CENTER);
 		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 16));
-		
+
 		JButton btnReservar = new JButton("Reservar instalaciones");
 
 		JButton btnPlanificar = new JButton("Planificar trimestre");
 		JButton btnSalir = new JButton("Cerrar sesión");
 
 		btnReservar.addActionListener(new ActionListener() {
-			
+
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				new VentanaReservarInstalaciones().setVisible(true);
 			}
 		});
-		
+
 		btnPlanificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				new VentanaPlanificarTrimestre().setVisible(true);
@@ -59,23 +66,23 @@ public class VentanaAdministrador extends JFrame {
 			}
 		});
 		panel.add(btnReservar);
-		
+
 		JButton btnEstadoSolicitante = new JButton("Ver estado de solicitantes");
 		btnEstadoSolicitante.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+
 				new VentanaEstadoSolicitante().setVisible(true);
 			}
 		});
 		panel.add(btnEstadoSolicitante);
 		panel.add(btnPublicarActividades);
-		
+
 		JButton btnAnularMatricula = new JButton("Anular Matricula");
 		btnAnularMatricula.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
+
 				new VentanaAnularMatricula().setVisible(true);
-				
+
 			}
 		});
 		panel.add(btnAnularMatricula);

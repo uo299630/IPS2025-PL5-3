@@ -5,12 +5,16 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.ActividadDto;
@@ -19,246 +23,242 @@ import giis.demo.tkrun.model.TrimestreDTO;
 import giis.demo.tkrun.service.MatriculaDao;
 import giis.demo.tkrun.service.SolicitanteDao;
 import giis.demo.tkrun.service.TrimestreDao;
-import javax.swing.JButton;
 
 public class VentanaEstadoSolicitante extends JFrame {
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    private JPanel contentPane;
-    private JLabel lblSeleccionarTrimestre;
-    private JComboBox<TrimestreDTO> comboBoxTrimestres;
-    private JLabel lblSolicitante;
-    private JComboBox<SolicitanteDto> comboBoxSolicitantes;
-    private JTextArea textAreaEstadoActividades;
+	private JPanel contentPane;
+	private JLabel lblSeleccionarTrimestre;
+	private JComboBox<TrimestreDTO> comboBoxTrimestres;
+	private JLabel lblSolicitante;
 
-    private final TrimestreDao trimestreDao = new TrimestreDao();
-    private final SolicitanteDao solicitanteDao = new SolicitanteDao();
-    private MatriculaDao matricula = new MatriculaDao();
+	private JList<SolicitanteDto> listSolicitantes;
+	private JScrollPane scrollSolicitantes;
 
-    private boolean cargando = false;
-    private JButton btnVolver;
-    
-   
+	private JTextArea textAreaEstadoActividades;
 
-    public VentanaEstadoSolicitante() {
-        setTitle("Ventana Estado Solicitante");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setBounds(100, 100, 929, 459);
+	private final TrimestreDao trimestreDao = new TrimestreDao();
+	private final SolicitanteDao solicitanteDao = new SolicitanteDao();
+	private final MatriculaDao matricula = new MatriculaDao();
 
-        contentPane = new JPanel();
-        contentPane.setBorder(new EmptyBorder(5,5,5,5));
-        contentPane.setLayout(null);
-        setContentPane(contentPane);
+	private boolean cargando = false;
+	private JButton btnVolver;
+	private JButton btnListaDeEspera;
 
-        contentPane.add(getLblSeleccionarTrimestre());
-        contentPane.add(getComboBoxTrimestres());
-        contentPane.add(getLblSolicitante());
-        contentPane.add(getComboBoxSolicitantes());
-        contentPane.add(getTextAreaEstadoActividades());
-        contentPane.add(getBtnVolver());
+	public VentanaEstadoSolicitante() {
+		setTitle("Ventana Estado Solicitante");
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setBounds(100, 100, 926, 466);
 
-     
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		contentPane.setLayout(null);
+		setContentPane(contentPane);
 
-        // Carga inicial (ya existen ambos combos)
-        cargarTrimestres();
-    }
+		contentPane.add(getLblSeleccionarTrimestre());
+		contentPane.add(getComboBoxTrimestres());
+		contentPane.add(getLblSolicitante());
+		contentPane.add(getScrollSolicitantes());
+		contentPane.add(getTextAreaEstadoActividades());
+		contentPane.add(getBtnVolver());
+		contentPane.add(getBtnListaDeEspera());
 
-    // --- Componentes (sin llamadas a cargar*) ---
-    private JLabel getLblSeleccionarTrimestre() {
-        if (lblSeleccionarTrimestre == null) {
-            lblSeleccionarTrimestre = new JLabel("Seleccione el trimestre:");
-            lblSeleccionarTrimestre.setFont(new Font("Tahoma", Font.PLAIN, 14));
-            lblSeleccionarTrimestre.setBounds(36, 48, 170, 34);
-        }
-        return lblSeleccionarTrimestre;
-    }
+		// Carga inicial
+		cargarTrimestres();
+	}
 
-    private JComboBox<SolicitanteDto> getComboBoxSolicitantes() {
-	    if (comboBoxSolicitantes == null) {
-	        comboBoxSolicitantes = new JComboBox<>();
-	        comboBoxSolicitantes.addActionListener(new ActionListener() {
-	        	public void actionPerformed(ActionEvent e) {
-	        		if (!cargando) onCambioSolicitante();
-	        	}
-	        });
-	        comboBoxSolicitantes.setFont(new Font("Tahoma", Font.PLAIN, 14));
-	        comboBoxSolicitantes.setBounds(578, 48, 300, 34);
-	    }
-	    return comboBoxSolicitantes;
+	// --- Componentes ---
+	private JLabel getLblSeleccionarTrimestre() {
+		if (lblSeleccionarTrimestre == null) {
+			lblSeleccionarTrimestre = new JLabel("Seleccione el trimestre:");
+			lblSeleccionarTrimestre.setFont(new Font("Tahoma", Font.PLAIN, 14));
+			lblSeleccionarTrimestre.setBounds(10, 65, 170, 34);
+		}
+		return lblSeleccionarTrimestre;
 	}
 
 	private JComboBox<TrimestreDTO> getComboBoxTrimestres() {
-        if (comboBoxTrimestres == null) {
-            comboBoxTrimestres = new JComboBox<>();
-            comboBoxTrimestres.addActionListener(new ActionListener() {
-            	public void actionPerformed(ActionEvent e) {
-            		if(!cargando) onCambioTrimestre();
-            	}
-            });
-            comboBoxTrimestres.setFont(new Font("Tahoma", Font.PLAIN, 14));
-            comboBoxTrimestres.setBounds(184, 48, 230, 34);
-        }
-        return comboBoxTrimestres;
-    }
+		if (comboBoxTrimestres == null) {
+			comboBoxTrimestres = new JComboBox<>();
+			comboBoxTrimestres.addActionListener((ActionEvent e) -> {
+				if (!cargando) {
+					onCambioTrimestre();
+				}
+			});
+			comboBoxTrimestres.setFont(new Font("Tahoma", Font.PLAIN, 14));
+			comboBoxTrimestres.setBounds(149, 65, 290, 34);
+		}
+		return comboBoxTrimestres;
+	}
 
-    private JLabel getLblSolicitante() {
-        if (lblSolicitante == null) {
-            lblSolicitante = new JLabel("Seleccione solicitante:");
-            lblSolicitante.setFont(new Font("Tahoma", Font.PLAIN, 14));
-            lblSolicitante.setBounds(424, 48, 160, 34);
-        }
-        return lblSolicitante;
-    }
+	private JLabel getLblSolicitante() {
+		if (lblSolicitante == null) {
+			lblSolicitante = new JLabel("Seleccione solicitante:");
+			lblSolicitante.setFont(new Font("Tahoma", Font.PLAIN, 14));
+			lblSolicitante.setBounds(449, 65, 147, 34);
+		}
+		return lblSolicitante;
+	}
 
-    private JTextArea getTextAreaEstadoActividades() {
-        if (textAreaEstadoActividades == null) {
-            textAreaEstadoActividades = new JTextArea();
-            textAreaEstadoActividades.setEditable(false);
-            textAreaEstadoActividades.setBounds(36, 165, 852, 174);
-        }
-        return textAreaEstadoActividades;
-    }
+	private JScrollPane getScrollSolicitantes() {
+		if (scrollSolicitantes == null) {
+			listSolicitantes = new JList<>();
+			listSolicitantes.setFont(new Font("Tahoma", Font.PLAIN, 14));
+			listSolicitantes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-    // --- Carga de datos ---
-    private void cargarTrimestres() {
-    	 cargando = true;
-    	    try {
-    	        JComboBox<TrimestreDTO> cbTri = getComboBoxTrimestres();
-    	        cbTri.removeAllItems();
+			// Cuando cambia la selección, mostramos el estado
+			listSolicitantes.addListSelectionListener(e -> {
+				if (!e.getValueIsAdjusting() && !cargando) {
+					onCambioSolicitante();
+				}
+			});
 
-    	        List<TrimestreDTO> trimestres = trimestreDao.getAllTrimestres();
-    	        if (trimestres == null || trimestres.isEmpty()) {
-    	            JOptionPane.showMessageDialog(this, "No hay trimestres.", "Info",
-    	                    JOptionPane.INFORMATION_MESSAGE);
-    	            textAreaEstadoActividades.setText(""); // limpia por si acaso
-    	            return;
-    	        }
+			scrollSolicitantes = new JScrollPane(listSolicitantes);
+			scrollSolicitantes.setBounds(596, 23, 292, 131);
+		}
+		return scrollSolicitantes;
+	}
 
-    	        for (TrimestreDTO t : trimestres) {
-    	            cbTri.addItem(t);
-    	        }
+	private JTextArea getTextAreaEstadoActividades() {
+		if (textAreaEstadoActividades == null) {
+			textAreaEstadoActividades = new JTextArea();
+			textAreaEstadoActividades.setEditable(false);
+			textAreaEstadoActividades.setFont(new Font("Monospaced", Font.PLAIN, 13));
+			textAreaEstadoActividades.setBounds(35, 186, 852, 173);
+		}
+		return textAreaEstadoActividades;
+	}
 
-    	        if (cbTri.getItemCount() > 0) {
-    	            cbTri.setSelectedIndex(0);
-    	        }
-
-    	        // Carga dependiente
-    	        cargarSolicitantesDelTrimestreSeleccionado();
-
-    	    } catch (RuntimeException ex) {
-    	        JOptionPane.showMessageDialog(this, "Error cargando trimestres: " + ex.getMessage(),
-    	                "Error", JOptionPane.ERROR_MESSAGE);
-    	    } finally {
-    	        cargando = false; // <-- IMPORTANTE
-    	    }
-    }
-
-    private void cargarSolicitantesDelTrimestreSeleccionado() {
-    	
-    	cargando = true;
-        try {
-            JComboBox<SolicitanteDto> cbSol = getComboBoxSolicitantes();
-            cbSol.removeAllItems();
-
-            TrimestreDTO sel = (TrimestreDTO) getComboBoxTrimestres().getSelectedItem();
-            if (sel == null) {
-                textAreaEstadoActividades.setText("");
-                return;
-            }
-
-            List<SolicitanteDto> lista = solicitanteDao.listarPorTrimestre(sel.getId());
-            if (lista == null || lista.isEmpty()) {
-                textAreaEstadoActividades.setText(
-                    "No hay solicitantes con matrícula en este trimestre."
-                );
-                return;
-            }
-
-            for (SolicitanteDto s : lista) {
-                cbSol.addItem(s);
-            }
-
-            if (cbSol.getItemCount() > 0) {
-                cbSol.setSelectedIndex(0);
-            }
-
-            // Solo mostramos si ya terminó la carga
-            mostrarEstadoSolicitanteSeleccionado();
-
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this, "Error cargando solicitantes: " + ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
-        } finally {
-            cargando = false; // <-- IMPORTANTE
-        }
-    }
-
-    // --- Eventos ---
-    private void onCambioTrimestre() {
-        cargarSolicitantesDelTrimestreSeleccionado();
-    }
-
-    private void onCambioSolicitante() {
-        mostrarEstadoSolicitanteSeleccionado();
-    }
-
-    // --- Mostrar estado (rellena el textarea). Implementa aquí tu consulta real ---
-    private void mostrarEstadoSolicitanteSeleccionado() {
-    	 // Limpia por si acaso
-        textAreaEstadoActividades.setText("");
-
-        // Selecciones actuales
-        SolicitanteDto s = (SolicitanteDto) getComboBoxSolicitantes().getSelectedItem();
-        TrimestreDTO  t = (TrimestreDTO)  getComboBoxTrimestres().getSelectedItem();
-        if (s == null || t == null) return;
-
-        try {
-            // Tu DAO: actividades del solicitante en el trimestre
-            List<ActividadDto> actividades =
-                matricula.listarActividadesDeSolicitanteEnTrimestre_actividades(
-                    s.getDniSolicitantes(), t.getId()
-                );
-
-            StringBuilder sb = new StringBuilder();
-            sb.append("Solicitante: ")
-              .append(s.getNombre()).append(" ").append(s.getApellido())
-              .append(" (").append(s.getDniSolicitantes()).append(")\n");
-            sb.append("Trimestre: ")
-              .append(t.getId()).append("  ")
-              .append(t.getFechaIni()).append(" - ").append(t.getFechaFin())
-              .append("\n\n");
-
-            if (actividades == null || actividades.isEmpty()) {
-                sb.append("No tiene inscripciones en este trimestre.");
-            } else {
-                sb.append("Actividades:\n");
-                for (ActividadDto a : actividades) {
-                    
-                    sb.append("• ").append(a.toString()).append("\n");
-                }
-            }
-
-            textAreaEstadoActividades.setText(sb.toString());
-
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Error cargando estado: " + ex.getMessage(),
-                "Error",
-                JOptionPane.ERROR_MESSAGE
-            );
-        }
-    }
 	private JButton getBtnVolver() {
 		if (btnVolver == null) {
 			btnVolver = new JButton("Volver");
-			btnVolver.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					dispose();
-				}
-			});
-			btnVolver.setBounds(741, 367, 147, 46);
+			btnVolver.addActionListener(e -> dispose());
+			btnVolver.setBounds(741, 370, 147, 46);
 		}
 		return btnVolver;
+	}
+
+	// --- Carga de datos ---
+	private void cargarTrimestres() {
+		cargando = true;
+		try {
+			JComboBox<TrimestreDTO> cbTri = getComboBoxTrimestres();
+			cbTri.removeAllItems();
+
+			List<TrimestreDTO> trimestres = trimestreDao.getAllTrimestres();
+			if (trimestres == null || trimestres.isEmpty()) {
+				JOptionPane.showMessageDialog(this, "No hay trimestres.", "Info", JOptionPane.INFORMATION_MESSAGE);
+				textAreaEstadoActividades.setText("");
+				return;
+			}
+
+			for (TrimestreDTO t : trimestres) {
+				cbTri.addItem(t);
+			}
+
+			if (cbTri.getItemCount() > 0) {
+				cbTri.setSelectedIndex(0);
+			}
+
+			cargarSolicitantesDelTrimestreSeleccionado();
+
+		} catch (RuntimeException ex) {
+			JOptionPane.showMessageDialog(this, "Error cargando trimestres: " + ex.getMessage(), "Error",
+					JOptionPane.ERROR_MESSAGE);
+		} finally {
+			cargando = false;
+		}
+	}
+
+	private void cargarSolicitantesDelTrimestreSeleccionado() {
+		cargando = true;
+		try {
+			TrimestreDTO sel = (TrimestreDTO) getComboBoxTrimestres().getSelectedItem();
+			if (sel == null) {
+				textAreaEstadoActividades.setText("");
+				listSolicitantes.setListData(new SolicitanteDto[0]);
+				return;
+			}
+
+			List<SolicitanteDto> lista = solicitanteDao.listarPorTrimestre(sel.getId());
+			if (lista == null || lista.isEmpty()) {
+				listSolicitantes.setListData(new SolicitanteDto[0]);
+				textAreaEstadoActividades.setText("No hay solicitantes con matrícula en este trimestre.");
+				return;
+			}
+
+			listSolicitantes.setListData(lista.toArray(new SolicitanteDto[0]));
+			listSolicitantes.setSelectedIndex(0);
+			mostrarEstadoSolicitanteSeleccionado();
+
+		} catch (RuntimeException ex) {
+			JOptionPane.showMessageDialog(this, "Error cargando solicitantes: " + ex.getMessage(), "Error",
+					JOptionPane.ERROR_MESSAGE);
+		} finally {
+			cargando = false;
+		}
+	}
+
+	// --- Eventos ---
+	private void onCambioTrimestre() {
+		cargarSolicitantesDelTrimestreSeleccionado();
+	}
+
+	private void onCambioSolicitante() {
+		mostrarEstadoSolicitanteSeleccionado();
+	}
+
+	// --- Mostrar estado ---
+	private void mostrarEstadoSolicitanteSeleccionado() {
+		textAreaEstadoActividades.setText("");
+
+		SolicitanteDto s = listSolicitantes.getSelectedValue();
+		TrimestreDTO t = (TrimestreDTO) getComboBoxTrimestres().getSelectedItem();
+
+		if (s == null || t == null) {
+			return;
+		}
+
+		try {
+			List<ActividadDto> actividades = matricula
+					.listarActividadesDeSolicitanteEnTrimestre_actividades(s.getDniSolicitantes(), t.getId());
+
+			StringBuilder sb = new StringBuilder();
+			sb.append("Solicitante: ").append(s.getNombre()).append(" ").append(s.getApellido()).append(" (")
+					.append(s.getDniSolicitantes()).append(")\n");
+			sb.append("Trimestre: ").append(t.getId()).append("  ").append(t.getFechaIni()).append(" - ")
+					.append(t.getFechaFin()).append("\n\n");
+
+			if (actividades == null || actividades.isEmpty()) {
+				sb.append("No tiene inscripciones en este trimestre.");
+			} else {
+				sb.append("Actividades:\n");
+				for (ActividadDto a : actividades) {
+					sb.append("• ").append(a.toString()).append("\n");
+				}
+			}
+
+			textAreaEstadoActividades.setText(sb.toString());
+
+		} catch (RuntimeException ex) {
+			JOptionPane.showMessageDialog(this, "Error cargando estado: " + ex.getMessage(), "Error",
+					JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private JButton getBtnListaDeEspera() {
+		if (btnListaDeEspera == null) {
+			btnListaDeEspera = new JButton("Ver solicitantes en lista de espera");
+			btnListaDeEspera.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					new VentanaSolicitantesEnListaDeEspera().setVisible(true);
+					;
+				}
+			});
+			btnListaDeEspera.setFont(new Font("Tahoma", Font.PLAIN, 14));
+			btnListaDeEspera.setBounds(35, 370, 258, 46);
+		}
+		return btnListaDeEspera;
 	}
 }

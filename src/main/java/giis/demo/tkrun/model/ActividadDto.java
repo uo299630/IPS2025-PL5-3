@@ -192,6 +192,10 @@ public class ActividadDto {
 		this.horaFin = horaFin;
 	}
 
+	public String toStringIdYNombre() {
+		return idActividad + " - " + nombre;
+	}
+
 	@Override
 	public String toString() {
 		return "Actividad nombre= " + nombre + ", estado= " + estado + " ";

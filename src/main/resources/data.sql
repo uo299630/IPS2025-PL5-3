@@ -17,10 +17,10 @@ INSERT INTO Monitores (dniMonitores, nombre, apellido, actividadesQueImparte, es
 ('88888888H', 'Miguel', 'Sánchez', 'Fútbol, Baloncesto', 'activo');
 
 DELETE FROM Trimestre;
-INSERT INTO Trimestre (fechaIni, fechaFin, numeroActividades, estado) VALUES
-('2025-01-10', '2025-03-31', 3, 'activo'),
-('2025-04-01', '2025-06-30', 2, 'activo'),
-('2025-10-01', '2025-12-30', 3, 'activo');
+INSERT INTO Trimestre (nombre,fechaIni, fechaFin, numeroActividades, estado) VALUES
+('Trimestre 1','2025-01-10', '2025-03-31', 3, 'activo'),
+('Trimestre 2','2025-04-01', '2025-06-30', 2, 'activo'),
+('Trimestre 3','2025-10-01', '2025-12-30', 3, 'activo');
 
 DELETE FROM Actividades;
 INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio, horaIni,horaFin) VALUES
@@ -46,12 +46,32 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
  'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00, '10:00', '12:00'),
 
 ('Fútbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', 120,
- 'Martes', 'Miguel Sánchez', 0, 'activo', 3, 75.00, '18:00', '20:00');
+ 'Martes', 'Miguel Sánchez', 0, 'activo', 3, 75.00, '18:00', '20:00'),
+ -- Caso 1: MISMA SALA, MISMO HORARIO → DEBE DETECTAR COLISIÓN
+('Yoga conflicto horario', 5, 10, '2025-01-20', '2025-03-25', 'Interior', '77777777G', 60,
+ 'Martes', 'Ana Rodríguez', 0, 'activo', 1, 40.00, '10:00', '11:00'),
+
+-- Caso 2: MISMA SALA, HORARIO DIFERENTE → NO DEBE HABER COLISIÓN
+('Yoga sin conflicto', 5, 10, '2025-01-20', '2025-03-25', 'Interior', '77777777G', 60,
+ 'Martes', 'Ana Rodríguez', 0, 'activo', 1, 40.00, '11:30', '12:30'),
+
+-- Caso 3: DIFERENTE FECHA, MISMO HORARIO → NO DEBE HABER COLISIÓN
+('Pilates otro trimestre', 5, 10, '2025-07-01', '2025-09-30', 'Interior', '77777777G', 60,
+ 'Martes', 'Ana Rodríguez', 0, 'activo', 2, 45.00, '10:00', '11:00'),
+
+-- Caso 4: MISMA SALA, PARCIALMENTE SOLAPADO → DEBE DETECTAR COLISIÓN
+('Pilates parcial conflicto', 5, 10, '2025-01-20', '2025-03-25', 'Interior', '77777777G', 60,
+ 'Martes', 'Ana Rodríguez', 0, 'activo', 1, 45.00, '10:30', '11:30');
 
 DELETE FROM ListaEspera;
 INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES
 ('55555555E', 1, '2025-01-10', 1, 'activo'),
-('66666666F', 2, '2025-01-18', 2, 'activo');
+('66666666F', 2, '2025-01-18', 2, 'activo'),
+('66666466F', 4, '2025-01-18', 3, 'activo'),
+('66663666F', 2, '2025-01-19', 4, 'activo'),
+('66616666F', 2, '2025-01-20', 5, 'activo'),
+('66669666F', 2, '2025-01-21', 6, 'activo');
+
 
 -- =============================
 -- SOLICITANTES
@@ -106,13 +126,37 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('12121212N', 8, 75.00, '2025-11-12', '2025-12-25', 'activo'),
 ('99999999K', 8, 75.00, '2025-10-12', '2025-12-25', 'activo');
 
+DELETE FROM Salas;
 
+INSERT INTO Salas (nombre, idActividad, idInstalaciones, estado) VALUES
+-- Sala asociada a instalación reservada (Actividad 2 - Caminata por montaña)
+('Sala Multiusos 1', 2, 1, 'reservado'),
+
+-- Salas asociadas a instalaciones libres
+('Sala Yoga & Pilates', NULL, 2, 'sin reservar'),
+('Sala Fitness', NULL, 3, 'sin reservar'),
+('Sala Polideportiva', NULL, 4, 'sin reservar'),
+('Sala Natación Cubierta', NULL, 5, 'sin reservar'),
+('Sala Tenis Exterior', NULL, 6, 'sin reservar'),
+('Sala Baloncesto Principal', NULL, 7, 'sin reservar'),
+('Sala de Reuniones', NULL, 8, 'sin reservar'),
+('Sala Entrenamiento Personal', NULL, 9, 'sin reservar'),
+('Sala Gimnasio', NULL, 10, 'sin reservar');
+
+DELETE FROM ReservasSalas;
+
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado)
+VALUES (1, 4, '2025-03-10', '2025-06-10','16:00', '18:00', 'reservado');
+
+-- Otra reserva el mismo día, diferente horario
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado)
+VALUES (1, NULL, '2025-03-10', '2025-06-10', '09:00', '12:00', 'reservado');
 
 DELETE FROM Instalaciones;
 
 INSERT INTO Instalaciones (idActividad, fechaIniReserva, fechaFinReserva, precio, horaIniReserva, horaFinReserva, estado) VALUES
 -- Reservada (ya en uso)
-(2, '2025-01-20', '2025-03-25', 60.00, '10:00', '11:00', 'reservado'),
+(2, '2025-01-20', '2025-03-25', 60.00, '10:00', '11:00', 'sin reservar'),
 
 -- Instalaciones sin reservar (disponibles)
 (NULL, NULL, NULL, 25.00, NULL, NULL, 'sin reservar'),

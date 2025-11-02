@@ -29,199 +29,260 @@ import giis.demo.tkrun.service.TrimestreDao;
  * Ventana para configurar un trimestre con todas las fechas.
  */
 public class VentanaPlanificarTrimestre extends JFrame {
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    private JTextField txtFechaIni, txtFechaFin;
-    private JTextField txtIniMatUni, txtFinMatUni;
-    private JTextField txtIniMatFam, txtFinMatFam;
-    private JTextField txtIniMatPub, txtFinMatPub;
-    private TrimestreDao dao = new TrimestreDao();
-    private ActividadDao adao = new ActividadDao();
-    private JTable tablaTrimestres;
-    private DefaultTableModel modeloTabla;
+	private JTextField txtFechaIni, txtFechaFin;
+	private JTextField txtIniMatUni, txtFinMatUni;
+	private JTextField txtIniMatFam, txtFinMatFam;
+	private JTextField txtIniMatPub, txtFinMatPub;
+	private TrimestreDao dao = new TrimestreDao();
+	private ActividadDao adao = new ActividadDao();
+	private JTable tablaTrimestres;
+	private DefaultTableModel modeloTabla;
+	private JTextField txtNombreTrimestre;
 
-    public VentanaPlanificarTrimestre() {
-        setTitle("Configurar Trimestre");
-        setSize(800, 600);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLayout(new BorderLayout(10, 10));
+	public VentanaPlanificarTrimestre() {
+		setTitle("Configurar Trimestre");
+		setSize(800, 600);
+		setLocationRelativeTo(null);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setLayout(new BorderLayout(10, 10));
 
-        JLabel lblTitulo = new JLabel("Planificar nuevo trimestre", SwingConstants.CENTER);
-        lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 18));
-        add(lblTitulo, BorderLayout.NORTH);
+		JLabel lblTitulo = new JLabel("Planificar nuevo trimestre", SwingConstants.CENTER);
+		lblTitulo.setFont(new Font("SansSerif", Font.BOLD, 18));
+		add(lblTitulo, BorderLayout.NORTH);
 
-        // === PANEL FORMULARIO ===
-        JPanel panelForm = new JPanel(new GridLayout(8, 2, 10, 8));
-        panelForm.setBorder(BorderFactory.createTitledBorder("Datos del trimestre"));
+		// === PANEL FORMULARIO ===
+		JPanel panelForm = new JPanel(new GridLayout(9, 2, 10, 8));
+		panelForm.setBorder(BorderFactory.createTitledBorder("Datos del trimestre"));
 
-        panelForm.add(new JLabel("Fecha inicio actividades:"));
-        txtFechaIni = new JTextField();
-        panelForm.add(txtFechaIni);
+		// Nombre del trimestre
+		panelForm.add(new JLabel("Nombre del trimestre:"));
+		txtNombreTrimestre = new JTextField();
+		panelForm.add(txtNombreTrimestre);
 
-        panelForm.add(new JLabel("Fecha fin actividades:"));
-        txtFechaFin = new JTextField();
-        panelForm.add(txtFechaFin);
+		// Fechas de actividades
+		panelForm.add(new JLabel("Fecha inicio actividades:"));
+		txtFechaIni = new JTextField();
+		panelForm.add(txtFechaIni);
 
-        panelForm.add(new JLabel("Inicio matrícula personal Uni:"));
-        txtIniMatUni = new JTextField();
-        panelForm.add(txtIniMatUni);
+		panelForm.add(new JLabel("Fecha fin actividades:"));
+		txtFechaFin = new JTextField();
+		panelForm.add(txtFechaFin);
 
-        panelForm.add(new JLabel("Fin matrícula personal Uni:"));
-        txtFinMatUni = new JTextField();
-        panelForm.add(txtFinMatUni);
+		// Matrícula personal Universidad
+		panelForm.add(new JLabel("Inicio matrícula personal Uni:"));
+		txtIniMatUni = new JTextField();
+		panelForm.add(txtIniMatUni);
 
-        panelForm.add(new JLabel("Inicio matrícula familiares:"));
-        txtIniMatFam = new JTextField();
-        panelForm.add(txtIniMatFam);
+		panelForm.add(new JLabel("Fin matrícula personal Uni:"));
+		txtFinMatUni = new JTextField();
+		panelForm.add(txtFinMatUni);
 
-        panelForm.add(new JLabel("Fin matrícula familiares:"));
-        txtFinMatFam = new JTextField();
-        panelForm.add(txtFinMatFam);
+		// Matrícula familiares
+		panelForm.add(new JLabel("Inicio matrícula familiares:"));
+		txtIniMatFam = new JTextField();
+		panelForm.add(txtIniMatFam);
 
-        panelForm.add(new JLabel("Inicio matrícula público general:"));
-        txtIniMatPub = new JTextField();
-        panelForm.add(txtIniMatPub);
+		panelForm.add(new JLabel("Fin matrícula familiares:"));
+		txtFinMatFam = new JTextField();
+		panelForm.add(txtFinMatFam);
 
-        panelForm.add(new JLabel("Fin matrícula público general:"));
-        txtFinMatPub = new JTextField();
-        panelForm.add(txtFinMatPub);
+		// Matrícula público general
+		panelForm.add(new JLabel("Inicio matrícula público general:"));
+		txtIniMatPub = new JTextField();
+		panelForm.add(txtIniMatPub);
 
-        // === TABLA ===
-        String[] datos = new String[]{"ID", "Inicio", "Fin", "Estado", "Actividad"};
-        int columnas = 0;
-        DefaultTableModel modeloNoEditable = new DefaultTableModel(datos, columnas) {
+		panelForm.add(new JLabel("Fin matrícula público general:"));
+		txtFinMatPub = new JTextField();
+		panelForm.add(txtFinMatPub);
+
+		// === TABLA ===
+		String[] datos = new String[] { "ID", "Nombre", "Inicio", "Fin", "Estado", "Actividad" };
+		int columnas = 0;
+		DefaultTableModel modeloNoEditable = new DefaultTableModel(datos, columnas) {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-            public boolean isCellEditable(int row, int column) {
-                return false; // Ninguna celda editable
-            }
-        };
-        modeloTabla = modeloNoEditable;
-        tablaTrimestres = new JTable(modeloTabla);
-        tablaTrimestres.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        
-        JScrollPane scrollTabla = new JScrollPane(tablaTrimestres);
-        scrollTabla.setBorder(BorderFactory.createTitledBorder("Trimestres existentes"));
+			public boolean isCellEditable(int row, int column) {
+				return false; // Ninguna celda editable
+			}
+		};
+		modeloTabla = modeloNoEditable;
+		tablaTrimestres = new JTable(modeloTabla);
+		tablaTrimestres.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        // === PANEL CENTRAL (formulario + tabla) ===
-        JPanel panelCentral = new JPanel();
-        panelCentral.setLayout(new BorderLayout(10, 10));
-        panelCentral.add(panelForm, BorderLayout.NORTH);
-        panelCentral.add(scrollTabla, BorderLayout.CENTER);
-        add(panelCentral, BorderLayout.CENTER);
+		JScrollPane scrollTabla = new JScrollPane(tablaTrimestres);
+		scrollTabla.setBorder(BorderFactory.createTitledBorder("Trimestres existentes"));
 
-        // === PANEL BOTONES (ABAJO) ===
-        JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
-        JButton btnGuardar = new JButton("Guardar trimestre");
+		// === PANEL CENTRAL (formulario + tabla) ===
+		JPanel panelCentral = new JPanel();
+		panelCentral.setLayout(new BorderLayout(10, 10));
+		panelCentral.add(panelForm, BorderLayout.NORTH);
+		panelCentral.add(scrollTabla, BorderLayout.CENTER);
+		add(panelCentral, BorderLayout.CENTER);
 
-        JButton btnNuevo = new JButton("Nuevo trimestre");
-        JButton btnAbrirPlazo = new JButton("Abrir plazo libre");
+		// === PANEL BOTONES (ABAJO) ===
+		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
+		JButton btnGuardar = new JButton("Guardar trimestre");
 
-        panelBotones.add(btnGuardar);
+		JButton btnNuevo = new JButton("Nuevo trimestre");
+		JButton btnAbrirPlazo = new JButton("Abrir plazo libre");
 
-        panelBotones.add(btnNuevo);
-        panelBotones.add(btnAbrirPlazo);
-        add(panelBotones, BorderLayout.SOUTH);
+		panelBotones.add(btnGuardar);
 
-        // === ACCIONES ===
-        btnGuardar.addActionListener(e -> guardarTrimestre());
+		panelBotones.add(btnNuevo);
+		panelBotones.add(btnAbrirPlazo);
+		add(panelBotones, BorderLayout.SOUTH);
 
-        btnNuevo.addActionListener(e -> limpiarFormulario());
-        btnAbrirPlazo.addActionListener(e -> abrirPlazoLibre());
+		// === ACCIONES ===
+		btnGuardar.addActionListener(e -> guardarTrimestre());
 
-        cargarTrimestresEnTabla();
-    }
+		btnNuevo.addActionListener(e -> limpiarFormulario());
+		btnAbrirPlazo.addActionListener(e -> abrirPlazoLibre());
 
+		cargarTrimestresEnTabla();
+	}
 
+	private void guardarTrimestre() {
+		try {
+			String nombre = txtNombreTrimestre.getText().trim();
+			if (nombre.isEmpty()) {
+				JOptionPane.showMessageDialog(this, "Debe ingresar un nombre para el trimestre.", "Error",
+						JOptionPane.ERROR_MESSAGE);
+				return;
+			}
 
+			LocalDate fechaIni = LocalDate.parse(txtFechaIni.getText().trim());
+			LocalDate fechaFin = LocalDate.parse(txtFechaFin.getText().trim());
+			LocalDate iniMatUni = LocalDate.parse(txtIniMatUni.getText().trim());
+			LocalDate finMatUni = LocalDate.parse(txtFinMatUni.getText().trim());
+			LocalDate iniMatFam = LocalDate.parse(txtIniMatFam.getText().trim());
+			LocalDate finMatFam = LocalDate.parse(txtFinMatFam.getText().trim());
+			LocalDate iniMatPub = LocalDate.parse(txtIniMatPub.getText().trim());
+			LocalDate finMatPub = LocalDate.parse(txtFinMatPub.getText().trim());
 
-    private void guardarTrimestre() {
-        try {
-            LocalDate fechaIni = LocalDate.parse(txtFechaIni.getText().trim());
-            LocalDate fechaFin = LocalDate.parse(txtFechaFin.getText().trim());
-            LocalDate iniMatUni = LocalDate.parse(txtIniMatUni.getText().trim());
-            LocalDate finMatUni = LocalDate.parse(txtFinMatUni.getText().trim());
-            LocalDate iniMatFam = LocalDate.parse(txtIniMatFam.getText().trim());
-            LocalDate finMatFam = LocalDate.parse(txtFinMatFam.getText().trim());
-            LocalDate iniMatPub = LocalDate.parse(txtIniMatPub.getText().trim());
-            LocalDate finMatPub = LocalDate.parse(txtFinMatPub.getText().trim());
+			if (!validarFechasTrimestre(fechaIni, fechaFin, iniMatUni, finMatUni, iniMatFam, finMatFam, iniMatPub,
+					finMatPub)) {
+				return;
+			}
 
-            dao.insertarTrimestre(fechaIni, fechaFin,
-                    iniMatUni, finMatUni,
-                    iniMatFam, finMatFam,
-                    iniMatPub, finMatPub,
-                    "activo");
+			dao.insertarTrimestre(nombre, fechaIni, fechaFin, iniMatUni, finMatUni, iniMatFam, finMatFam, iniMatPub,
+					finMatPub, "activo");
 
-            JOptionPane.showMessageDialog(this, "Trimestre guardado correctamente.", "Éxito",
-                    JOptionPane.INFORMATION_MESSAGE);
-            	cargarTrimestresEnTabla();
-        } catch (DateTimeParseException ex) {
-            JOptionPane.showMessageDialog(this, "Formato de fecha incorrecto. Use YYYY-MM-DD.", "Error",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }
+			JOptionPane.showMessageDialog(this, "Trimestre '" + nombre + "' guardado correctamente.", "Éxito",
+					JOptionPane.INFORMATION_MESSAGE);
 
-    private void abrirPlazoLibre() {
-    	//Hacer que se muestre si el plazo esta libre o no
-    	int selectedRow = tablaTrimestres.getSelectedRow();
-    	if (selectedRow != -1) {
-    	    int idTrimestre = (int) modeloTabla.getValueAt(selectedRow, 0); // columna 0 = idTrimestre
-    	    Object actividadObj = modeloTabla.getValueAt(selectedRow, 4);   // columna 4 = idActividad o "Sin actividades"
-    	    
-    	    if (actividadObj instanceof Integer) {
-    	        int idActividad = (int) actividadObj;
-    	        
-    	        boolean libre = adao.hayPlazas(idActividad); // ahora pasamos el id del Trimestre
-    	        if (libre) {
-    	            adao.abrirPlazoLibreActividad(idActividad); // método nuevo
-    	            cargarTrimestresEnTabla();
-    	            JOptionPane.showMessageDialog(this, "Plazo libre abierto para la actividad " + idActividad + " del trimestre " + idTrimestre, "Éxito",
-    	                    JOptionPane.INFORMATION_MESSAGE);
-    	        } else {
-    	            JOptionPane.showMessageDialog(this, "No hay hueco para esa actividad.", "Error",
-    	                    JOptionPane.ERROR_MESSAGE);
-    	        }
-    	    } else {
-    	        JOptionPane.showMessageDialog(this, "El trimestre seleccionado no tiene actividades válidas.", "Error",
-    	                JOptionPane.ERROR_MESSAGE);
-    	    }
-    	} else {
-    	    JOptionPane.showMessageDialog(this, "No se ha seleccionado ninguna fila.", "Error",
-    	            JOptionPane.ERROR_MESSAGE);
-    	}
-    }
-    private void cargarTrimestresEnTabla() {
-        modeloTabla.setRowCount(0);
-        for (TrimestreDTO t : dao.getAllTrimestres()) {
-            ArrayList<Integer> actividades = adao.getActividadesPorTrimestre(t.getId());
-            
-            if (actividades.isEmpty()) {
-                modeloTabla.addRow(new Object[]{
-                    t.getId(), t.getFechaIni(), t.getFechaFin(), "inactivo", "Sin actividades"
-                });
-            } else {
-                for (Integer idActividad : actividades) {
-                    modeloTabla.addRow(new Object[]{
-                        t.getId(), t.getFechaIni(), t.getFechaFin(), adao.getEstadoActividad(idActividad), idActividad
-                    });
-                }
-            }
-        }
-    }
-    
-    private void limpiarFormulario() {
-        txtFechaIni.setText("");
-        txtFechaFin.setText("");
-        txtIniMatUni.setText("");
-        txtFinMatUni.setText("");
-        txtIniMatFam.setText("");
-        txtFinMatFam.setText("");
-        txtIniMatPub.setText("");
-        txtFinMatPub.setText("");
-        //trimestreSeleccionado = -1;
-        JOptionPane.showMessageDialog(this, "Formulario limpio. Listo para crear un nuevo trimestre.");
-    }
+			cargarTrimestresEnTabla();
+
+		} catch (DateTimeParseException ex) {
+			JOptionPane.showMessageDialog(this,
+					"Formato de fecha incorrecto. Use el formato YYYY-MM-DD (ejemplo: 2025-01-15).", "Error de formato",
+					JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	/**
+	 * Valida que las fechas del trimestre sean coherentes: - El trimestre tiene
+	 * inicio < fin - Todas las matrículas terminan antes del inicio de actividades
+	 * - Los plazos de matrícula son consecutivos y en orden (no necesariamente día
+	 * siguiente)
+	 */
+	private boolean validarFechasTrimestre(LocalDate fechaIni, LocalDate fechaFin, LocalDate iniMatUni,
+			LocalDate finMatUni, LocalDate iniMatFam, LocalDate finMatFam, LocalDate iniMatPub, LocalDate finMatPub) {
+
+		// Comprobar que el trimestre tenga fechas válidas
+		if (!fechaIni.isBefore(fechaFin)) {
+			JOptionPane.showMessageDialog(this, "La fecha de inicio del trimestre debe ser anterior a la fecha de fin.",
+					"Error de fechas", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+
+		// Comprobar que todas las matrículas terminan antes del inicio del trimestre
+		if (!finMatPub.isBefore(fechaIni)) {
+			JOptionPane.showMessageDialog(this,
+					"Las matrículas deben finalizar antes del inicio de actividades (" + fechaIni + ").",
+					"Error de fechas", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+
+		// Validar orden entre los plazos (ya no exige que sean consecutivos exactos,
+		// solo en orden)
+		if (!(iniMatUni.isBefore(finMatUni) && finMatUni.isBefore(iniMatFam) && iniMatFam.isBefore(finMatFam)
+				&& finMatFam.isBefore(iniMatPub) && iniMatPub.isBefore(finMatPub))) {
+
+			JOptionPane.showMessageDialog(this,
+					"Las fechas de matrícula deben estar en orden cronológico:\n"
+							+ "Universitarios → Familiares → Público general",
+					"Error de fechas", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+
+		return true; // Todas las validaciones superadas
+	}
+
+	private void abrirPlazoLibre() {
+		// Hacer que se muestre si el plazo esta libre o no
+		int selectedRow = tablaTrimestres.getSelectedRow();
+		if (selectedRow != -1) {
+			int idTrimestre = (int) modeloTabla.getValueAt(selectedRow, 0); // columna 0 = idTrimestre
+			Object actividadObj = modeloTabla.getValueAt(selectedRow, 5); // columna 4 = idActividad o "Sin actividades"
+
+			if (actividadObj instanceof Integer) {
+				int idActividad = (int) actividadObj;
+
+				boolean libre = adao.hayPlazas(idActividad); // ahora pasamos el id del Trimestre
+				if (libre) {
+					adao.abrirPlazoLibreActividad(idActividad); // método nuevo
+					cargarTrimestresEnTabla();
+					JOptionPane.showMessageDialog(this,
+							"Plazo libre abierto para la actividad " + idActividad + " del trimestre " + idTrimestre,
+							"Éxito", JOptionPane.INFORMATION_MESSAGE);
+				} else {
+					JOptionPane.showMessageDialog(this, "No hay hueco para esa actividad.", "Error",
+							JOptionPane.ERROR_MESSAGE);
+				}
+			} else {
+				JOptionPane.showMessageDialog(this, "El trimestre seleccionado no tiene actividades válidas.", "Error",
+						JOptionPane.ERROR_MESSAGE);
+			}
+		} else {
+			JOptionPane.showMessageDialog(this, "No se ha seleccionado ninguna fila.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private void cargarTrimestresEnTabla() {
+		modeloTabla.setRowCount(0);
+
+		for (TrimestreDTO t : dao.getAllTrimestres()) {
+			ArrayList<Integer> actividades = adao.getActividadesPorTrimestre(t.getId());
+
+			if (actividades.isEmpty()) {
+				// Si el trimestre no tiene actividades
+				modeloTabla.addRow(new Object[] { t.getId(), t.getNombre(), t.getFechaIni(), t.getFechaFin(),
+						"inactivo", "Sin actividades" });
+			} else {
+				// Si tiene actividades
+				for (Integer idActividad : actividades) {
+					modeloTabla.addRow(new Object[] { t.getId(), t.getNombre(), t.getFechaIni(), t.getFechaFin(),
+							adao.getEstadoActividad(idActividad), idActividad });
+				}
+			}
+		}
+	}
+
+	private void limpiarFormulario() {
+		txtFechaIni.setText("");
+		txtFechaFin.setText("");
+		txtIniMatUni.setText("");
+		txtFinMatUni.setText("");
+		txtIniMatFam.setText("");
+		txtFinMatFam.setText("");
+		txtIniMatPub.setText("");
+		txtFinMatPub.setText("");
+		// trimestreSeleccionado = -1;
+		JOptionPane.showMessageDialog(this, "Formulario limpio. Listo para crear un nuevo trimestre.");
+	}
 
 }
