@@ -82,9 +82,6 @@ public class VentanaSolicitanteHorarios extends JFrame {
 
 	}
 
-//    public static void main(String[] args) {
-//        SwingUtilities.invokeLater(() -> new VentanaSolicitanteHorarios().setVisible(true));
-//    }
 	private JLabel getLbHorario() {
 		if (lbHorario == null) {
 			lbHorario = new JLabel("Horario semanal de actividades deportivas:");
@@ -163,15 +160,6 @@ public class VentanaSolicitanteHorarios extends JFrame {
 		}
 		return scrollPane;
 	}
-
-//	private JTextArea getTxtAreaActividades() {
-//		if (txtAreaActividades == null) {
-//			txtAreaActividades = new JTextArea();
-//			txtAreaActividades.setFont(new Font("Monospaced", Font.PLAIN, 15));
-//			txtAreaActividades.setEditable(false);
-//		}
-//		return txtAreaActividades;
-//	}
 
 	private JTable getTableActividades() {
 		if (tableActividades == null) {

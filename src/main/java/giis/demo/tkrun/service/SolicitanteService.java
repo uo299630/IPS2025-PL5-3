@@ -1,6 +1,5 @@
 package giis.demo.tkrun.service;
 
-import java.sql.Time;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -115,11 +114,6 @@ public class SolicitanteService {
 		default:
 			return -1;
 		}
-	}
-
-	private int getHoraFila(Time horaIni) {
-		int hora = horaIni.toLocalTime().getHour();
-		return hora >= 0 && hora < 24 ? hora : -1;
 	}
 
 	public void setAllTrimestres() {
