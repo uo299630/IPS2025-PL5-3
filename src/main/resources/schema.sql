@@ -73,6 +73,8 @@ CREATE TABLE Actividades (
     duracion INTEGER NOT NULL,
     dias TEXT,
     responsable TEXT,
+    horaIni TIME,
+    horaFin TIME,
     anulada INTEGER CHECK (anulada IN (0,1)) DEFAULT 0,
     estado TEXT CHECK (estado IN ('activo','borrado','plazo_libre','inactivo')) NOT NULL DEFAULT 'inactivo',
     idTrimestre INTEGER NOT NULL,

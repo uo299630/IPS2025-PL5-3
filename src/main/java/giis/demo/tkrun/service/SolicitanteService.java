@@ -1,5 +1,6 @@
 package giis.demo.tkrun.service;
 
+import java.sql.Time;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -7,68 +8,124 @@ import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.TrimestreDTO;
 
 public class SolicitanteService {
-	
+
 	private List<ActividadDto> actividades;
 	private List<TrimestreDTO> trimestres;
 	private String idSolicitante;
-	 private HorarioService hs = new HorarioService();
-	 private MatriculaService ms = new MatriculaService();
-	 private String[] diasSemana= {"Lunes","Martes","Miercoles","Jueves","Viernes","Sábados"};
-	 private String format = "         ";
-	 private boolean primera;
-	
+	private HorarioService hs = new HorarioService();
+	private MatriculaService ms = new MatriculaService();
+	private String[] diasSemana = { "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sábados" };
+	private String format = "         ";
+	private boolean primera;
 
-    public void setActividades(List<ActividadDto> actividades) {
-        this.actividades = actividades;
-    }
+	public void setActividades(List<ActividadDto> actividades) {
+		this.actividades = actividades;
+	}
 
 	public String getActividades(int trimestre) {
 		actividades = hs.getActividadesPorTrimestre(trimestre);
 		setAllTrimestres();
 		if (actividades.isEmpty()) {
-            return "No hay actividades disponibles este trimestre.";
-        }
+			return "No hay actividades disponibles este trimestre.";
+		}
 		StringBuilder sb = new StringBuilder();
-		sb.append("===== Horario trimestre ").append(trimestre).
-		append(getFechaIniTrimestre(trimestre)).append(" =====\n");
-		for(String dia :diasSemana) {
+		sb.append("===== Horario trimestre ").append(trimestre).append(getFechaIniTrimestre(trimestre))
+				.append(" =====\n");
+		for (String dia : diasSemana) {
 			primera = true;
-			for(ActividadDto a : actividades) {
-				if(a.getDias().equals(dia)) {
-					if(primera) {
+			for (ActividadDto a : actividades) {
+				if (a.getDias().equals(dia)) {
+					if (primera) {
 						sb.append(dia).append(" :");
 						primera = !primera;
-					}else {
+					} else {
 						sb.append(format);
 					}
 					;
-					sb.append(a.getNombre()).
-					append(",Id: ").append(a.getIdActividad()).append(",Fecha: ").
-					append(a.getFechaIni()).append(" - ").append(a.getFechaFin()).
-					append("   Monitor: ").append(a.getDniMonitores()).
-					append("\n");
+					sb.append(a.getNombre()).append(",Id: ").append(a.getIdActividad()).append(",Fecha: ")
+							.append(a.getFechaIni()).append(" - ").append(a.getFechaFin()).append("   Monitor: ")
+							.append(a.getDniMonitores()).append("\n");
 				}
 			}
 		}
-		
+
 		return sb.toString();
-		
+
 	}
-	
+
 	private String getFechaIniTrimestre(int trimestre) {
 		StringBuilder sb = new StringBuilder();
-		LocalDate i = trimestres.get(trimestre-1).getFechaIni();
-		LocalDate f = trimestres.get(trimestre-1).getFechaFin();
-		
+		LocalDate i = trimestres.get(trimestre - 1).getFechaIni();
+		LocalDate f = trimestres.get(trimestre - 1).getFechaFin();
+
 		sb.append("  ").append(i).append(" - ").append(f);
 		return sb.toString();
-		
+
+	}
+
+	public Object[][] getActividadesParaTabla(int trimestre) {
+		actividades = hs.getActividadesPorTrimestre(trimestre);
+		setAllTrimestres();
+
+		if (actividades.isEmpty()) {
+			return new Object[0][0];
+		}
+
+		Object[][] data = new Object[14][7];
+		for (int i = 0; i < 14; i++) {
+			data[i][0] = String.format("%02d:00", i + 8);
+		}
+
+		for (ActividadDto actividad : actividades) {
+			int colDia = getDiaColumna(actividad.getDias());
+			if (colDia == -1 || actividad.getHoraIni() == null || actividad.getHoraFin() == null)
+				continue;
+
+			int horaInicio = actividad.getHoraIni().toLocalTime().getHour();
+			int horaFin = actividad.getHoraFin().toLocalTime().getHour();
+
+			for (int h = horaInicio; h < horaFin; h++) {
+				int fila = h - 8;
+				if (fila >= 0 && fila < 14) {
+					if (data[fila][colDia] == null)
+						data[fila][colDia] = actividad.getNombre() + " (ID:" + actividad.getIdActividad() + ")";
+					else
+						data[fila][colDia] += ", " + actividad.getNombre() + " (ID:" + actividad.getIdActividad() + ")";
+				}
+			}
+		}
+
+		return data;
+	}
+
+	private int getDiaColumna(String dia) {
+		switch (dia) {
+		case "Lunes":
+			return 1;
+		case "Martes":
+			return 2;
+		case "Miércoles":
+			return 3;
+		case "Jueves":
+			return 4;
+		case "Viernes":
+			return 5;
+		case "Sábado":
+			return 6;
+		default:
+			return -1;
+		}
+	}
+
+	private int getHoraFila(Time horaIni) {
+		int hora = horaIni.toLocalTime().getHour();
+		return hora >= 0 && hora < 24 ? hora : -1;
 	}
 
 	public void setAllTrimestres() {
 		trimestres = hs.getTodosTrimestres();
 	}
-	
+
 	public void setSolicitante(String idSolicitante) {
 		this.idSolicitante = idSolicitante;
 	}
