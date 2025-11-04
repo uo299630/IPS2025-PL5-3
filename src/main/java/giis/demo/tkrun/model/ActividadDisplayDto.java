@@ -10,10 +10,9 @@ public class ActividadDisplayDto {
 	private String trimestreInicio;
 	private String trimestreFin;
 	private String estado;
-	private double horasAsistidas;
 	
 	public ActividadDisplayDto(String nombreActividad, String dias, int duracion, String fechaIni, String fechaFin,
-			String trimestreInicio, String trimestreFin, String estado, double horasAsistidas) {
+			String trimestreInicio, String trimestreFin, String estado) {
 		super();
 		this.nombreActividad = nombreActividad;
 		this.dias = dias;
@@ -23,7 +22,6 @@ public class ActividadDisplayDto {
 		this.trimestreInicio = trimestreInicio;
 		this.trimestreFin = trimestreFin;
 		this.estado = estado;
-		this.horasAsistidas = horasAsistidas;
 	}
 	public String getNombreActividad() {
 		return nombreActividad;
@@ -72,12 +70,6 @@ public class ActividadDisplayDto {
 	}
 	public void setEstado(String estado) {
 		this.estado = estado;
-	}
-	public double getHorasAsistidas() {
-		return horasAsistidas;
-	}
-	public void setHorasAsistidas(double horasAsistidas) {
-		this.horasAsistidas = horasAsistidas;
 	}
 	
 	

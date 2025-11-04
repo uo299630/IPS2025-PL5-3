@@ -285,4 +285,18 @@ public class MatriculaDao {
 			return null;
 		}
 	}
+	
+	public void actualizarEstadoMatricula(String dniSolicitante, int idActividad, String nuevoEstado) {
+		String sql = "UPDATE Matriculas SET estadoActSolicitante = ? WHERE dniSolicitante = ? AND idActividad = ?";
+		
+		try (Connection c = db.getConnection(); 
+				PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setString(1, nuevoEstado);
+			ps.setString(2, dniSolicitante);
+			ps.setInt(3, idActividad);
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
 }
