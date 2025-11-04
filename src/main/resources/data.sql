@@ -36,8 +36,8 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 ('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', 120,
  'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 65.00, '17:00', '19:00'),
 
-('Tenis', 1, 2, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', 60,
- 'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 55.00, '19:00', '20:00'),
+('Tenis', 1, 2, '2025-11-10', '2025-12-25', 'Deporte', '88888888H', 60,
+ 'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00, '19:00', '20:00'),
 
 ('Caminata por montaña p2', 1, 10, '2025-10-26', '2025-12-25', 'Aire libre', '88888888H', 60,
  'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00, '09:00', '10:00'),
@@ -70,7 +70,11 @@ INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto,
 ('66666466F', 4, '2025-01-18', 3, 'activo'),
 ('66663666F', 2, '2025-01-19', 4, 'activo'),
 ('66616666F', 2, '2025-01-20', 5, 'activo'),
-('66669666F', 2, '2025-01-21', 6, 'activo');
+('66669666F', 2, '2025-01-21', 6, 'activo'),
+('66669666F', 5, '2025-01-21', 1, 'activo'),
+('44444444D', 5, '2025-01-21', 2, 'activo'),
+('55555555E', 5, '2025-01-21', 3, 'activo');
+
 
 
 -- =============================

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import giis.demo.tkrun.model.ActividadDto;
+import giis.demo.tkrun.model.ListaEsperaDto;
 import giis.demo.tkrun.model.TrimestreDTO;
 
 public class SolicitanteService {
@@ -13,6 +14,7 @@ public class SolicitanteService {
 	private String idSolicitante;
 	private HorarioService hs = new HorarioService();
 	private MatriculaService ms = new MatriculaService();
+	private ListaDeEsperaDao le = new ListaDeEsperaDao();
 	private String[] diasSemana = { "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sábados" };
 	private String format = "         ";
 	private boolean primera;
@@ -130,6 +132,20 @@ public class SolicitanteService {
 
 	public void pagarMatricula(int idActividad) {
 		ms.pagarMatricula(idSolicitante, idActividad);
+	}
+
+	public boolean apuntarListaDeEspera(String dni, int idActividad) {
+		for (ListaEsperaDto list : le.listarPorActividad(idActividad)) {
+			if (list.getDniSolicitante().equals(dni)) {
+				return false;
+			}
+		}
+		le.addSolicitanteListaEspera(dni, idActividad);
+		return true;
+	}
+
+	public String getPuestoEspera(String idSolicitante, int idActividad) {
+		return le.getPuesto(idSolicitante, idActividad);
 	}
 
 }

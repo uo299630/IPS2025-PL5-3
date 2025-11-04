@@ -215,14 +215,31 @@ public class VentanaSolicitanteHorarios extends JFrame {
 		if (sid.isBlank() || sid.isEmpty()) {
 			JOptionPane.showMessageDialog(null, "Rellene el id por favor");
 		} else {
-			int id = Integer.parseInt(sid);
-			String respuesta = ss.matricular(id);
+			int idActividad = Integer.parseInt(sid);
+			String respuesta = ss.matricular(idActividad);
 			if (respuesta.equals("no_activo")) {
 				JOptionPane.showMessageDialog(null, "Esta actividad no esta disponible");
 			} else if (respuesta.equals("matriculado")) {
 				JOptionPane.showMessageDialog(null, "Usted ya esta matriculado de esta actividad");
 			} else if (respuesta.equals("lleno")) {
-				JOptionPane.showMessageDialog(null, "La actividad esta llena");
+				String[] opciones = { "Apuntarse", "Cancelar" };
+				int opcion = JOptionPane.showOptionDialog(null,
+						"La actividad esta llena, ¿quiere apuntarse a la lista de espera?", "Apuntarse lista de espera",
+						JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE, null, opciones, opciones[0]);
+				if (opcion == 0) {
+					boolean correct = ss.apuntarListaDeEspera(solicitante.getDniSolicitantes(), idActividad);
+					if (!correct) {
+						JOptionPane.showMessageDialog(null, "Ya estas apuntado a esta lista de espera");
+					} else {
+						JOptionPane.showMessageDialog(null,
+								"Has sido apuntado a la lista de espera "
+										+ ss.getPuestoEspera(solicitante.getDniSolicitantes(), idActividad)
+										+ ", te avisaremos si entras a la actividad");
+					}
+
+				} else {
+					JOptionPane.showMessageDialog(null, "Proceso cancelado");
+				}
 			} else if (respuesta.equals("fuera_plazo")) {
 				JOptionPane.showMessageDialog(null, "Ya termino el plazo para apuntarse a la actividad");
 			} else {
@@ -232,7 +249,7 @@ public class VentanaSolicitanteHorarios extends JFrame {
 						opciones[0]);
 
 				if (opcion == 0) {
-					ss.pagarMatricula(id);
+					ss.pagarMatricula(idActividad);
 					JOptionPane.showMessageDialog(null, "Matricula realizada con exito, gracias");
 				} else {
 					JOptionPane.showMessageDialog(null, "Proceso cancelado");
