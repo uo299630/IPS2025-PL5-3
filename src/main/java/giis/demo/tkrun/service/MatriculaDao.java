@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -138,15 +139,16 @@ public class MatriculaDao {
 	// ---------- Altas/Bajas ----------
 
 	// Crea matrícula (alta) con CURRENT_DATE como fechaIni; devuelve id
-	// generado
 	public int crearMatricula(String dniSolicitante, int idActividad, BigDecimal precio) {
-		final String sql = "INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado) "
+		final String sql = "INSERT INTO Matriculas "
+				+ "(dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante) "
 				+ "SELECT ?, a.idActividad, ?, "
 				+ "       CASE WHEN DATE('now') < a.fechaIni THEN a.fechaIni ELSE DATE('now') END AS fIni, "
-				+ "       a.fechaFin, 'activo' " + "FROM Actividades a " + "WHERE a.idActividad=?";
+				+ "       a.fechaFin, 'activo', 'admitida' " + "FROM Actividades a " + "WHERE a.idActividad = ?";
 
 		try (Connection c = db.getConnection();
 				PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
 			ps.setString(1, dniSolicitante);
 			ps.setBigDecimal(2, precio);
 			ps.setInt(3, idActividad);
@@ -157,8 +159,11 @@ public class MatriculaDao {
 			}
 
 			try (ResultSet rs = ps.getGeneratedKeys()) {
-				return rs.next() ? rs.getInt(1) : -1;
+				if (rs.next())
+					return rs.getInt(1);
+				return -1;
 			}
+
 		} catch (SQLException e) {
 			throw new RuntimeException("Error creando matrícula", e);
 		}
@@ -257,6 +262,44 @@ public class MatriculaDao {
 		}
 	}
 
+	public List<Object[]> getActividadesMatriculadas(String dniSolicitante) {
+		List<Object[]> lista = new ArrayList<>();
+
+		String sql = "SELECT a.idActividad, \r\n" + "	               a.nombre AS nombreActividad,\r\n"
+				+ "	               m.fechaIni, \r\n" + "	               m.fechaFin,\r\n"
+				+ "	               m.precio\r\n" + "	        FROM Matriculas m\r\n"
+				+ "	        JOIN Actividades a ON m.idActividad = a.idActividad\r\n"
+				+ "	        WHERE m.dniSolicitante = ?\r\n" + "	          AND m.estado = 'activo'\r\n"
+				+ "	          AND m.estadoActSolicitante = 'matriculada'\r\n" + "	        ORDER BY m.fechaIni"
+
+		;
+
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setString(1, dniSolicitante);
+
+			try (ResultSet rs = ps.executeQuery()) {
+				while (rs.next()) {
+					String nombre = rs.getString("nombreActividad");
+					int id = rs.getInt("idActividad");
+
+					LocalDate fechaIni = LocalDate.parse(rs.getString("fechaIni"));
+					LocalDate fechaFin = LocalDate.parse(rs.getString("fechaFin"));
+
+					long diasRestantes = ChronoUnit.DAYS.between(LocalDate.now(), fechaFin);
+					if (diasRestantes < 0)
+						diasRestantes = 0;
+
+					lista.add(new Object[] { nombre, id, diasRestantes });
+				}
+			}
+
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener actividades pendientes de " + dniSolicitante, e);
+		}
+
+		return lista;
+	}
+
 	private MatriculaDto map(ResultSet rs) throws SQLException {
 		int idMatricula = rs.getInt("idMatricula");
 		String dniSolicitante = rs.getString("dniSolicitante");
@@ -267,8 +310,10 @@ public class MatriculaDao {
 		LocalDate fechaFin = parseLocalDate(rs, "fechaFin");
 
 		String estado = rs.getString("estado");
+		String estadoActSolicitante = rs.getString("estadoActSolicitante");
 
-		return new MatriculaDto(idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado);
+		return new MatriculaDto(idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado,
+				estadoActSolicitante);
 	}
 
 	private LocalDate parseLocalDate(ResultSet rs, String col) throws SQLException {
@@ -283,6 +328,52 @@ public class MatriculaDao {
 			return LocalDate.parse(s);
 		} catch (DateTimeParseException e) {
 			return null;
+		}
+	}
+
+	public MatriculaDto getMatricula(int idActividad, String dniSolicitante) {
+		String sql = "SELECT idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante\r\n"
+				+ "        FROM Matriculas\r\n" + "        WHERE dniSolicitante = ? AND idActividad = ?";
+
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setString(1, dniSolicitante);
+			ps.setInt(2, idActividad);
+
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
+					return map(rs);
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException(
+					"Error al obtener matrícula de " + dniSolicitante + " para actividad " + idActividad, e);
+		}
+		return null;
+	}
+
+	public void updateMatricula(String dniSolicitante, int idActividad, MatriculaDto dto) {
+		String sql = "UPDATE Matriculas\r\n" + "        SET precio = ?,\r\n" + "            fechaIni = ?,\r\n"
+				+ "            fechaFin = ?,\r\n" + "            estado = ?,\r\n"
+				+ "            estadoActSolicitante = ?\r\n" + "        WHERE dniSolicitante = ? AND idActividad = ?";
+
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setBigDecimal(1, dto.getPrecio());
+			ps.setString(2, dto.getFechaIni() != null ? dto.getFechaIni().toString() : null);
+			ps.setString(3, dto.getFechaFin() != null ? dto.getFechaFin().toString() : null);
+			ps.setString(4, dto.getEstado());
+			ps.setString(5, dto.getEstadoActSolicitante());
+			ps.setString(6, dniSolicitante);
+			ps.setInt(7, idActividad);
+
+			int filas = ps.executeUpdate();
+			if (filas == 0) {
+				throw new RuntimeException("No se encontró matrícula para actualizar (" + dniSolicitante
+						+ ", actividad " + idActividad + ")");
+			}
+
+		} catch (SQLException e) {
+			throw new RuntimeException(
+					"Error al actualizar matrícula de " + dniSolicitante + " en actividad " + idActividad, e);
 		}
 	}
 }

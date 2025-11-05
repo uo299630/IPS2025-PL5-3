@@ -105,6 +105,7 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('88888888J', 1, 50.00, '2025-01-17', '2025-03-15', 'activo'),
 ('99999999K', 1, 50.00, '2025-01-17', '2025-03-15', 'activo'),
 
+
 -- Actividad 2: Pilates avanzado
 ('55555555E', 2, 60.00, '2025-01-20', '2025-03-25', 'activo'),
 ('11111112M', 2, 60.00, '2025-01-21', '2025-03-25', 'activo'),
@@ -126,9 +127,14 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('12121212N', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 ('11111112M', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 
+
 -- Futbol
 ('12121212N', 8, 75.00, '2025-11-12', '2025-12-25', 'activo'),
 ('99999999K', 8, 75.00, '2025-10-12', '2025-12-25', 'activo');
+
+INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante) VALUES
+
+('33333333C', 5, 50.00, '2025-11-04', '2025-11-11', 'activo', 'matriculada');
 
 DELETE FROM Salas;
 

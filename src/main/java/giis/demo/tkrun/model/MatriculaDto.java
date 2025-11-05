@@ -4,93 +4,113 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class MatriculaDto {
-    private int idMatricula;
-    private String dniSolicitante;
-    private int idActividad;
-    private BigDecimal precio;
-    private LocalDate fechaIni; // fecha de matrícula (alta)
-    private LocalDate fechaFin; // fecha de baja (si la hay)
-    private String estado; // "activo" o "borrado" (según su convención)
+	private int idMatricula;
+	private String dniSolicitante;
+	private int idActividad;
+	private BigDecimal precio;
+	private LocalDate fechaIni; // fecha de matrícula (alta)
+	private LocalDate fechaFin; // fecha de baja (si la hay)
+	private String estado;
+	private String estadoActSolicitante;
 
-    public MatriculaDto() {
-    }
+	public MatriculaDto() {
+	}
 
-    public MatriculaDto(int idMatricula, String dniSolicitante, int idActividad,
-	BigDecimal precio, LocalDate fechaIni, LocalDate fechaFin,
-	String estado) {
-	this.idMatricula = idMatricula;
-	this.dniSolicitante = dniSolicitante;
-	this.idActividad = idActividad;
-	this.precio = precio;
-	this.fechaIni = fechaIni;
-	this.fechaFin = fechaFin;
-	this.estado = estado;
-    }
+	public MatriculaDto(int idMatricula, String dniSolicitante, int idActividad, BigDecimal precio, LocalDate fechaIni,
+			LocalDate fechaFin, String estado) {
+		this.idMatricula = idMatricula;
+		this.dniSolicitante = dniSolicitante;
+		this.idActividad = idActividad;
+		this.precio = precio;
+		this.fechaIni = fechaIni;
+		this.fechaFin = fechaFin;
+		this.estado = estado;
+		this.estadoActSolicitante = "admitido";
+	}
 
-    public int getIdMatricula() {
-	return idMatricula;
-    }
+	public MatriculaDto(int idMatricula, String dniSolicitante, int idActividad, BigDecimal precio, LocalDate fechaIni,
+			LocalDate fechaFin, String estado, String estadoActSolicitante) {
+		this.idMatricula = idMatricula;
+		this.dniSolicitante = dniSolicitante;
+		this.idActividad = idActividad;
+		this.precio = precio;
+		this.fechaIni = fechaIni;
+		this.fechaFin = fechaFin;
+		this.estado = estado;
+		this.estadoActSolicitante = "estadoActSolicitante";
+	}
 
-    public void setIdMatricula(int idMatricula) {
-	this.idMatricula = idMatricula;
-    }
+	public int getIdMatricula() {
+		return idMatricula;
+	}
 
-    public String getDniSolicitante() {
-	return dniSolicitante;
-    }
+	public void setIdMatricula(int idMatricula) {
+		this.idMatricula = idMatricula;
+	}
 
-    public void setDniSolicitante(String dniSolicitante) {
-	this.dniSolicitante = dniSolicitante;
-    }
+	public String getDniSolicitante() {
+		return dniSolicitante;
+	}
 
-    public int getIdActividad() {
-	return idActividad;
-    }
+	public void setDniSolicitante(String dniSolicitante) {
+		this.dniSolicitante = dniSolicitante;
+	}
 
-    public void setIdActividad(int idActividad) {
-	this.idActividad = idActividad;
-    }
+	public int getIdActividad() {
+		return idActividad;
+	}
 
-    public BigDecimal getPrecio() {
-	return precio;
-    }
+	public void setIdActividad(int idActividad) {
+		this.idActividad = idActividad;
+	}
 
-    public void setPrecio(BigDecimal precio) {
-	this.precio = precio;
-    }
+	public BigDecimal getPrecio() {
+		return precio;
+	}
 
-    public LocalDate getFechaIni() {
-	return fechaIni;
-    }
+	public void setPrecio(BigDecimal precio) {
+		this.precio = precio;
+	}
 
-    public void setFechaIni(LocalDate fechaIni) {
-	this.fechaIni = fechaIni;
-    }
+	public LocalDate getFechaIni() {
+		return fechaIni;
+	}
 
-    public LocalDate getFechaFin() {
-	return fechaFin;
-    }
+	public void setFechaIni(LocalDate fechaIni) {
+		this.fechaIni = fechaIni;
+	}
 
-    public void setFechaFin(LocalDate fechaFin) {
-	this.fechaFin = fechaFin;
-    }
+	public LocalDate getFechaFin() {
+		return fechaFin;
+	}
 
-    public String getEstado() {
-	return estado;
-    }
+	public void setFechaFin(LocalDate fechaFin) {
+		this.fechaFin = fechaFin;
+	}
 
-    public void setEstado(String estado) {
-	this.estado = estado;
-    }
+	public String getEstado() {
+		return estado;
+	}
 
-    @Override
-    public String toString() {
-	String fechaIniStr = (fechaIni != null) ? fechaIni.toString() : "";
-	String fechaFinStr = (fechaFin != null) ? fechaFin.toString() : "";
+	public void setEstado(String estado) {
+		this.estado = estado;
+	}
 
-	return String.format("%s | Actividad: %d | %s - %s",
-	    dniSolicitante != null ? dniSolicitante : "DNI desconocido",
-	    idActividad, fechaIniStr, fechaFinStr);
-    }
+	public String getEstadoActSolicitante() {
+		return estadoActSolicitante;
+	}
+
+	public void setEstadoActSolicitante(String estadoActSolicitante) {
+		this.estadoActSolicitante = estadoActSolicitante;
+	}
+
+	@Override
+	public String toString() {
+		String fechaIniStr = (fechaIni != null) ? fechaIni.toString() : "";
+		String fechaFinStr = (fechaFin != null) ? fechaFin.toString() : "";
+
+		return String.format("%s | Actividad: %d | %s - %s",
+				dniSolicitante != null ? dniSolicitante : "DNI desconocido", idActividad, fechaIniStr, fechaFinStr);
+	}
 
 }

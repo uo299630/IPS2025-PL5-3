@@ -1,54 +1,70 @@
 package giis.demo.tkrun.view.solicitante;
 
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-
-import giis.demo.tkrun.model.SolicitanteDto;
-import java.awt.*;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+
+import giis.demo.tkrun.model.SolicitanteDto;
+
 public class VentanaSolicitanteOpciones extends JFrame {
 
-    private static final long serialVersionUID = 1L;
-    private JPanel contentPane;
-    public VentanaSolicitanteOpciones(SolicitanteDto solicitante) {
-        setTitle("Panel del Solicitante");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setBounds(100, 100, 500, 350);
-        setLocationRelativeTo(null);
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
 
-        contentPane = new JPanel();
-        contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
-        contentPane.setLayout(new GridLayout(4, 1, 10, 10));
-        setContentPane(contentPane);
+	public VentanaSolicitanteOpciones(SolicitanteDto solicitante) {
+		setTitle("Panel del Solicitante");
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setBounds(100, 100, 500, 403);
+		setLocationRelativeTo(null);
 
-        JLabel lblTitulo = new JLabel("Bienvenido, " + solicitante.getNombre());
-        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 20));
-        contentPane.add(lblTitulo);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
+		contentPane.setLayout(new GridLayout(5, 1, 10, 10));
+		setContentPane(contentPane);
 
-        JButton btnVerHorario = new JButton("Ver horario trimestral");
-        btnVerHorario.setFont(new Font("Tahoma", Font.PLAIN, 16));
-        btnVerHorario.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                new VentanaSolicitanteHorarios(solicitante).setVisible(true);
-            }
-        });
-        contentPane.add(btnVerHorario);
+		JLabel lblTitulo = new JLabel("Bienvenido, " + solicitante.getNombre());
+		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 20));
+		contentPane.add(lblTitulo);
 
-        JButton btnMisActividades = new JButton("Ver mis actividades");
-        btnMisActividades.setFont(new Font("Tahoma", Font.PLAIN, 16));
-        btnMisActividades.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-            	new VentanaMisActividades(solicitante).setVisible(true);
-            }
-        });
-        contentPane.add(btnMisActividades);
+		JButton btnVerHorario = new JButton("Ver horario trimestral");
+		btnVerHorario.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		btnVerHorario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaSolicitanteHorarios(solicitante).setVisible(true);
+			}
+		});
+		contentPane.add(btnVerHorario);
 
-        JButton btnSalir = new JButton("Cerrar sesión");
-        btnSalir.setFont(new Font("Tahoma", Font.PLAIN, 16));
-        btnSalir.addActionListener(e -> dispose());
-        contentPane.add(btnSalir);
-    }
+		JButton btnMisActividades = new JButton("Ver mis actividades");
+		btnMisActividades.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		btnMisActividades.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaMisActividades(solicitante).setVisible(true);
+			}
+		});
+		contentPane.add(btnMisActividades);
+
+		JButton btnSalir = new JButton("Cerrar sesión");
+		btnSalir.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		btnSalir.addActionListener(e -> dispose());
+
+		JButton btPendientes = new JButton("Pendientes");
+		btPendientes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaSolicitantePendientes(solicitante).setVisible(true);
+			}
+		});
+		btPendientes.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		contentPane.add(btPendientes);
+		contentPane.add(btnSalir);
+	}
 }

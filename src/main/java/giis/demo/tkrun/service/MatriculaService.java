@@ -1,31 +1,33 @@
 package giis.demo.tkrun.service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import giis.demo.tkrun.model.ActividadDto;
+import giis.demo.tkrun.model.MatriculaDto;
 
 public class MatriculaService {
-	 private MatriculaDao mdao = new MatriculaDao();
-	 private ActividadDao adao = new ActividadDao();
-	 
+	private MatriculaDao mdao = new MatriculaDao();
+	private ActividadDao adao = new ActividadDao();
 
 	public String matricular(String idSolicitante, int idActividad) {
 		ActividadDto act = adao.findById(idActividad);
-		if(act == null) {
+		if (act == null) {
 			return "no_activo";
 		}
 		LocalDate hoy = LocalDate.now();
-		if(mdao.yaMatriculado(idSolicitante, idActividad)) {
+		if (mdao.yaMatriculado(idSolicitante, idActividad)) {
 			return "matriculado";
-		}if(!adao.hayPlazas(idActividad)){
+		}
+		if (!adao.hayPlazas(idActividad)) {
 			return "lleno";
 		}
 		LocalDate finPlazo;
-		
-		if(act.getTipo().equals("Aire libre")){
-			
+
+		if (act.getTipo().equals("Aire libre")) {
+
 			finPlazo = act.getFechaIni().minusDays(10);
-		}else {
+		} else {
 			finPlazo = act.getFechaFin();
 		}
 
@@ -33,7 +35,6 @@ public class MatriculaService {
 			return "fuera_plazo";
 		}
 
-		
 		return "correct";
 	}
 
@@ -42,8 +43,18 @@ public class MatriculaService {
 		mdao.crearMatricula(idSolicitante, idActividad, act.getPrecio());
 	}
 
-	
+	public List<Object[]> getActividadesMatriculadas(String dniSolicitante) {
+		return mdao.getActividadesMatriculadas(dniSolicitante);
+	}
 
-	
-	
+	public void registrarMatricula(int idActividad, String dniSolicitantes) {
+		MatriculaDto dto = mdao.getMatricula(idActividad, dniSolicitantes);
+		ActividadDto act = adao.findById(idActividad);
+		dto.setFechaIni(LocalDate.now());
+		dto.setFechaFin(act.getFechaFin());
+		dto.setEstadoActSolicitante("admitida");
+
+		mdao.updateMatricula(dniSolicitantes, idActividad, dto);
+	}
+
 }

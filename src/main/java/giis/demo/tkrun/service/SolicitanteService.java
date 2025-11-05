@@ -148,4 +148,12 @@ public class SolicitanteService {
 		return le.getPuesto(idSolicitante, idActividad);
 	}
 
+	public List<Object[]> getActividadesMatriculadas(String dniSolicitante) {
+		return ms.getActividadesMatriculadas(dniSolicitante);
+	}
+
+	public void registrarMatricula(int idActividad, String dniSolicitantes) {
+		ms.registrarMatricula(idActividad, dniSolicitantes);
+	}
+
 }
