@@ -206,7 +206,7 @@ public class VentanaReservarInstalaciones extends JFrame {
 			}
 
 			idao.guardarEnBaseDeDatos(Integer.parseInt(idInstalacionStr), actividad.getIdActividad(), fechaIni,
-					fechaFin, String.valueOf(actividad.getHoraIni()), String.valueOf(actividad.getHoraFin()));
+			        fechaFin, String.valueOf(actividad.getHoraIni()), String.valueOf(actividad.getHoraFin()));
 
 			JOptionPane.showMessageDialog(this, "Reserva guardada correctamente.", "Éxito",
 					JOptionPane.INFORMATION_MESSAGE);
