@@ -71,4 +71,21 @@ public class AsistenciaDao {
 		}
 		return lista;
 	}
+	
+	public int contarAsistencias(String dniSolicitante, int idActividad) {
+		String sql = "SELECT COUNT(*) FROM Asistencias WHERE dniSolicitante=? AND idActividad=? AND presente=1";
+		try (Connection c = db.getConnection(); 
+				PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setString(1, dniSolicitante);
+			ps.setInt(2, idActividad);
+			try (ResultSet rs = ps.executeQuery()) {
+				if(rs.next()) {
+					return rs.getInt(1);
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return 0;
+	}
 }

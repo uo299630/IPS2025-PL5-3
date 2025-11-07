@@ -7,7 +7,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Time;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -141,26 +140,9 @@ public class ActividadDao {
 			estado = "Desconocido";
 		}
 
-		double horasTotales = horasAsistidas(rs);
-
 		return new ActividadDisplayDto(rs.getString("nombreActividad"), rs.getString("dias"), rs.getInt("duracion"),
 				rs.getString("FechaIni"), rs.getString("FechaFin"), rs.getString("fechaIniTrimestre"),
-				rs.getString("fechaFinTrimestre"), estado, horasTotales);
-	}
-
-	private double horasAsistidas(ResultSet rs) throws SQLException {
-		LocalDate fechaIni = LocalDate.parse(rs.getString("fechaIni"));
-		LocalDate fechaFin = LocalDate.parse(rs.getString("fechaFin"));
-		double duracionMin = rs.getDouble("duracion");
-
-		long semanas = ChronoUnit.WEEKS.between(fechaIni, fechaFin);
-
-		if (semanas < 1)
-			semanas = 1;
-
-		double horasPorSesion = duracionMin / 60.0;
-		double horasTotales = semanas * horasPorSesion;
-		return horasTotales;
+				rs.getString("fechaFinTrimestre"), estado);
 	}
 
 	// Añada esto dentro de ActividadDao
@@ -497,6 +479,23 @@ public class ActividadDao {
 			throw new RuntimeException("Error listando todas las actividades", e);
 		}
 		return out;
+	}
+	
+	public int getIdPorNombre(String nombreActividad) {
+		String sql = "SELECT idActividad FROM Actividades WHERE nombre = ?";
+		
+		try (Connection c = db.getConnection(); 
+				PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setString(1, nombreActividad);
+			try(ResultSet rs = ps.executeQuery()){
+				if(rs.next()) {
+					return rs.getInt("idActividad");
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return -1;
 	}
 
 }
