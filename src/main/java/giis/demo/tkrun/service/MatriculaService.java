@@ -9,6 +9,7 @@ import giis.demo.tkrun.model.MatriculaDto;
 public class MatriculaService {
 	private MatriculaDao mdao = new MatriculaDao();
 	private ActividadDao adao = new ActividadDao();
+	private ListaDeEsperaDao ldao = new ListaDeEsperaDao();
 
 	public String matricular(String idSolicitante, int idActividad) {
 		ActividadDto act = adao.findById(idActividad);
@@ -19,7 +20,7 @@ public class MatriculaService {
 		if (mdao.yaMatriculado(idSolicitante, idActividad)) {
 			return "matriculado";
 		}
-		if (!adao.hayPlazas(idActividad)) {
+		if (!adao.hayPlazas(idActividad) || ldao.tienePersonas(idActividad)) {
 			return "lleno";
 		}
 		LocalDate finPlazo;

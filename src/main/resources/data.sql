@@ -42,7 +42,7 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 ('Caminata por montaña p2', 1, 10, '2025-10-26', '2025-12-25', 'Aire libre', '88888888H', 60,
  'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00, '09:00', '10:00'),
 
-('Caminata por montaña p3', 1, 10, '2025-10-27', '2025-12-25', 'Aire libre', '88888888H', 120,
+('Caminata por montaña p3', 1, 10, '2025-11-27', '2025-12-25', 'Aire libre', '88888888H', 120,
  'Viernes', 'Miguel Sánchez', 0, 'activo', 3, 55.00, '10:00', '12:00'),
 
 ('Fútbol', 1, 10, '2025-10-10', '2025-12-25', 'Deporte', '88888888H', 120,
@@ -73,7 +73,10 @@ INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto,
 ('66669666F', 2, '2025-01-21', 6, 'activo'),
 ('66669666F', 5, '2025-01-21', 1, 'activo'),
 ('44444444D', 5, '2025-01-21', 2, 'activo'),
-('55555555E', 5, '2025-01-21', 3, 'activo');
+('55555555E', 5, '2025-01-21', 3, 'activo'),
+
+--Aunque haya plazas si hay alguien en lista de espera de dicha actividad lo metera a la lista
+('55555555E', 7, '2025-01-21', 3, 'activo');
 
 
 
@@ -127,6 +130,8 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('12121212N', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 ('11111112M', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 
+--PRueba
+('11111112M', 7, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 
 -- Futbol
 ('12121212N', 8, 75.00, '2025-11-12', '2025-12-25', 'activo'),

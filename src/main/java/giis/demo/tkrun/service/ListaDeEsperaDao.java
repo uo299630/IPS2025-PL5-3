@@ -144,4 +144,18 @@ public class ListaDeEsperaDao {
 
 	}
 
+	public boolean tienePersonas(int idActividad) {
+		String sql = "SELECT COUNT(*) FROM ListaEspera WHERE idActividad = ? AND estado = 'activo'";
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setInt(1, idActividad);
+			ResultSet rs = ps.executeQuery();
+			if (rs.next()) {
+				return rs.getInt(1) > 0;
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return false;
+	}
+
 }
