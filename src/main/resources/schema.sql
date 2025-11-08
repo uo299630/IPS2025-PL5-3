@@ -15,6 +15,7 @@ DROP TABLE IF EXISTS Administradores;
 DROP TABLE IF EXISTS Asistencias;
 DROP TABLE IF EXISTS Salas;
 DROP TABLE IF EXISTS ReservasSalas;
+DROP TABLE iF EXISTS Tarjetas;
 
 CREATE TABLE Administradores (
     dniAdministradores TEXT PRIMARY KEY,
@@ -141,5 +142,15 @@ CREATE TABLE Asistencias (
 	presente INTEGER CHECK (presente IN (0,1)) DEFAULT 0,
 	estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo',
 	FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad),
+    FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes)
+);
+
+CREATE TABLE Tarjetas (
+    idTarjeta INTEGER PRIMARY KEY AUTOINCREMENT,
+    dniSolicitante TEXT NOT NULL,
+    numeroTarjeta TYPE VARCHAR(16) NOT NULL,
+    fechaCaducidad TEXT NOT NULL,
+    cvv INTEGER NOT NULL,
+    titular TEXT NOT NULL,
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes)
 );

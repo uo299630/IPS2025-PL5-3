@@ -130,8 +130,8 @@ public class SolicitanteService {
 		return ms.matricular(idSolicitante, idActividad);
 	}
 
-	public void pagarMatricula(int idActividad) {
-		ms.pagarMatricula(idSolicitante, idActividad);
+	public void crearMatricula(int idActividad) {
+		ms.crearMatricula(idSolicitante, idActividad);
 	}
 
 	public boolean apuntarListaDeEspera(String dni, int idActividad) {
