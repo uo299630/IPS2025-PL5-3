@@ -37,7 +37,7 @@ public class MatriculaService {
 		return "correct";
 	}
 
-	public void pagarMatricula(String idSolicitante, int idActividad) {
+	public void crearMatricula(String idSolicitante, int idActividad) {
 		ActividadDto act = adao.findById(idActividad);
 		mdao.crearMatricula(idSolicitante, idActividad, act.getPrecio());
 	}
