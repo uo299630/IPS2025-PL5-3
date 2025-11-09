@@ -22,206 +22,235 @@ import giis.demo.tkrun.service.InstalacionesDao;
 import giis.demo.tkrun.service.SalasDao;
 
 public class VentanaReservarInstalaciones extends JFrame {
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private JComboBox<String> comboBoxInstalacion;
-	private JComboBox<String> comboBoxActividad;
-	private JComboBox<String> comboBoxSala;
-	private JTextField txtDia;
-	private JTextField txtFechaInicio;
-	private JTextField txtFechaFin;
-	private JButton btnReservar;
+    private JComboBox<String> comboBoxInstalacion;
+    private JComboBox<String> comboBoxActividad;
+    private JComboBox<String> comboBoxSala;
+    private JTextField txtDia;
+    private JTextField txtFechaInicio;
+    private JTextField txtFechaFin;
+    private JButton btnReservar;
+    private JButton btnGestionSalas; // 👈 Nuevo botón
 
-	private InstalacionesDao idao = new InstalacionesDao();
-	private ActividadDao adao = new ActividadDao();
-	private SalasDao sdao = new SalasDao();
+    private InstalacionesDao idao = new InstalacionesDao();
+    private ActividadDao adao = new ActividadDao();
+    private SalasDao sdao = new SalasDao();
 
-	public VentanaReservarInstalaciones() {
-		setTitle("Reservar Instalaciones");
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setSize(450, 450);
-		setLocationRelativeTo(null);
+    public VentanaReservarInstalaciones() {
+	setTitle("Reservar Instalaciones");
+	setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+	setSize(480, 500);
+	setLocationRelativeTo(null);
 
-		JPanel panel = new JPanel(new GridBagLayout());
-		GridBagConstraints gbc = new GridBagConstraints();
-		gbc.insets = new Insets(8, 10, 8, 10);
-		gbc.fill = GridBagConstraints.HORIZONTAL;
+	JPanel panel = new JPanel(new GridBagLayout());
+	GridBagConstraints gbc = new GridBagConstraints();
+	gbc.insets = new Insets(8, 10, 8, 10);
+	gbc.fill = GridBagConstraints.HORIZONTAL;
 
-		Dimension fieldSize = new Dimension(180, 25);
+	Dimension fieldSize = new Dimension(180, 25);
 
-		// Fila 1: Instalación
-		gbc.gridx = 0;
-		gbc.gridy = 0;
-		panel.add(new JLabel("Instalación disponible:"), gbc);
+	// Fila 1: Instalación
+	gbc.gridx = 0;
+	gbc.gridy = 0;
+	panel.add(new JLabel("Instalación disponible:"), gbc);
 
-		gbc.gridx = 1;
-		comboBoxInstalacion = new JComboBox<>(idao.getInstalacionesId());
-		panel.add(comboBoxInstalacion, gbc);
+	gbc.gridx = 1;
+	comboBoxInstalacion = new JComboBox<>(idao.getInstalacionesId());
+	panel.add(comboBoxInstalacion, gbc);
 
-		// Fila 2: Sala
-		gbc.gridx = 0;
-		gbc.gridy++;
-		panel.add(new JLabel("Sala:"), gbc);
+	// Fila 2: Sala
+	gbc.gridx = 0;
+	gbc.gridy++;
+	panel.add(new JLabel("Sala:"), gbc);
 
-		gbc.gridx = 1;
-		comboBoxSala = new JComboBox<>();
-		panel.add(comboBoxSala, gbc);
-		actualizarSalas();
+	gbc.gridx = 1;
+	comboBoxSala = new JComboBox<>();
+	panel.add(comboBoxSala, gbc);
+	actualizarSalas();
 
-		// Fila 3: Actividad
-		gbc.gridx = 0;
-		gbc.gridy++;
-		panel.add(new JLabel("Actividad:"), gbc);
+	// Fila 3: Actividad
+	gbc.gridx = 0;
+	gbc.gridy++;
+	panel.add(new JLabel("Actividad:"), gbc);
 
-		gbc.gridx = 1;
-		comboBoxActividad = new JComboBox<>();
-		panel.add(comboBoxActividad, gbc);
-		cargarActividadesPorNombre();
+	gbc.gridx = 1;
+	comboBoxActividad = new JComboBox<>();
+	panel.add(comboBoxActividad, gbc);
+	cargarActividadesPorNombre();
 
-		// Fila 4: Día
-		gbc.gridx = 0;
-		gbc.gridy++;
-		panel.add(new JLabel("Día:"), gbc);
+	// Fila 4: Día
+	gbc.gridx = 0;
+	gbc.gridy++;
+	panel.add(new JLabel("Día:"), gbc);
 
-		gbc.gridx = 1;
-		txtDia = new JTextField();
-		txtDia.setPreferredSize(fieldSize);
-		txtDia.setEditable(false);
-		panel.add(txtDia, gbc);
-		mostrarDia();
+	gbc.gridx = 1;
+	txtDia = new JTextField();
+	txtDia.setPreferredSize(fieldSize);
+	txtDia.setEditable(false);
+	panel.add(txtDia, gbc);
+	mostrarDia();
 
-		// Fila 5: Fecha inicio
-		gbc.gridx = 0;
-		gbc.gridy++;
-		panel.add(new JLabel("Fecha inicio (YYYY-MM-DD):"), gbc);
+	// Fila 5: Fecha inicio
+	gbc.gridx = 0;
+	gbc.gridy++;
+	panel.add(new JLabel("Fecha inicio (YYYY-MM-DD):"), gbc);
 
-		gbc.gridx = 1;
-		txtFechaInicio = new JTextField();
-		txtFechaInicio.setPreferredSize(fieldSize);
-		panel.add(txtFechaInicio, gbc);
+	gbc.gridx = 1;
+	txtFechaInicio = new JTextField();
+	txtFechaInicio.setPreferredSize(fieldSize);
+	panel.add(txtFechaInicio, gbc);
 
-		// Fila 6: Fecha fin
-		gbc.gridx = 0;
-		gbc.gridy++;
-		panel.add(new JLabel("Fecha fin (YYYY-MM-DD):"), gbc);
+	// Fila 6: Fecha fin
+	gbc.gridx = 0;
+	gbc.gridy++;
+	panel.add(new JLabel("Fecha fin (YYYY-MM-DD):"), gbc);
 
-		gbc.gridx = 1;
-		txtFechaFin = new JTextField();
-		txtFechaFin.setPreferredSize(fieldSize);
-		panel.add(txtFechaFin, gbc);
+	gbc.gridx = 1;
+	txtFechaFin = new JTextField();
+	txtFechaFin.setPreferredSize(fieldSize);
+	panel.add(txtFechaFin, gbc);
 
-		// Fila 7: Botón Reservar
-		gbc.gridx = 0;
-		gbc.gridy++;
-		gbc.gridwidth = 2;
-		btnReservar = new JButton("Reservar");
-		panel.add(btnReservar, gbc);
+	// Fila 7: Botones
+	gbc.gridx = 0;
+	gbc.gridy++;
+	gbc.gridwidth = 2;
+	JPanel panelBotones = new JPanel();
 
-		// Listeners
-		comboBoxInstalacion.addActionListener(e -> actualizarSalas());
-		comboBoxActividad.addActionListener(e -> mostrarDia());
-		btnReservar.addActionListener(e -> guardarEnBaseDeDatos());
+	btnReservar = new JButton("Reservar");
+	btnGestionSalas = new JButton("Gestión de Salas"); // 👈 Nuevo botón
+	panelBotones.add(btnReservar);
+	panelBotones.add(btnGestionSalas);
+	panel.add(panelBotones, gbc);
 
-		add(panel);
+	// Listeners
+	comboBoxInstalacion.addActionListener(e -> actualizarSalas());
+	comboBoxActividad.addActionListener(e -> mostrarDia());
+	btnReservar.addActionListener(e -> guardarEnBaseDeDatos());
+	btnGestionSalas.addActionListener(e -> abrirVentanaSalas()); // 👈
+								     // Acción
+
+	add(panel);
+    }
+
+    // ---------- Método para abrir la ventana de gestión de salas ----------
+    private void abrirVentanaSalas() {
+	SwingUtilities.invokeLater(() -> {
+	    VentanaGestionSalas ventana = new VentanaGestionSalas();
+	    ventana.setVisible(true);
+	});
+    }
+
+    private void actualizarSalas() {
+	String idInstalacionStr = (String) comboBoxInstalacion.getSelectedItem();
+	if (idInstalacionStr == null) {
+	    return;
 	}
+	int idInstalacion = Integer.parseInt(idInstalacionStr);
+	String[] salas = sdao.getNombreDeSalasPorId(idInstalacion);
+	comboBoxSala.setModel(new DefaultComboBoxModel<>(salas));
+    }
 
-	private void actualizarSalas() {
-		String idInstalacionStr = (String) comboBoxInstalacion.getSelectedItem();
-		if (idInstalacionStr == null)
-			return;
-		int idInstalacion = Integer.parseInt(idInstalacionStr);
-		String[] salas = sdao.getNombreDeSalasPorId(idInstalacion);
-		comboBoxSala.setModel(new DefaultComboBoxModel<>(salas));
+    private void cargarActividadesPorNombre() {
+	comboBoxActividad.removeAllItems();
+	for (ActividadDto act : adao.getAllActividades()) {
+	    comboBoxActividad.addItem(act.getNombre());
 	}
+    }
 
-	private void cargarActividadesPorNombre() {
-		comboBoxActividad.removeAllItems();
-		for (ActividadDto act : adao.getAllActividades()) {
-			comboBoxActividad.addItem(act.getNombre());
-		}
+    protected void mostrarDia() {
+	try {
+	    String nombreActividad = (String) comboBoxActividad.getSelectedItem();
+	    if (nombreActividad == null || nombreActividad.trim()
+							  .isEmpty()) {
+		txtDia.setText("");
+		return;
+	    }
+
+	    ActividadDto actividad = adao.findByNombre(nombreActividad);
+	    if (actividad != null) {
+		txtDia.setText(actividad.getDias() != null ? actividad.getDias()
+		    : "No especificado");
+	    } else {
+		txtDia.setText("No encontrada / inactiva");
+	    }
+
+	} catch (Exception e) {
+	    txtDia.setText("Error al cargar día");
+	    e.printStackTrace();
 	}
+    }
 
-	protected void mostrarDia() {
-		try {
-			String nombreActividad = (String) comboBoxActividad.getSelectedItem();
-			if (nombreActividad == null || nombreActividad.trim().isEmpty()) {
-				txtDia.setText("");
-				return;
-			}
+    protected void guardarEnBaseDeDatos() {
+	try {
+	    String idInstalacionStr = (String) comboBoxInstalacion.getSelectedItem();
+	    String nombreActividad = (String) comboBoxActividad.getSelectedItem();
+	    String nombreSala = (String) comboBoxSala.getSelectedItem();
+	    String fechaIni = txtFechaInicio.getText()
+					    .trim();
+	    String fechaFin = txtFechaFin.getText()
+					 .trim();
 
-			ActividadDto actividad = adao.findByNombre(nombreActividad);
-			if (actividad != null) {
-				txtDia.setText(actividad.getDias() != null ? actividad.getDias() : "No especificado");
-			} else {
-				txtDia.setText("No encontrada / inactiva");
-			}
+	    if (idInstalacionStr == null || nombreActividad == null
+		|| nombreSala == null || fechaIni.isEmpty()
+		|| fechaFin.isEmpty()) {
+		JOptionPane.showMessageDialog(this,
+		    "Por favor, complete todos los campos obligatorios.",
+		    "Campos incompletos", JOptionPane.WARNING_MESSAGE);
+		return;
+	    }
 
-		} catch (Exception e) {
-			txtDia.setText("Error al cargar día");
-			e.printStackTrace();
-		}
+	    LocalDate ini = LocalDate.parse(fechaIni);
+	    LocalDate fin = LocalDate.parse(fechaFin);
+
+	    if (ini.isAfter(fin)) {
+		JOptionPane.showMessageDialog(this,
+		    "La fecha de inicio no puede ser posterior a la fecha de fin.",
+		    "Error en fechas", JOptionPane.ERROR_MESSAGE);
+		return;
+	    }
+
+	    ActividadDto actividad = adao.findByNombre(nombreActividad);
+	    if (actividad == null) {
+		JOptionPane.showMessageDialog(this,
+		    "No se pudo encontrar la actividad seleccionada.", "Error",
+		    JOptionPane.ERROR_MESSAGE);
+		return;
+	    }
+
+	    int idSala = sdao.getIdSalaPorNombre(nombreSala);
+
+	    boolean existe = idao.existeReserva(idSala, fechaIni, fechaFin,
+		String.valueOf(actividad.getHoraIni()),
+		String.valueOf(actividad.getHoraFin()));
+
+	    if (existe) {
+		JOptionPane.showMessageDialog(this,
+		    "La sala ya está reservada en ese horario.\nPor favor, elija otra sala o fecha.",
+		    "Colisión detectada", JOptionPane.WARNING_MESSAGE);
+		return;
+	    }
+
+	    idao.guardarEnBaseDeDatos(Integer.parseInt(idInstalacionStr),
+		actividad.getIdActividad(), fechaIni, fechaFin,
+		String.valueOf(actividad.getHoraIni()),
+		String.valueOf(actividad.getHoraFin()));
+	    JOptionPane.showMessageDialog(this,
+		"Reserva guardada correctamente.", "Éxito",
+		JOptionPane.INFORMATION_MESSAGE);
+
+	} catch (Exception e) {
+	    JOptionPane.showMessageDialog(this,
+		"Error al guardar en la base de datos: " + e.getMessage(),
+		"Error BD", JOptionPane.ERROR_MESSAGE);
+	    e.printStackTrace();
 	}
+    }
 
-	protected void guardarEnBaseDeDatos() {
-		try {
-			String idInstalacionStr = (String) comboBoxInstalacion.getSelectedItem();
-			String nombreActividad = (String) comboBoxActividad.getSelectedItem();
-			String nombreSala = (String) comboBoxSala.getSelectedItem();
-			String fechaIni = txtFechaInicio.getText().trim();
-			String fechaFin = txtFechaFin.getText().trim();
-
-			if (idInstalacionStr == null || nombreActividad == null || nombreSala == null || fechaIni.isEmpty()
-					|| fechaFin.isEmpty()) {
-				JOptionPane.showMessageDialog(this, "Por favor, complete todos los campos obligatorios.",
-						"Campos incompletos", JOptionPane.WARNING_MESSAGE);
-				return;
-			}
-
-			LocalDate ini = LocalDate.parse(fechaIni);
-			LocalDate fin = LocalDate.parse(fechaFin);
-
-			if (ini.isAfter(fin)) {
-				JOptionPane.showMessageDialog(this, "La fecha de inicio no puede ser posterior a la fecha de fin.",
-						"Error en fechas", JOptionPane.ERROR_MESSAGE);
-				return;
-			}
-
-			ActividadDto actividad = adao.findByNombre(nombreActividad);
-			if (actividad == null) {
-				JOptionPane.showMessageDialog(this, "No se pudo encontrar la actividad seleccionada.", "Error",
-						JOptionPane.ERROR_MESSAGE);
-				return;
-			}
-
-			int idSala = sdao.getIdSalaPorNombre(nombreSala);
-
-			boolean existe = idao.existeReserva(idSala, fechaIni, fechaFin, String.valueOf(actividad.getHoraIni()),
-					String.valueOf(actividad.getHoraFin()));
-
-			if (existe) {
-				JOptionPane.showMessageDialog(this,
-						"La sala ya está reservada en ese horario.\nPor favor, elija otra sala o fecha.",
-						"Colisión detectada", JOptionPane.WARNING_MESSAGE);
-				return;
-			}
-
-			idao.guardarEnBaseDeDatos(Integer.parseInt(idInstalacionStr), actividad.getIdActividad(), fechaIni,
-			        fechaFin, String.valueOf(actividad.getHoraIni()), String.valueOf(actividad.getHoraFin()));
-
-			JOptionPane.showMessageDialog(this, "Reserva guardada correctamente.", "Éxito",
-					JOptionPane.INFORMATION_MESSAGE);
-
-		} catch (Exception e) {
-			JOptionPane.showMessageDialog(this, "Error al guardar en la base de datos: " + e.getMessage(), "Error BD",
-					JOptionPane.ERROR_MESSAGE);
-			e.printStackTrace();
-		}
-	}
-
-	public static void main(String[] args) {
-		SwingUtilities.invokeLater(() -> {
-			VentanaReservarInstalaciones ventana = new VentanaReservarInstalaciones();
-			ventana.setVisible(true);
-		});
-	}
+    public static void main(String[] args) {
+	SwingUtilities.invokeLater(() -> {
+	    VentanaReservarInstalaciones ventana = new VentanaReservarInstalaciones();
+	    ventana.setVisible(true);
+	});
+    }
 }
