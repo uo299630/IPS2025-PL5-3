@@ -51,6 +51,7 @@ public class VentanaSolicitantesEnListaDeEspera extends JFrame {
 	"dd/MM/yyyy");
 
     public VentanaSolicitantesEnListaDeEspera() {
+	setResizable(false);
 	setTitle("Lista de espera de solicitantes");
 	setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 	setBounds(100, 100, 980, 440);
@@ -72,6 +73,11 @@ public class VentanaSolicitantesEnListaDeEspera extends JFrame {
 
 	cargarActividadesEnCombo();
 	comboBoxActividades.addActionListener(e -> mostrarListaDeEspera());
+
+	if (comboBoxActividades.getItemCount() > 0) {
+	    comboBoxActividades.setSelectedIndex(0);
+	    mostrarListaDeEspera();
+	}
     }
 
     // ---------- Componentes UI ----------
@@ -280,33 +286,63 @@ public class VentanaSolicitantesEnListaDeEspera extends JFrame {
 		: Integer.parseInt(soloNumero);
 
 	    int admitidos = 0;
+	    int rechazados = 0;
 	    LocalDate hoy = LocalDate.now();
 
 	    for (ListaEsperaDto s : listaEspera) {
 		if (admitidos >= plazasDisponibles) {
+		    break; // ya no hay plazas
+		}
+
+		// 🔹 Preguntar simulando la llamada telefónica
+		int respuesta = JOptionPane.showConfirmDialog(this,
+		    "El solicitante con DNI " + s.getDniSolicitante()
+			+ " ha sido contactado.\n¿Desea aceptar la plaza?",
+		    "Confirmar admisión", JOptionPane.YES_NO_CANCEL_OPTION,
+		    JOptionPane.QUESTION_MESSAGE);
+
+		// 🔸 Cancelar proceso completo si el admin cierra o pulsa
+		// “Cancelar”
+		if (respuesta == JOptionPane.CANCEL_OPTION
+		    || respuesta == JOptionPane.CLOSED_OPTION) {
+		    JOptionPane.showMessageDialog(this,
+			"Proceso de admisión cancelado.", "Cancelado",
+			JOptionPane.INFORMATION_MESSAGE);
 		    break;
 		}
 
-		BigDecimal precio = acDao.obtenerPrecioPorActividad(
-		    idActividad);
-		LocalDate fechaIni = hoy;
-		LocalDate fechaFin = hoy.plusDays(diasValidez);
+		// 🔸 Si rechaza: eliminar de lista de espera
+		if (respuesta == JOptionPane.NO_OPTION) {
+		    leDao.darDeBajaEnListaEspera(s.getDniSolicitante(),
+			idActividad);
+		    rechazados++;
+		    continue; // no se matricula
+		}
 
-		mDao.crearMatriculaConPeriodo(s.getDniSolicitante(),
-		    idActividad, precio, fechaIni, fechaFin);
-		leDao.darDeBajaEnListaEspera(s.getDniSolicitante(),
-		    idActividad);
-		admitidos++;
+		// 🔸 Si acepta: matricular
+		if (respuesta == JOptionPane.YES_OPTION) {
+		    BigDecimal precio = acDao.obtenerPrecioPorActividad(
+			idActividad);
+		    LocalDate fechaIni = hoy;
+		    LocalDate fechaFin = hoy.plusDays(diasValidez);
+
+		    mDao.crearMatriculaConPeriodo(s.getDniSolicitante(),
+			idActividad, precio, fechaIni, fechaFin);
+
+		    leDao.darDeBajaEnListaEspera(s.getDniSolicitante(),
+			idActividad);
+		    admitidos++;
+		}
 	    }
 
 	    LocalDate fechaLimite = LocalDate.now()
 					     .plusDays(diasValidez);
 
 	    JOptionPane.showMessageDialog(this,
-		admitidos + " solicitantes fueron admitidos.\n"
-		    + "Tienen hasta el " + fechaLimite.format(FMT) + " ("
-		    + diasValidez + " días) para formalizar la matrícula.",
-		"Admisión completada", JOptionPane.INFORMATION_MESSAGE);
+		"Proceso finalizado.\n" + "Admitidos: " + admitidos + "\n"
+		    + "Rechazados: " + rechazados + "\n"
+		    + "Plazo límite de matrícula: " + fechaLimite.format(FMT),
+		"Resumen del proceso", JOptionPane.INFORMATION_MESSAGE);
 
 	    mostrarListaDeEspera();
 

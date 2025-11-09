@@ -28,7 +28,7 @@ INSERT INTO Trimestre (nombre,fechaIni,fechaFin,numeroActividades,estado) VALUES
 ('Trimestre Invierno','2025-11-01','2025-12-31',5,'activo');
 
 -- =============================
--- ACTIVIDADES (franjas de 1 hora)
+-- ACTIVIDADES
 -- =============================
 INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio, horaIni, horaFin) VALUES
 ('Yoga Mañana',5,20,'2025-11-01','2025-12-31','Interior','77777777G',60,'Lunes','Ana Rodríguez',0,'activo',1,40.00,'09:00','10:00'),
@@ -38,7 +38,7 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 ('Tenis Avanzado',6,12,'2025-11-01','2025-12-31','Deporte','88888888H',60,'Jueves','Miguel Sánchez',0,'activo',1,55.00,'10:00','11:00');
 
 -- =============================
--- INSTALACIONES (coherentes)
+-- INSTALACIONES
 -- =============================
 INSERT INTO Instalaciones (idActividad, fechaIniReserva, fechaFinReserva, precio, horaIniReserva, horaFinReserva, estado) VALUES
 (1,'2025-11-01','2025-12-31',40.00,'09:00','10:00','reservado'),
@@ -68,25 +68,41 @@ INSERT INTO Salas (nombre,idActividad,idInstalaciones,estado) VALUES
 ('Sala Gimnasio',NULL,10,'sin reservar');
 
 -- =============================
--- RESERVAS (rango ajustado)
+-- RESERVAS
 -- =============================
-
--- 1️⃣ Yoga (mañana)
 INSERT INTO ReservasSalas (idSala,idActividad,fechaIni,fechaFin,horaInicio,horaFin,estado)
-VALUES (1,1,'2025-11-01','2025-12-31','09:00','10:00','reservado');
+VALUES 
+(1,1,'2025-11-01','2025-12-31','09:00','10:00','reservado'),
+(2,2,'2025-11-01','2025-12-31','12:00','13:00','reservado'),
+(3,3,'2025-11-01','2025-12-31','17:00','18:00','reservado'),
+(4,4,'2025-11-01','2025-12-31','19:00','21:00','reservado'),
+(5,5,'2025-11-01','2025-12-31','10:00','11:00','reservado');
 
--- 2️⃣ Pilates (medio día)
-INSERT INTO ReservasSalas (idSala,idActividad,fechaIni,fechaFin,horaInicio,horaFin,estado)
-VALUES (2,2,'2025-11-01','2025-12-31','12:00','13:00','reservado');
+-- =============================
+-- SOLICITANTES
+-- =============================
+INSERT INTO Solicitantes (dniSolicitantes,nombre,apellido,tieneTarjeta,estado) VALUES
+('33333333C','Laura','Gómez',1,'activo'),
+('44444444D','Carlos','Pérez',0,'activo'),
+('55555555E','María','López',1,'activo'),
+('66666666F','Javier','Martínez',0,'activo'),
+('77777777I','Sofía','Hernández',1,'activo'),
+('88888888J','Diego','Ruiz',0,'activo'),
+('99999999K','Carmen','Torres',1,'activo'),
+('10101010L','Pablo','Castro',0,'activo');
 
--- 3️⃣ Natación (tarde)
-INSERT INTO ReservasSalas (idSala,idActividad,fechaIni,fechaFin,horaInicio,horaFin,estado)
-VALUES (3,3,'2025-11-01','2025-12-31','17:00','18:00','reservado');
+-- =============================
+-- LISTA DE ESPERA (con puesto obligatorio)
+-- =============================
+INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES
+('33333333C', 1, '2025-11-05', 1, 'activo'),
+('44444444D', 1, '2025-11-06', 2, 'activo'),
+('55555555E', 1, '2025-11-07', 3, 'activo'),
 
--- 4️⃣ Baloncesto (noche)
-INSERT INTO ReservasSalas (idSala,idActividad,fechaIni,fechaFin,horaInicio,horaFin,estado)
-VALUES (4,4,'2025-11-01','2025-12-31','19:00','21:00','reservado');
+('66666666F', 2, '2025-11-05', 1, 'activo'),
+('77777777I', 2, '2025-11-06', 2, 'activo'),
 
--- 5️⃣ Tenis (mañana)
-INSERT INTO ReservasSalas (idSala,idActividad,fechaIni,fechaFin,horaInicio,horaFin,estado)
-VALUES (5,5,'2025-11-01','2025-12-31','10:00','11:00','reservado');
+('88888888J', 3, '2025-11-08', 1, 'activo'),
+
+('99999999K', 4, '2025-11-09', 1, 'activo'),
+('10101010L', 4, '2025-11-10', 2, 'activo');
