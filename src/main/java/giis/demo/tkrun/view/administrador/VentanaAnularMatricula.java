@@ -18,6 +18,7 @@ import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.MatriculaDto;
 import giis.demo.tkrun.service.MatriculaDao;
+import giis.demo.tkrun.service.TarjetaDao;
 
 public class VentanaAnularMatricula extends JFrame {
 
@@ -36,6 +37,7 @@ public class VentanaAnularMatricula extends JFrame {
     private JTextField txtMotivo;
     private JButton btnAnularMatricula;
     private JButton btnVolver;
+    TarjetaDao tDao = new TarjetaDao();
 
     public VentanaAnularMatricula() {
 	setTitle("Anular matrícula");
@@ -183,7 +185,7 @@ public class VentanaAnularMatricula extends JFrame {
 	}
 	mDao.registrarMotivoAnulacion(idMatricula, motivo);
 
-	procesarDevolucionSiJustificada(m, idMatricula);
+	procesarDevolucionSiJustificada(m, idMatricula, motivo);
 	cargarMatriculasActivasEnLista();
 
 	JOptionPane.showMessageDialog(this,
@@ -232,7 +234,7 @@ public class VentanaAnularMatricula extends JFrame {
     }
 
     private void procesarDevolucionSiJustificada(MatriculaDto m,
-	int idMatricula) {
+	int idMatricula, String motivo) {
 	if (!getChckbxCausaJustificada().isSelected()) {
 	    return;
 	}
@@ -248,14 +250,25 @@ public class VentanaAnularMatricula extends JFrame {
 	    importe = BigDecimal.ZERO;
 	}
 
-	String motivo = getTxtMotivo().getText();
-	if (motivo == null || motivo.isBlank()) {
-	    motivo = "Causa justificada";
-	}
+	// Buscar la tarjeta del solicitante
+	String tarjeta = tDao.obtenerTarjetaPorSolicitante(
+	    m.getDniSolicitante());
 
-	JOptionPane.showMessageDialog(this,
-	    "Anulación con causa justificada.\n" + "Importe a devolver: "
-		+ importe + " €\n" + "Motivo: " + motivo,
-	    "Devolución", JOptionPane.INFORMATION_MESSAGE);
+	if (tarjeta != null) {
+	    // Simulación de la devolución
+	    tDao.simularDevolucion(tarjeta, importe.doubleValue());
+
+	    JOptionPane.showMessageDialog(this,
+		"Devolución procesada con éxito.\nImporte: " + importe + " €\n"
+		    + "Motivo: " + motivo + "\n" + "Tarjeta terminada en ****"
+		    + tarjeta.substring(tarjeta.length() - 4),
+		"Devolución realizada", JOptionPane.INFORMATION_MESSAGE);
+	} else {
+	    JOptionPane.showMessageDialog(this,
+		"No se encontró una tarjeta registrada para el solicitante "
+		    + m.getDniSolicitante()
+		    + ".\nDebe realizar la devolución manualmente.",
+		"Aviso", JOptionPane.WARNING_MESSAGE);
+	}
     }
 }
