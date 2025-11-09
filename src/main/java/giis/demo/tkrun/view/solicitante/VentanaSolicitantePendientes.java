@@ -136,7 +136,7 @@ public class VentanaSolicitantePendientes extends JFrame {
 				JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE, null, opciones, opciones[0]);
 
 		if (opcion == 0) {
-			ss.pagarMatricula(idActividad);
+			ss.crearMatricula(idActividad);
 			ss.registrarMatricula(idActividad, solicitante.getDniSolicitantes());
 			cargarActividadesMatriculadas();
 			JOptionPane.showMessageDialog(null, "Matricula realizada con exito, gracias");
