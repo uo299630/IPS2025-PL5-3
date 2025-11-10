@@ -75,7 +75,7 @@ CREATE TABLE Actividades (
     fechaIni DATE NOT NULL,
     fechaFin DATE NOT NULL,
     tipo TEXT,
-    dniMonitores TEXT NOT NULL,
+    dniMonitores TEXT,
     duracion INTEGER NOT NULL,
     dias TEXT,
     responsable TEXT,
