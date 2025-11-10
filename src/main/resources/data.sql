@@ -17,10 +17,29 @@ INSERT INTO Monitores (dniMonitores, nombre, apellido, actividadesQueImparte, es
 ('88888888H', 'Miguel', 'Sánchez', 'Fútbol, Baloncesto', 'activo');
 
 DELETE FROM Trimestre;
-INSERT INTO Trimestre (nombre,fechaIni, fechaFin, numeroActividades, estado) VALUES
-('Trimestre 1','2025-01-10', '2025-03-31', 3, 'activo'),
-('Trimestre 2','2025-04-01', '2025-06-30', 2, 'activo'),
-('Trimestre 3','2025-10-01', '2025-12-30', 3, 'activo');
+INSERT INTO Trimestre (
+    nombre, fechaIni, fechaFin, numeroActividades, estado,
+    fechaIniMatUni, fechaFinMatUni,
+    fechaIniMatFam, fechaFinMatFam,
+    fechaIniMatPub, fechaFinMatPub
+) VALUES
+('Trimestre 1', '2025-01-10', '2025-03-31', 3, 'activo',
+ '2024-12-01', '2024-12-10',   
+ '2024-12-11', '2024-12-18',   
+ '2024-12-19', '2025-01-05'
+),
+
+('Trimestre 2', '2025-04-01', '2025-06-30', 2, 'activo',
+ '2025-02-15', '2025-02-25',
+ '2025-02-26', '2025-03-05',
+ '2025-03-06', '2025-03-25'
+),
+
+('Trimestre 3', '2025-10-01', '2025-12-30', 3, 'activo',
+ '2025-08-20', '2025-08-30',
+ '2025-08-31', '2025-09-10',
+ '2025-11-11', '2025-11-25'
+);
 
 DELETE FROM Actividades;
 INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio, horaIni,horaFin) VALUES

@@ -121,5 +121,63 @@ public class TrimestreDao {
 			return null;
 		return LocalDate.parse(dateStr);
 	}
+	
+	public TrimestreDTO obtenerTrimestrePorId(int i) {
+		String sql = "Select * from Trimestre where idTrimestre = ?";
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, i);
+			ResultSet rs = pst.executeQuery();
+			if(rs.next()) {
+				TrimestreDTO t = new TrimestreDTO();
+				t.setId(rs.getInt("idTrimestre"));
+				t.setNombre(rs.getString("nombre"));
+				t.setFechaIni(parseDate(rs.getString("fechaIni")));
+				t.setFechaFin(parseDate(rs.getString("fechaFin")));
+				t.setIniMatUni(parseDate(rs.getString("fechaIniMatUni")));
+				t.setFinMatUni(parseDate(rs.getString("fechaFinMatUni")));
+				t.setIniMatFam(parseDate(rs.getString("fechaIniMatFam")));
+				t.setFinMatFam(parseDate(rs.getString("fechaFinMatFam")));
+				t.setIniMatPub(parseDate(rs.getString("fechaIniMatPub")));
+				t.setFinMatPub(parseDate(rs.getString("fechaFinMatPub")));
+
+				t.setEstado(rs.getString("estado"));
+				return t;
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return null;
+		
+	}
+	
+	public int getTrimestreByFecha(LocalDate fecha) {
+	    String sql = "SELECT idTrimestre, fechaIni, fechaFin FROM Trimestre WHERE estado='activo'";
+
+	    try (Connection cn = db.getConnection();
+	         PreparedStatement ps = cn.prepareStatement(sql);
+	         ResultSet rs = ps.executeQuery()) {
+
+	        while (rs.next()) {
+	            // Leer como String y parsear a LocalDate
+	            String fechaIniStr = rs.getString("fechaIni");
+	            String fechaFinStr = rs.getString("fechaFin");
+
+	            LocalDate fechaIni = (fechaIniStr != null) ? LocalDate.parse(fechaIniStr) : null;
+	            LocalDate fechaFin = (fechaFinStr != null) ? LocalDate.parse(fechaFinStr) : null;
+
+	            if (fechaIni != null && fechaFin != null) {
+	                if ((fecha.isEqual(fechaIni) || fecha.isAfter(fechaIni)) &&
+	                    (fecha.isEqual(fechaFin) || fecha.isBefore(fechaFin))) {
+	                    return rs.getInt("idTrimestre");
+	                }
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return -1; // No se encontró trimestre
+	}
 
 }

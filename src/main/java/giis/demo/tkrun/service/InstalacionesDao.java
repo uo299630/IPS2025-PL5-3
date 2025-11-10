@@ -50,10 +50,12 @@ public class InstalacionesDao {
 			Date fechaIni = Date.valueOf(fechaIniStr); // formato yyyy-MM-dd
 			Date fechaFin = Date.valueOf(fechaFinStr);
 
-			if (horaIniStr.length() == 5)
+			if (horaIniStr.length() == 5) {
 				horaIniStr += ":00"; // si viene como "HH:mm"
-			if (horaFinStr.length() == 5)
+			}
+			if (horaFinStr.length() == 5) {
 				horaFinStr += ":00";
+			}
 
 			Time horaIni = Time.valueOf(horaIniStr);
 			Time horaFin = Time.valueOf(horaFinStr);
@@ -139,10 +141,12 @@ public class InstalacionesDao {
 			Date fechaFin = Date.valueOf(fechaFinStr);
 
 			// Si tus horas vienen como "HH:mm" agregamos los segundos ":00"
-			if (horaIniStr.length() == 5)
+			if (horaIniStr.length() == 5) {
 				horaIniStr += ":00";
-			if (horaFinStr.length() == 5)
+			}
+			if (horaFinStr.length() == 5) {
 				horaFinStr += ":00";
+			}
 
 			Time horaIni = Time.valueOf(horaIniStr);
 			Time horaFin = Time.valueOf(horaFinStr);
@@ -172,11 +176,8 @@ public class InstalacionesDao {
 
 	public List<String> listarInstalacionesDisponibles() {
 		List<String> lista = new ArrayList<>();
-		String sql = "SELECT s.nombre, i.idInstalaciones\r\n" + "	        FROM Salas s\r\n"
-				+ "	        JOIN Instalaciones i ON s.idInstalaciones = i.idInstalaciones\r\n"
-				+ "	        WHERE i.estado = 'sin reservar'"
-
-		;
+		String sql = "SELECT s.nombre, i.idInstalaciones " + "FROM Salas s "
+				+ "JOIN Instalaciones i ON s.idInstalaciones = i.idInstalaciones " + "WHERE i.estado = 'sin reservar'";
 
 		try (Connection conn = db.getConnection();
 				PreparedStatement pst = conn.prepareStatement(sql);
@@ -195,9 +196,13 @@ public class InstalacionesDao {
 		return lista;
 	}
 
+	/**
+	 * Devuelve el precio de una instalación dado su id
+	 */
 	public double getPrecioById(int idInstalacion) {
 		String sql = "SELECT precio FROM Instalaciones WHERE idInstalaciones = ?";
 		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+
 			pst.setInt(1, idInstalacion);
 			try (ResultSet rs = pst.executeQuery()) {
 				if (rs.next()) {
@@ -206,6 +211,7 @@ public class InstalacionesDao {
 					throw new RuntimeException("Instalacion no encontrada: " + idInstalacion);
 				}
 			}
+
 		} catch (SQLException e) {
 			throw new RuntimeException("Error al obtener precio: " + e.getMessage(), e);
 		}

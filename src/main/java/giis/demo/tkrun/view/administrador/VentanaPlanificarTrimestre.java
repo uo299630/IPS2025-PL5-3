@@ -23,6 +23,7 @@ import javax.swing.table.DefaultTableModel;
 
 import giis.demo.tkrun.model.TrimestreDTO;
 import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.ListaDeEsperaDao;
 import giis.demo.tkrun.service.TrimestreDao;
 
 /**
@@ -37,6 +38,7 @@ public class VentanaPlanificarTrimestre extends JFrame {
 	private JTextField txtIniMatPub, txtFinMatPub;
 	private TrimestreDao dao = new TrimestreDao();
 	private ActividadDao adao = new ActividadDao();
+	private ListaDeEsperaDao ldao = new ListaDeEsperaDao();
 	private JTable tablaTrimestres;
 	private DefaultTableModel modeloTabla;
 	private JTextField txtNombreTrimestre;
@@ -232,14 +234,24 @@ public class VentanaPlanificarTrimestre extends JFrame {
 				int idActividad = (int) actividadObj;
 
 				boolean libre = adao.hayPlazas(idActividad); // ahora pasamos el id del Trimestre
-				if (libre) {
-					adao.abrirPlazoLibreActividad(idActividad); // método nuevo
-					cargarTrimestresEnTabla();
-					JOptionPane.showMessageDialog(this,
-							"Plazo libre abierto para la actividad " + idActividad + " del trimestre " + idTrimestre,
-							"Éxito", JOptionPane.INFORMATION_MESSAGE);
+				TrimestreDTO t = dao.obtenerTrimestrePorId(idTrimestre);
+				if (t.getFinMatPub().isBefore(LocalDate.now())) {
+					if (ldao.listarPorActividad(idActividad).isEmpty()) {
+						if (libre) {
+							adao.abrirPlazoLibreActividad(idActividad); // método nuevo
+							cargarTrimestresEnTabla();
+							JOptionPane.showMessageDialog(this, "Plazo libre abierto para la actividad " + idActividad
+									+ " del trimestre " + idTrimestre, "Éxito", JOptionPane.INFORMATION_MESSAGE);
+						} else {
+							JOptionPane.showMessageDialog(this, "No hay hueco para esa actividad.", "Error",
+									JOptionPane.ERROR_MESSAGE);
+						}
+					} else {
+						JOptionPane.showMessageDialog(this, "Hay gente en lista de espera", "Error",
+								JOptionPane.ERROR_MESSAGE);
+					}
 				} else {
-					JOptionPane.showMessageDialog(this, "No hay hueco para esa actividad.", "Error",
+					JOptionPane.showMessageDialog(this, "El plazo de matricula aun no finalizo.", "Error",
 							JOptionPane.ERROR_MESSAGE);
 				}
 			} else {

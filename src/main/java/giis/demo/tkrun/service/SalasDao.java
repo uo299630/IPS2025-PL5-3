@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 import giis.demo.util.Database;
 
@@ -32,14 +33,16 @@ public class SalasDao {
 		return lista.toArray(new String[0]);
 	}
 
-	// Devuelve las salas disponibles en una fecha y rango horario
 	public ArrayList<Integer> getSalasDisponibles(String fecha, String horaInicio, String horaFin) {
+
 		ArrayList<Integer> salasDisponibles = new ArrayList<>();
 
-		String sql = "SELECT s.idSalaFROM Salas sWHERE s.estado = " + "'sin reservar'OR s.idSala NOT IN "
-				+ "(SELECT r.idSala FROM ReservasSalas rWHERE r.fechaReserva = ?AND "
-				+ "r.estado = 'reservado'AND ((r.horaInicio <= ? AND r.horaFin > ?)OR "
-				+ "(r.horaInicio < ? AND r.horaFin >= ?)OR (r.horaInicio >= ? AND r.horaFin <= ?)))";
+		String sql = "SELECT s.idSala FROM Salas s WHERE s.idSala NOT IN (SELECT r.idSala "
+				+ "FROM ReservasSalas r WHERE r.estado = 'reservado' AND DATE(?) "
+				+ "BETWEEN DATE(r.fechaIni) AND DATE(r.fechaFin) AND ("
+				+ "(TIME(?) >= TIME(r.horaInicio) AND TIME(?) < TIME(r.horaFin)) "
+				+ "OR (TIME(?) > TIME(r.horaInicio) AND TIME(?) <= TIME(r.horaFin))"
+				+ "OR (TIME(r.horaInicio) >= TIME(?) AND TIME(r.horaFin) <= TIME(?))))";
 
 		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
 
@@ -89,6 +92,65 @@ public class SalasDao {
 		return -1; // no encontrada
 	}
 
+	public List<String> getNombresSalas() {
+		List<String> salas = new ArrayList<>();
+
+		String sql = "SELECT nombre FROM salas";
+		try (Connection cn = db.getConnection(); PreparedStatement ps = cn.prepareStatement(sql)) {
+			try (ResultSet rs = ps.executeQuery()) {
+				while (rs.next()) {
+					salas.add(rs.getString("nombre"));
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return salas;
+	}
+
+	public String getActividadPorSala(int idSala, String fecha, String horaIni, String horaFin) {
+		String sql = "SELECT a.nombre " + "FROM ReservasSalas r "
+				+ "JOIN Actividades a ON r.idActividad = a.idActividad " + "WHERE r.idSala = ? "
+				+ "AND r.estado = 'reservado' " + "AND date(?) BETWEEN date(r.fechaIni) AND date(r.fechaFin) "
+				+ "AND (r.horaInicio < ? AND r.horaFin > ?) " // ✅ condición
+				// correcta de solape
+				// real
+				+ "LIMIT 1";
+
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sql)) {
+
+			pst.setInt(1, idSala);
+			pst.setString(2, fecha);
+			pst.setString(3, horaFin); // fin del rango consultado
+			pst.setString(4, horaIni); // inicio del rango consultado
+
+			try (ResultSet rs = pst.executeQuery()) {
+				if (rs.next()) {
+					return rs.getString("nombre");
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener la actividad por sala: " + e.getMessage(), e);
+		}
+		return null;
+	}
+
+	public ArrayList<Integer> getTodasLasSalas() {
+		ArrayList<Integer> salas = new ArrayList<>();
+		String sql = "SELECT idSala FROM Salas";
+
+		try (Connection conn = db.getConnection();
+				PreparedStatement pst = conn.prepareStatement(sql);
+				ResultSet rs = pst.executeQuery()) {
+			while (rs.next()) {
+				salas.add(rs.getInt("idSala"));
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener todas las salas: " + e.getMessage(), e);
+		}
+		return salas;
+	}
+
 	public int getIdInstalacionBySala(int idSala) {
 		String sql = "SELECT idInstalaciones FROM Salas WHERE idSala = ?";
 		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
@@ -104,5 +166,4 @@ public class SalasDao {
 			throw new RuntimeException("Error al obtener idInstalacion: " + e.getMessage(), e);
 		}
 	}
-
 }
