@@ -149,5 +149,35 @@ public class TrimestreDao {
 		return null;
 		
 	}
+	
+	public int getTrimestreByFecha(LocalDate fecha) {
+	    String sql = "SELECT idTrimestre, fechaIni, fechaFin FROM Trimestre WHERE estado='activo'";
+
+	    try (Connection cn = db.getConnection();
+	         PreparedStatement ps = cn.prepareStatement(sql);
+	         ResultSet rs = ps.executeQuery()) {
+
+	        while (rs.next()) {
+	            // Leer como String y parsear a LocalDate
+	            String fechaIniStr = rs.getString("fechaIni");
+	            String fechaFinStr = rs.getString("fechaFin");
+
+	            LocalDate fechaIni = (fechaIniStr != null) ? LocalDate.parse(fechaIniStr) : null;
+	            LocalDate fechaFin = (fechaFinStr != null) ? LocalDate.parse(fechaFinStr) : null;
+
+	            if (fechaIni != null && fechaFin != null) {
+	                if ((fecha.isEqual(fechaIni) || fecha.isAfter(fechaIni)) &&
+	                    (fecha.isEqual(fechaFin) || fecha.isBefore(fechaFin))) {
+	                    return rs.getInt("idTrimestre");
+	                }
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return -1; // No se encontró trimestre
+	}
 
 }

@@ -163,21 +163,56 @@ public class ActividadDao {
 			String duracion = rs.getString("duracion");
 			String dias = rs.getString("dias");
 			String responsable = rs.getString("responsable");
-
+			
 			String horaIniStr = rs.getString("horaIni");
-			String horaFinStr = rs.getString("horaFin");
+	        String horaFinStr = rs.getString("horaFin");
+	        
+	        Time horaIni = null;
+	        Time horaFin = null;
+			
+	        if (horaIniStr != null && !horaIniStr.isBlank()) {
+	            if (horaIniStr.length() == 5) { // formato HH:mm
+	            	horaIniStr += ":00";
+	            	horaIni = Time.valueOf(horaIniStr);
+	            }
+	            else {
+	            	horaIni = new Time(Long.parseLong(horaIniStr));
+	            }
+	        }
 
-			Time horaIni = null;
-			Time horaFin = null;
+	        if (horaFinStr != null && !horaFinStr.isBlank()) {
+	            if (horaFinStr.length() == 5) { // formato HH:mm
+	            	horaFinStr += ":00";
+	            	horaFin = Time.valueOf(horaFinStr);
+	            }
+	            else {
+	            	horaFin = new Time(Long.parseLong(horaFinStr));
+	            }
+	        }
+	        
+	        if ("b".equals(nombre)) { // para debug
+	            System.out.println("horaIni (desde BD): " + horaIniStr + " -> " + horaIni);
+	            System.out.println("horaFin (desde BD): " + horaFinStr + " -> " + horaFin);
+	        }
 
-			if (horaIniStr != null && !horaIniStr.isEmpty()) {
-				horaIniStr += ":00";
-				horaIni = Time.valueOf(horaIniStr);
-			}
-			if (horaFinStr != null && !horaFinStr.isEmpty()) {
-				horaFinStr += ":00";
-				horaFin = Time.valueOf(horaFinStr);
-			}
+//			Time horaIni = rs.getTime("horaIni");
+//	        Time horaFin = rs.getTime("horaFin");
+//	        
+//	        if(nombre.equals("b")) {
+//				System.out.println(horaIni);
+//			}
+
+//			if (horaIniStr != null && !horaIniStr.isBlank()) {
+//			    if (horaIniStr.length() == 5) // formato HH:mm
+//			        horaIniStr += ":00";
+//			    horaIni = Time.valueOf(horaIniStr);
+//			}
+//
+//			if (horaFinStr != null && !horaFinStr.isBlank()) {
+//			    if (horaFinStr.length() == 5) // formato HH:mm
+//			        horaFinStr += ":00";
+//			    horaFin = Time.valueOf(horaFinStr);
+//			}
 
 			boolean anulada = rs.getInt("anulada") == 1;
 			String estado = rs.getString("estado");
@@ -378,13 +413,32 @@ public class ActividadDao {
 				a.setDias(rs.getString("dias"));
 				String horaIniStr = rs.getString("horaIni");
 				String horaFinStr = rs.getString("horaFin");
+		        
+		        Time horaIni = null;
+		        Time horaFin = null;
+				
+		        if (horaIniStr != null && !horaIniStr.isBlank()) {
+		            if (horaIniStr.length() == 5) { // formato HH:mm
+		            	horaIniStr += ":00";
+		            	horaIni = Time.valueOf(horaIniStr);
+		            }
+		            else {
+		            	horaIni = new Time(Long.parseLong(horaIniStr));
+		            }
+		            a.setHoraIni(horaIni);
+		        }
 
-				if (horaIniStr != null && !horaIniStr.isEmpty()) {
-					a.setHoraIni(Time.valueOf(horaIniStr + ":00"));
-				}
-				if (horaFinStr != null && !horaFinStr.isEmpty()) {
-					a.setHoraFin(Time.valueOf(horaFinStr + ":00"));
-				}
+		        if (horaFinStr != null && !horaFinStr.isBlank()) {
+		            if (horaFinStr.length() == 5) { // formato HH:mm
+		            	horaFinStr += ":00";
+		            	horaFin = Time.valueOf(horaFinStr);
+		            }
+		            else {
+		            	horaFin = new Time(Long.parseLong(horaFinStr));
+		            }
+		            a.setHoraFin(horaFin);
+		        }  
+		        
 				actividades.add(a);
 			}
 
@@ -411,12 +465,30 @@ public class ActividadDao {
 					String horaIniStr = rs.getString("horaIni");
 					String horaFinStr = rs.getString("horaFin");
 
-					if (horaIniStr != null && !horaIniStr.isEmpty()) {
-						a.setHoraIni(Time.valueOf(horaIniStr + ":00"));
-					}
-					if (horaFinStr != null && !horaFinStr.isEmpty()) {
-						a.setHoraFin(Time.valueOf(horaFinStr + ":00"));
-					}
+					Time horaIni = null;
+			        Time horaFin = null;
+					
+			        if (horaIniStr != null && !horaIniStr.isBlank()) {
+			            if (horaIniStr.length() == 5) { // formato HH:mm
+			            	horaIniStr += ":00";
+			            	horaIni = Time.valueOf(horaIniStr);
+			            }
+			            else {
+			            	horaIni = new Time(Long.parseLong(horaIniStr));
+			            }
+			            a.setHoraIni(horaIni);
+			        }
+
+			        if (horaFinStr != null && !horaFinStr.isBlank()) {
+			            if (horaFinStr.length() == 5) { // formato HH:mm
+			            	horaFinStr += ":00";
+			            	horaFin = Time.valueOf(horaFinStr);
+			            }
+			            else {
+			            	horaFin = new Time(Long.parseLong(horaFinStr));
+			            }
+			            a.setHoraFin(horaFin);
+			        }  
 					return a;
 				}
 			}
@@ -496,6 +568,36 @@ public class ActividadDao {
 			e.printStackTrace();
 		}
 		return -1;
+	}
+	
+	public void crearActividad(ActividadDto aD) {
+		String sql ="INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, " 
+				+ "duracion, dias, responsable, estado, idTrimestre, precio, horaIni, horaFin) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+		
+		try (Connection c = db.getConnection();
+				PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setString(1, aD.getNombre());
+			ps.setInt(2, aD.getPlazasMin());
+			ps.setInt(3, aD.getPlazasMax());
+			ps.setString(4, aD.getFechaIni().toString());
+			ps.setString(5, aD.getFechaFin().toString());
+			ps.setString(6, aD.getTipo());
+			ps.setString(7, aD.getDniMonitores());
+			ps.setInt(8, Integer.parseInt(aD.getDuracion()));
+			ps.setString(9, aD.getDias());
+			ps.setString(10, aD.getResponsable());
+			ps.setString(11, aD.getEstado());
+			ps.setInt(12, aD.getIdTrimestre());
+			ps.setBigDecimal(13, aD.getPrecio());
+			ps.setTime(14, aD.getHoraIni());
+			ps.setTime(15, aD.getHoraFin());
+			
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new RuntimeException("Error al insertar actividad " + e.getMessage());
+		}
 	}
 
 }

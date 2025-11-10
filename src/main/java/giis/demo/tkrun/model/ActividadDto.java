@@ -198,7 +198,13 @@ public class ActividadDto {
 
 	@Override
 	public String toString() {
-		return "Actividad nombre= " + nombre + ", estado= " + estado + " ";
+		return "ActividadDto [idActividad=" + idActividad + ", nombre=" + nombre + ", plazasMin=" + plazasMin
+				+ ", plazasMax=" + plazasMax + ", fechaIni=" + fechaIni + ", fechaFin=" + fechaFin + ", tipo=" + tipo
+				+ ", dniMonitores=" + dniMonitores + ", duracion=" + duracion + ", dias=" + dias + ", responsable="
+				+ responsable + ", anulada=" + anulada + ", estado=" + estado + ", idTrimestre=" + idTrimestre
+				+ ", precio=" + precio + ", horaIni=" + horaIni + ", horaFin=" + horaFin + "]";
 	}
+
+	
 
 }

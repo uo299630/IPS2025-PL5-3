@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 import giis.demo.util.Database;
 
@@ -37,17 +38,15 @@ public class SalasDao {
     public ArrayList<Integer> getSalasDisponibles(String fecha,
 	String horaInicio, String horaFin) {
 
+
 	ArrayList<Integer> salasDisponibles = new ArrayList<>();
 
-	String sql = "SELECT s.idSala " + "FROM Salas s "
-	    + "WHERE s.idSala NOT IN ( " + "    SELECT r.idSala "
-	    + "    FROM ReservasSalas r "
-	    + "    WHERE (? BETWEEN r.fechaIni AND r.fechaFin) "
-	    + "      AND r.estado = 'reservado' " + "      AND ( "
-	    + "           (r.horaInicio <= ? AND r.horaFin > ?) OR "
-	    + "           (r.horaInicio < ? AND r.horaFin >= ?) OR "
-	    + "           (r.horaInicio >= ? AND r.horaFin <= ?) " + "      ) "
-	    + ")";
+    String sql = "SELECT s.idSala FROM Salas s WHERE s.idSala NOT IN (SELECT r.idSala "
+        	+ "FROM ReservasSalas r WHERE r.estado = 'reservado' AND DATE(?) "
+        	+ "BETWEEN DATE(r.fechaIni) AND DATE(r.fechaFin) AND ("
+        	+ "(TIME(?) >= TIME(r.horaInicio) AND TIME(?) < TIME(r.horaFin)) "
+        	+ "OR (TIME(?) > TIME(r.horaInicio) AND TIME(?) <= TIME(r.horaFin))"
+        	+ "OR (TIME(r.horaInicio) >= TIME(?) AND TIME(r.horaFin) <= TIME(?))))";
 
 	try (Connection conn = db.getConnection();
 	    PreparedStatement pst = conn.prepareStatement(sql)) {
@@ -100,6 +99,23 @@ public class SalasDao {
 	    e.printStackTrace();
 	}
 	return -1; // no encontrada
+    }
+    
+    public List<String> getNombresSalas() {
+    	List<String> salas = new ArrayList<>();
+    	
+    	String sql = "SELECT nombre FROM salas";
+    	try (Connection cn = db.getConnection(); 
+   			 PreparedStatement ps = cn.prepareStatement(sql)) {
+   			try(ResultSet rs = ps.executeQuery()){
+   				while(rs.next()) {
+   					salas.add(rs.getString("nombre"));
+   				}
+   			}
+   		} catch (SQLException e) {
+   			e.printStackTrace();
+   		}
+   		return salas;
     }
 
     public String getActividadPorSala(int idSala, String fecha, String horaIni,
