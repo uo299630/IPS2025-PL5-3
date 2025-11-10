@@ -25,6 +25,7 @@ CREATE TABLE Solicitantes (
     dniSolicitantes TEXT PRIMARY KEY,
     nombre TEXT NOT NULL,
     apellido TEXT NOT NULL,
+    esUniversitario INTEGER CHECK (esUniversitario IN (0,1)) NOT NULL DEFAULT 1,
     tieneTarjeta INTEGER CHECK (tieneTarjeta IN (0,1)) NOT NULL DEFAULT 0,
     estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo'
 );
@@ -105,6 +106,7 @@ CREATE TABLE ReservasSalas (
     fechaFin DATE NOT NULL,
     horaInicio TIME NOT NULL,
     horaFin TIME NOT NULL,
+    idSolicitante text,
     estado TEXT CHECK (estado IN ('reservado','cancelado','finalizado')) NOT NULL DEFAULT 'reservado',
     FOREIGN KEY (idSala) REFERENCES Salas(idSala),
     FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)

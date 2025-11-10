@@ -96,6 +96,12 @@ INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estad
 ('11111112M', 'Elena', 'Navarro', 1, 'activo'),
 ('12121212N', 'Andrés', 'Domínguez', 0, 'activo');
 
+
+INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estado, esUniversitario) VALUES
+--Caso no uni si tarjeta:
+('14141414A', 'Pedro', 'Domínguez', 1, 'activo', 0),
+--Caso no uni no tarjeta
+('13131313A', 'Pablo', 'Domínguez', 0, 'activo', 0);
 -- =============================
 -- MATRICULAS
 -- =============================
@@ -160,8 +166,14 @@ INSERT INTO Salas (nombre, idActividad, idInstalaciones, estado) VALUES
 
 DELETE FROM ReservasSalas;
 
-INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado)
-VALUES (1, 4, '2025-03-10', '2025-06-10','16:00', '18:00', 'reservado');
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES 
+--Caso prueba una sala reservada en una hora no se podra reservar
+(1, 4, '2025-11-12', '2025-11-12','16:00', '18:00', 'reservado', '33333333C'),
+(1, 4, '2025-11-12', '2025-11-12','12:00', '13:00', 'reservado', null),
+(1, 4, '2025-11-12', '2025-11-12','11:00', '12:00', 'reservado', '11111112M'),
+
+(1, 4, '2025-03-10', '2025-06-10','16:00', '18:00', 'reservado', null);
 
 -- Otra reserva el mismo día, diferente horario
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado)

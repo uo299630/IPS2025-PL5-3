@@ -249,8 +249,7 @@ public class VentanaSolicitanteHorarios extends JFrame {
 						opciones[0]);
 
 				if (opcion == 0) {
-					ss.pagarMatricula(idActividad);
-					JOptionPane.showMessageDialog(null, "Matricula realizada con exito, gracias");
+					new VentanaPagoMatricula(solicitante, idActividad).setVisible(true);
 				} else {
 					JOptionPane.showMessageDialog(null, "Proceso cancelado");
 				}

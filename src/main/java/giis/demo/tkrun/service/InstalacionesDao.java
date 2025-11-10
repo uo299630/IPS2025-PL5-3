@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.sql.Time;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import giis.demo.util.Database;
@@ -167,6 +168,47 @@ public class InstalacionesDao {
 		}
 
 		return false;
+	}
+
+	public List<String> listarInstalacionesDisponibles() {
+		List<String> lista = new ArrayList<>();
+		String sql = "SELECT s.nombre, i.idInstalaciones\r\n" + "	        FROM Salas s\r\n"
+				+ "	        JOIN Instalaciones i ON s.idInstalaciones = i.idInstalaciones\r\n"
+				+ "	        WHERE i.estado = 'sin reservar'"
+
+		;
+
+		try (Connection conn = db.getConnection();
+				PreparedStatement pst = conn.prepareStatement(sql);
+				ResultSet rs = pst.executeQuery()) {
+
+			while (rs.next()) {
+				String nombre = rs.getString("nombre");
+				int id = rs.getInt("idInstalaciones");
+				lista.add(nombre + ";" + id);
+			}
+
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al listar instalaciones disponibles: " + e.getMessage(), e);
+		}
+
+		return lista;
+	}
+
+	public double getPrecioById(int idInstalacion) {
+		String sql = "SELECT precio FROM Instalaciones WHERE idInstalaciones = ?";
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idInstalacion);
+			try (ResultSet rs = pst.executeQuery()) {
+				if (rs.next()) {
+					return rs.getDouble("precio");
+				} else {
+					throw new RuntimeException("Instalacion no encontrada: " + idInstalacion);
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener precio: " + e.getMessage(), e);
+		}
 	}
 
 }
