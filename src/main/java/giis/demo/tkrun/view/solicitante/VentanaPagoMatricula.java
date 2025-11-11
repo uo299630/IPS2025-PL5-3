@@ -39,6 +39,7 @@ public class VentanaPagoMatricula extends JDialog {
 	private JButton btPagar;
 	private TarjetaDao tD = new TarjetaDao();
 	private JButton btnCancelar;
+	private String caso;
 	private SolicitanteService ss = new SolicitanteService();
 	private MatriculaDao mD = new MatriculaDao();
 
@@ -47,10 +48,11 @@ public class VentanaPagoMatricula extends JDialog {
 	/**
 	 * Create the frame.
 	 */
-	public VentanaPagoMatricula(SolicitanteDto solicitante, int idActividad) {
+	public VentanaPagoMatricula(SolicitanteDto solicitante, int idActividad, String caso) {
 		setTitle("Ventana de pago");
 		this.solicitante = solicitante;
 		this.idActividad = idActividad;
+		this.caso = caso;
 		ss.setSolicitante(solicitante.getDniSolicitantes());
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 496, 355);
@@ -207,8 +209,12 @@ public class VentanaPagoMatricula extends JDialog {
 		int cvv = Integer.parseInt(cvvStr);
 
 		tD.guardarTarjeta(solicitante.getDniSolicitantes(), numero, fecha, cvv, titular);
-		ss.crearMatricula(idActividad);
-		mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "admitida");
+		if (caso.equals("nueva")) {
+			ss.crearMatricula(idActividad);
+			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "admitida");
+		} else {
+			ss.registrarMatricula(idActividad, solicitante.getDniSolicitantes());
+		}
 
 		JOptionPane.showMessageDialog(this, "Pago realizado correctamente.\nLa matrícula ha sido confirmada.", "Éxito",
 				JOptionPane.INFORMATION_MESSAGE);

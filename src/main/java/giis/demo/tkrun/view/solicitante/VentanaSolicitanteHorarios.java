@@ -249,7 +249,7 @@ public class VentanaSolicitanteHorarios extends JFrame {
 						opciones[0]);
 
 				if (opcion == 0) {
-					new VentanaPagoMatricula(solicitante, idActividad).setVisible(true);
+					new VentanaPagoMatricula(solicitante, idActividad, "nueva").setVisible(true);
 				} else {
 					JOptionPane.showMessageDialog(null, "Proceso cancelado");
 				}
