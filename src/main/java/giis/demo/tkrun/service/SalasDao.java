@@ -1,9 +1,11 @@
 package giis.demo.tkrun.service;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -109,31 +111,39 @@ public class SalasDao {
 	}
 
 	public String getActividadPorSala(int idSala, String fecha, String horaIni, String horaFin) {
-		String sql = "SELECT a.nombre " + "FROM ReservasSalas r "
-				+ "JOIN Actividades a ON r.idActividad = a.idActividad " + "WHERE r.idSala = ? "
-				+ "AND r.estado = 'reservado' " + "AND date(?) BETWEEN date(r.fechaIni) AND date(r.fechaFin) "
-				+ "AND (r.horaInicio < ? AND r.horaFin > ?) " // ✅ condición
-				// correcta de solape
-				// real
-				+ "LIMIT 1";
+	    // Ajustar hora con segundos si es necesario
+	    if (horaIni.length() == 5) horaIni += ":00";
+	    if (horaFin.length() == 5) horaFin += ":00";
 
-		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sql)) {
+	    String sql = "SELECT a.nombre " +
+	                 "FROM ReservasSalas r " +
+	                 "JOIN Actividades a ON r.idActividad = a.idActividad " +
+	                 "WHERE r.idSala = ? " +
+	                 "AND r.estado = 'reservado' " +
+	                 "AND r.fechaIni <= ? AND r.fechaFin >= ? " +
+	                 "AND r.horaInicio < ? AND r.horaFin > ? " + // 🔹 misma lógica que existeReserva
+	                 "LIMIT 1";
 
-			pst.setInt(1, idSala);
-			pst.setString(2, fecha);
-			pst.setString(3, horaFin); // fin del rango consultado
-			pst.setString(4, horaIni); // inicio del rango consultado
+	    try (Connection con = db.getConnection();
+	         PreparedStatement pst = con.prepareStatement(sql)) {
 
-			try (ResultSet rs = pst.executeQuery()) {
-				if (rs.next()) {
-					return rs.getString("nombre");
-				}
-			}
-		} catch (SQLException e) {
-			throw new RuntimeException("Error al obtener la actividad por sala: " + e.getMessage(), e);
-		}
-		return null;
+	        pst.setInt(1, idSala);
+	        pst.setDate(2, Date.valueOf(fecha));
+	        pst.setDate(3, Date.valueOf(fecha));
+	        pst.setTime(4, Time.valueOf(horaFin));
+	        pst.setTime(5, Time.valueOf(horaIni));
+
+	        try (ResultSet rs = pst.executeQuery()) {
+	            if (rs.next()) {
+	                return rs.getString("nombre");
+	            }
+	        }
+	    } catch (SQLException e) {
+	        throw new RuntimeException("Error al obtener la actividad por sala: " + e.getMessage(), e);
+	    }
+	    return null;
 	}
+
 
 	public ArrayList<Integer> getTodasLasSalas() {
 		ArrayList<Integer> salas = new ArrayList<>();

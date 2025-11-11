@@ -231,7 +231,7 @@ public class VentanaReservarInstalaciones extends JFrame {
 		return;
 	    }
 
-	    idao.guardarEnBaseDeDatos(Integer.parseInt(idInstalacionStr),
+	    idao.guardarEnBaseDeDatos(idSala,
 		actividad.getIdActividad(), fechaIni, fechaFin,
 		String.valueOf(actividad.getHoraIni()),
 		String.valueOf(actividad.getHoraFin()));
