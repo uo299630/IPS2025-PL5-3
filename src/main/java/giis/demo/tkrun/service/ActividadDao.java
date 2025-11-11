@@ -189,30 +189,6 @@ public class ActividadDao {
 	            	horaFin = new Time(Long.parseLong(horaFinStr));
 	            }
 	        }
-	        
-	        if ("b".equals(nombre)) { // para debug
-	            System.out.println("horaIni (desde BD): " + horaIniStr + " -> " + horaIni);
-	            System.out.println("horaFin (desde BD): " + horaFinStr + " -> " + horaFin);
-	        }
-
-//			Time horaIni = rs.getTime("horaIni");
-//	        Time horaFin = rs.getTime("horaFin");
-//	        
-//	        if(nombre.equals("b")) {
-//				System.out.println(horaIni);
-//			}
-
-//			if (horaIniStr != null && !horaIniStr.isBlank()) {
-//			    if (horaIniStr.length() == 5) // formato HH:mm
-//			        horaIniStr += ":00";
-//			    horaIni = Time.valueOf(horaIniStr);
-//			}
-//
-//			if (horaFinStr != null && !horaFinStr.isBlank()) {
-//			    if (horaFinStr.length() == 5) // formato HH:mm
-//			        horaFinStr += ":00";
-//			    horaFin = Time.valueOf(horaFinStr);
-//			}
 
 			boolean anulada = rs.getInt("anulada") == 1;
 			String estado = rs.getString("estado");
@@ -597,6 +573,80 @@ public class ActividadDao {
 		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new RuntimeException("Error al insertar actividad " + e.getMessage());
+		}
+	}
+	
+	public List<ActividadDto> getActividadesCancelables() {
+		String sql = "SELECT * FROM Actividades WHERE estado='activo' AND anulada=0";
+        List<ActividadDto> actividades = new ArrayList<>();
+
+        try (Connection cn = db.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                ActividadDto a = new ActividadDto();
+                a.setIdActividad(rs.getInt("idActividad"));
+                a.setNombre(rs.getString("nombre"));
+                a.setPlazasMin(rs.getInt("plazasMin"));
+                a.setPlazasMax(rs.getInt("plazasMax"));
+                a.setFechaIni(parseFecha(rs.getString("fechaIni")));
+                a.setFechaFin(parseFecha(rs.getString("fechaFin")));
+                a.setPrecio(rs.getBigDecimal("precio"));
+                a.setEstado(rs.getString("estado"));
+                a.setAnulada(false);
+                actividades.add(a);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return actividades;
+	}
+	
+	public void cancelarActividad(int idActividad) {
+		try (Connection c = db.getConnection()) {
+			c.setAutoCommit(false);
+			
+			// Anula la actividad
+			try(PreparedStatement ps = c.prepareStatement(
+					"UPDATE Actividades SET anulada=1, estado='borrado' WHERE idActividad=?")){
+				ps.setInt(1, idActividad);
+				ps.executeUpdate();
+			}
+			
+			// Anula las matriculas
+			try(PreparedStatement ps = c.prepareStatement(
+					"UPDATE Matriculas SET estado='borrado', estadoActSolicitante='anulada' WHERE idActividad=?")){
+				ps.setInt(1, idActividad);
+				ps.executeUpdate();
+			}
+			
+			// Libera la Instalacion
+			try (PreparedStatement ps = c.prepareStatement(
+                    "UPDATE Instalaciones SET estado='sin reservar' WHERE idActividad=?")) {
+                ps.setInt(1, idActividad);
+                ps.executeUpdate();
+            }
+			
+			// Libera la sala
+			try (PreparedStatement ps = c.prepareStatement(
+                    "UPDATE Salas SET estado='sin reservar' WHERE idActividad=?")) {
+                ps.setInt(1, idActividad);
+                ps.executeUpdate();
+            }
+			
+			// Anula la reserva de la sala
+			try (PreparedStatement ps = c.prepareStatement(
+                    "UPDATE ReservasSalas SET estado='cancelado' WHERE idActividad=?")) {
+                ps.setInt(1, idActividad);
+                ps.executeUpdate();
+            }
+			
+			c.commit();
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
 		}
 	}
 

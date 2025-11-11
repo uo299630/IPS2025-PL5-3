@@ -95,6 +95,14 @@ public class VentanaAdministrador extends JFrame {
 			}
 		});
 		panel.add(btQuincenales);
+		
+		JButton btCancelarActividades = new JButton("CancelarActividades");
+		btCancelarActividades.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaCancelarActividades().setVisible(true);
+			}
+		});
+		panel.add(btCancelarActividades);
 		panel.add(btnSalir);
 
 		getContentPane().add(panel);

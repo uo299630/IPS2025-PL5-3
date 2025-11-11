@@ -58,7 +58,7 @@ public class MatriculaDao {
 
     // Lista matrículas ACTIVAS de una actividad
     public List<MatriculaDto> listarPorActividadActivas(int idActividad) {
-	String sql = "SELECT idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado "
+	String sql = "SELECT idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante "
 	    + "FROM Matriculas WHERE idActividad=? AND estado='activo' "
 	    + "ORDER BY fechaIni";
 
@@ -82,7 +82,7 @@ public class MatriculaDao {
     // Lista matrículas ACTIVAS de un solicitante
     public List<MatriculaDto> listarPorSolicitanteActivas(
 	String dniSolicitante) {
-	String sql = "SELECT idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado "
+	String sql = "SELECT idMatricula, dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante "
 	    + "FROM Matriculas WHERE dniSolicitante=? AND estado='activo' "
 	    + "ORDER BY fechaIni";
 
