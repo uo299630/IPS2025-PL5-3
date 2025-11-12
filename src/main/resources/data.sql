@@ -52,6 +52,9 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 ('Natación', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', 120,
  'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2, 70.00, '11:00', '13:00'),
 
+('Padel', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', 120,
+ 'Miercoles', 'Miguel Sánchez', 0, 'activo', 2, 70.00, '11:00', '13:00'),
+
 ('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', 120,
  'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 65.00, '17:00', '19:00'),
 

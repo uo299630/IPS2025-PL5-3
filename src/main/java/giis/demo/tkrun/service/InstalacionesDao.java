@@ -52,6 +52,8 @@ public class InstalacionesDao {
 
 			LocalDate fechaInicio = LocalDate.parse(fechaInicioStr);
 			LocalDate fechaFin = LocalDate.parse(fechaFinStr);
+			Time horaIni = Time.valueOf(horaIniStr);
+			Time horaFin = Time.valueOf(horaFinStr);
 
 			PreparedStatement pst = con.prepareStatement(
 					"INSERT INTO reservassalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado) "
@@ -59,10 +61,10 @@ public class InstalacionesDao {
 
 			pst.setInt(1, idSala);
 			pst.setInt(2, idActividad);
-			pst.setString(3, fechaInicio.toString());
-			pst.setString(4, fechaFin.toString());
-			pst.setString(5, horaIniStr);
-			pst.setString(6, horaFinStr);
+			pst.setDate(3, Date.valueOf(fechaInicio));
+			pst.setDate(4, Date.valueOf(fechaFin));
+			pst.setTime(5, horaIni);
+			pst.setTime(6, horaFin);
 
 			pst.executeUpdate();
 
@@ -123,12 +125,6 @@ public class InstalacionesDao {
 	public boolean existeReserva(int idSala, String fechaInicioStr, String fechaFinStr, String horaIniStr,
 			String horaFinStr) {
 		try (Connection con = db.getConnection()) {
-
-// 🔹 Aseguramos formato con segundos
-			if (horaIniStr.length() == 5)
-				horaIniStr += ":00";
-			if (horaFinStr.length() == 5)
-				horaFinStr += ":00";
 
 			LocalDate fechaInicio = LocalDate.parse(fechaInicioStr);
 			LocalDate fechaFin = LocalDate.parse(fechaFinStr);
