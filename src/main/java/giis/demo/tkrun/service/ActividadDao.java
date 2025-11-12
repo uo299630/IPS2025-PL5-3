@@ -570,6 +570,12 @@ public class ActividadDao {
 			ps.setTime(15, aD.getHoraFin());
 			
 			ps.executeUpdate();
+			try (ResultSet rs = ps.getGeneratedKeys()) {
+	            if (rs.next()) {
+	                int idActividad = rs.getInt(1);
+	                aD.setIdActividad(idActividad);
+	            }
+	        }
 		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new RuntimeException("Error al insertar actividad " + e.getMessage());

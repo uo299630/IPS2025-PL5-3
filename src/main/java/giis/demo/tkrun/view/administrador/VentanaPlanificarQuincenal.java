@@ -6,6 +6,7 @@ import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.InstalacionesDao;
 import giis.demo.tkrun.service.SalasDao;
 import giis.demo.tkrun.service.TrimestreDao;
 
@@ -65,6 +66,7 @@ public class VentanaPlanificarQuincenal extends JFrame {
 	private SalasDao sDao = new SalasDao();
     private ActividadDao aDao = new ActividadDao();
     private TrimestreDao tDao = new TrimestreDao();
+    private InstalacionesDao iDao = new InstalacionesDao();
     private JLabel lbFechaIni;
     private JLabel lbFechaFin;
     private JTextField txFechaFin;
@@ -279,7 +281,7 @@ public class VentanaPlanificarQuincenal extends JFrame {
 			btCrear = new JButton("Crear Actividad");
 			btCrear.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					crearActividad();
+					crearYReservar();
 				}
 			});
 			btCrear.setFont(new Font("Tahoma", Font.PLAIN, 16));
@@ -306,7 +308,7 @@ public class VentanaPlanificarQuincenal extends JFrame {
         }
 	}
 	
-	private void crearActividad() {
+	private void crearYReservar() {
 		try {
 			String nombre = getTxNombre().getText().trim();
 			if(nombre.isEmpty()) {
@@ -406,17 +408,19 @@ public class VentanaPlanificarQuincenal extends JFrame {
 	        act.setPrecio(precio);
 	        aDao.crearActividad(act);
 	        
+	        iDao.guardarEnBaseDeDatos(idSala, act.getIdActividad(), fechaIni.toString(), fechaFin.toString(), horaIni.toString(), horaFin.toString());
+	        
+	        
 	        System.out.println(act.toString());
-	        JOptionPane.showMessageDialog(this, "Actividad creada correctamente.");
+	        JOptionPane.showMessageDialog(this, "Actividad y reserva creadas correctamente.");
 	        
 		} catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this, "El precio debe ser numérico.");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al crear la actividad: " + e.getMessage());
         }
-		
-        
 	}
+	
 	private JLabel getLbFechaIni() {
 		if (lbFechaIni == null) {
 			lbFechaIni = new JLabel("Fecha de comienzo:");

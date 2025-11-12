@@ -14,7 +14,6 @@ import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.MonitorDto;
-import giis.demo.tkrun.view.VentanaMatriculados;
 
 public class VentanaMonitorOpciones extends JFrame {
 	private static final long serialVersionUID = 1L;
@@ -24,7 +23,6 @@ public class VentanaMonitorOpciones extends JFrame {
 	private JLabel lblNewLabel;
 	private JPanel pnActividades;
 	private JButton btHorario;
-	private JPanel pnPasarLista;
 
 	/**
 	 * Create the frame.
@@ -34,7 +32,7 @@ public class VentanaMonitorOpciones extends JFrame {
 		this.mDto = mD;
 		setTitle("Opciones del Monitor");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 561, 350);
+		setBounds(100, 100, 405, 350);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setLocationRelativeTo(null);
@@ -44,7 +42,6 @@ public class VentanaMonitorOpciones extends JFrame {
 		contentPane.add(getLblNewLabel());
 		contentPane.add(getPnActividades());
 		contentPane.add(getBtHorario());
-		contentPane.add(getPnPasarLista());
 	}
 
 	private JLabel getLblNewLabel() {
@@ -52,7 +49,7 @@ public class VentanaMonitorOpciones extends JFrame {
 			lblNewLabel = new JLabel("Sus actividades, " + mDto.getNombre() + " " + mDto.getApellido());
 			lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 			lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 24));
-			lblNewLabel.setBounds(10, 10, 527, 60);
+			lblNewLabel.setBounds(10, 10, 379, 60);
 		}
 		return lblNewLabel;
 	}
@@ -73,7 +70,6 @@ public class VentanaMonitorOpciones extends JFrame {
 		if (mDto.getActividadesQueImparte() != null) {
 			for (ActividadDto a : mDto.getActividadesQueImparte()) {
 				JButton btnActividad = new JButton(a.getNombre());
-				JButton btnLista = new JButton("Pasar lista");
 				btnActividad.setFont(new Font("Tahoma", Font.PLAIN, 18));
 
 				btnActividad.addActionListener(new ActionListener() {
@@ -81,9 +77,7 @@ public class VentanaMonitorOpciones extends JFrame {
 						new VentanaMatriculados(a).setVisible(true);
 					}
 				});
-				btnLista.addActionListener(e -> new VentanaPasarLista(a).setVisible(true));
 				getPnActividades().add(btnActividad);
-				getPnPasarLista().add(btnLista);
 			}
 		} else {
 			getPnActividades().add(new JLabel("No tiene actividades disponibles."));
@@ -102,17 +96,8 @@ public class VentanaMonitorOpciones extends JFrame {
 				}
 			});
 			btHorario.setFont(new Font("Tahoma", Font.PLAIN, 18));
-			btHorario.setBounds(155, 267, 234, 36);
+			btHorario.setBounds(10, 267, 379, 36);
 		}
 		return btHorario;
-	}
-
-	private JPanel getPnPasarLista() {
-		if (pnPasarLista == null) {
-			pnPasarLista = new JPanel();
-			pnPasarLista.setBounds(412, 80, 125, 166);
-			pnPasarLista.setLayout(new GridLayout(0, 1, 0, 0));
-		}
-		return pnPasarLista;
 	}
 }
