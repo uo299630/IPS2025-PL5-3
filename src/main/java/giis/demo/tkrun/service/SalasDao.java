@@ -1,9 +1,11 @@
 package giis.demo.tkrun.service;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -109,7 +111,7 @@ public class SalasDao {
 	}
 
 	public String getActividadPorSala(int idSala, String fecha, String horaIni, String horaFin) {
-	    // Ajustar hora con segundos si es necesario
+		// Ajustar hora con segundos si es necesario
 	    if (horaIni.length() == 5) horaIni += ":00";
 	    if (horaFin.length() == 5) horaFin += ":00";
 
@@ -118,18 +120,18 @@ public class SalasDao {
 	                 "JOIN Actividades a ON r.idActividad = a.idActividad " +
 	                 "WHERE r.idSala = ? " +
 	                 "AND r.estado = 'reservado' " +
-	                 "AND DATE(r.fechaIni) <= DATE(?) AND DATE(r.fechaFin) >= DATE(?) " +
-	                 "AND (TIME(r.horaInicio) < TIME(?) AND TIME(r.horaFin) > TIME(?)) " + // 🔹 misma lógica que existeReserva
+	                 "AND r.fechaIni <= ? AND r.fechaFin >= ? " +
+	                 "AND r.horaInicio < ? AND r.horaFin > ? " + // 🔹 misma lógica que existeReserva
 	                 "LIMIT 1";
 
 	    try (Connection con = db.getConnection();
 	         PreparedStatement pst = con.prepareStatement(sql)) {
 
 	        pst.setInt(1, idSala);
-	        pst.setString(2, fecha);
-	        pst.setString(3, fecha);
-	        pst.setString(4, horaFin);
-	        pst.setString(5, horaIni);
+	        pst.setDate(2, Date.valueOf(fecha));
+	        pst.setDate(3, Date.valueOf(fecha));
+	        pst.setTime(4, Time.valueOf(horaFin));
+	        pst.setTime(5, Time.valueOf(horaIni));
 
 	        try (ResultSet rs = pst.executeQuery()) {
 	            if (rs.next()) {
