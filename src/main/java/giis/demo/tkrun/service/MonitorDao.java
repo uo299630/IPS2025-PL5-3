@@ -16,17 +16,16 @@ public class MonitorDao {
 
 	public MonitorDto findByDni(String dni) {
 		MonitorDto monitor = null;
-		
+
 		String sql = "SELECT * from Monitores WHERE dniMonitores = ? AND estado = 'activo'";
-		try (Connection cn = db.getConnection(); 
-			 PreparedStatement ps = cn.prepareStatement(sql)) {
+		try (Connection cn = db.getConnection(); PreparedStatement ps = cn.prepareStatement(sql)) {
 			ps.setString(1, dni);
-			try(ResultSet rs = ps.executeQuery()){
-				if(rs.next()) {
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
 					monitor = mapMonitor(rs);
 				}
 			}
-			
+
 			cargarActividadesMonitor(monitor);
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -34,20 +33,30 @@ public class MonitorDao {
 		return monitor;
 	}
 
-	private MonitorDto mapMonitor(ResultSet rs) throws SQLException{
-		return new MonitorDto(
-				rs.getString("dniMonitores"),
-                rs.getString("nombre"),
-                rs.getString("apellido"),
-                rs.getString("estado")
-        );
+	private MonitorDto mapMonitor(ResultSet rs) throws SQLException {
+		return new MonitorDto(rs.getString("dniMonitores"), rs.getString("nombre"), rs.getString("apellido"),
+				rs.getString("estado"));
 	}
-	
+
 	private void cargarActividadesMonitor(MonitorDto monitor) {
-		if(monitor!=null) {
+		if (monitor != null) {
 			ActividadDao aDao = new ActividadDao();
 			List<ActividadDto> actividades = aDao.getActividadesMonitor(monitor.getDniMonitores());
 			monitor.setActividadesQueImparte(actividades);
 		}
+	}
+
+	public void asignarActividad(String dni, int idActividad) {
+		String sql = "update Actividades set dniMonitor = ? where idActividad = ?";
+		try(Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)){
+			ps.setString(1, dni);
+			ps.setInt(2, idActividad);
+			
+			ps.executeUpdate();
+			
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}
+		
 	}
 }
