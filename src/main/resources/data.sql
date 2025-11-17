@@ -52,6 +52,9 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 ('Natación', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', 120,
  'Sábados', 'Miguel Sánchez', 0, 'inactivo', 2, 70.00, '11:00', '13:00'),
 
+('Padel', 10, 25, '2025-04-05', '2025-06-20', 'Deporte', '88888888H', 120,
+ 'Miercoles', 'Miguel Sánchez', 0, 'activo', 2, 70.00, '11:00', '13:00'),
+
 ('Baloncesto', 8, 20, '2025-04-10', '2025-06-25', 'Deporte', '88888888H', 120,
  'Viernes', 'Miguel Sánchez', 0, 'activo', 2, 65.00, '17:00', '19:00'),
 
@@ -115,6 +118,12 @@ INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estad
 ('11111112M', 'Elena', 'Navarro', 1, 'activo'),
 ('12121212N', 'Andrés', 'Domínguez', 0, 'activo');
 
+
+INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estado, esUniversitario) VALUES
+--Caso no uni si tarjeta:
+('14141414A', 'Pedro', 'Domínguez', 1, 'activo', 0),
+--Caso no uni no tarjeta
+('13131313A', 'Pablo', 'Domínguez', 0, 'activo', 0);
 -- =============================
 -- MATRICULAS
 -- =============================
@@ -158,7 +167,7 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 
 INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante) VALUES
 
-('33333333C', 5, 50.00, '2025-11-04', '2025-11-11', 'activo', 'matriculada');
+('33333333C', 5, 50.00, '2025-11-07', '2025-11-14', 'activo', 'matriculada');
 
 DELETE FROM Salas;
 
@@ -179,12 +188,18 @@ INSERT INTO Salas (nombre, idActividad, idInstalaciones, estado) VALUES
 
 DELETE FROM ReservasSalas;
 
-INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado)
-VALUES (1, 4, '2025-03-10', '2025-06-10','16:00', '18:00', 'reservado');
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES 
+--Caso prueba una sala reservada en una hora no se podra reservar
+(1, 4, '2025-11-12', '2025-11-12','16:00', '18:00', 'reservado', '33333333C'),
+(1, 4, '2025-11-12', '2025-11-12','12:00', '13:00', 'reservado', null),
+(1, 4, '2025-11-12', '2025-11-12','11:00', '12:00', 'reservado', '11111112M'),
+
+(1, 4, '2025-03-10', '2025-06-10','16:00', '18:00', 'reservado', null);
 
 -- Otra reserva el mismo día, diferente horario
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado)
-VALUES (1, NULL, '2025-03-10', '2025-06-10', '09:00', '12:00', 'reservado');
+VALUES (1, NULL, '2025-03-12', '2025-06-12', '09:00', '12:00', 'reservado');
 
 DELETE FROM Instalaciones;
 

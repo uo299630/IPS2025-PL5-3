@@ -1,7 +1,19 @@
 package giis.demo.tkrun.view.solicitante;
 
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.YearMonth;
+
+import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.SolicitanteDto;
@@ -9,23 +21,9 @@ import giis.demo.tkrun.service.MatriculaDao;
 import giis.demo.tkrun.service.SolicitanteService;
 import giis.demo.tkrun.service.TarjetaDao;
 
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-
-import java.awt.Font;
-import javax.swing.SwingConstants;
-import javax.swing.JTextField;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-
-import java.awt.event.ActionListener;
-import java.time.YearMonth;
-import java.awt.event.ActionEvent;
-import java.awt.Color;
-
 public class VentanaPagoMatricula extends JDialog {
 	private static final long serialVersionUID = 1L;
-	
+
 	private JPanel contentPane;
 	private SolicitanteDto solicitante;
 	private int idActividad;
@@ -41,18 +39,20 @@ public class VentanaPagoMatricula extends JDialog {
 	private JButton btPagar;
 	private TarjetaDao tD = new TarjetaDao();
 	private JButton btnCancelar;
+	private String caso;
 	private SolicitanteService ss = new SolicitanteService();
 	private MatriculaDao mD = new MatriculaDao();
-	
+
 	private boolean pagoRealizado = false;
-	
+
 	/**
 	 * Create the frame.
 	 */
-	public VentanaPagoMatricula(SolicitanteDto solicitante, int idActividad) {
+	public VentanaPagoMatricula(SolicitanteDto solicitante, int idActividad, String caso) {
 		setTitle("Ventana de pago");
 		this.solicitante = solicitante;
 		this.idActividad = idActividad;
+		this.caso = caso;
 		ss.setSolicitante(solicitante.getDniSolicitantes());
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 496, 355);
@@ -76,6 +76,7 @@ public class VentanaPagoMatricula extends JDialog {
 		contentPane.add(getBtPagar());
 		contentPane.add(getBtnCancelar());
 	}
+
 	private JLabel getLbTitulo() {
 		if (lbTitulo == null) {
 			lbTitulo = new JLabel("Introduzca los datos de su tarjeta");
@@ -85,6 +86,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return lbTitulo;
 	}
+
 	private JLabel getLbTitular() {
 		if (lbTitular == null) {
 			lbTitular = new JLabel("Nombre del titular:");
@@ -93,6 +95,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return lbTitular;
 	}
+
 	private JTextField getTxTitular() {
 		if (txTitular == null) {
 			txTitular = new JTextField();
@@ -101,6 +104,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return txTitular;
 	}
+
 	private JLabel getLbNumero() {
 		if (lbNumero == null) {
 			lbNumero = new JLabel("Número de tarjeta:");
@@ -109,6 +113,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return lbNumero;
 	}
+
 	private JTextField getTxNumero() {
 		if (txNumero == null) {
 			txNumero = new JTextField();
@@ -117,6 +122,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return txNumero;
 	}
+
 	private JLabel getLbFecha() {
 		if (lbFecha == null) {
 			lbFecha = new JLabel("Fecha de caducidad (MM/AA):");
@@ -125,6 +131,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return lbFecha;
 	}
+
 	private JTextField getTxFecha() {
 		if (txFecha == null) {
 			txFecha = new JTextField();
@@ -133,6 +140,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return txFecha;
 	}
+
 	private JLabel getLbCvv() {
 		if (lbCvv == null) {
 			lbCvv = new JLabel("CVV:");
@@ -141,6 +149,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return lbCvv;
 	}
+
 	private JTextField getTxCvv() {
 		if (txCvv == null) {
 			txCvv = new JTextField();
@@ -149,6 +158,7 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return txCvv;
 	}
+
 	private JButton getBtPagar() {
 		if (btPagar == null) {
 			btPagar = new JButton("Pagar");
@@ -163,72 +173,81 @@ public class VentanaPagoMatricula extends JDialog {
 		}
 		return btPagar;
 	}
-	
+
 	private void realizarPago() {
 		String titular = getTxTitular().getText().trim();
-        String numero = getTxNumero().getText().trim();
-        String fecha = getTxFecha().getText().trim();
-        String cvvStr = getTxCvv().getText().trim();
-        
-        if(titular.isEmpty() || numero.isEmpty() || fecha.isEmpty() || cvvStr.isEmpty()) {
-        	JOptionPane.showMessageDialog(this, "Por favor, complete todos los campos.", "Error", JOptionPane.ERROR_MESSAGE);
-        	return;
-        }
-        if(!numero.matches("\\d{16}")) {
-        	JOptionPane.showMessageDialog(this, "El número de tarjeta debe tener 16 dígitos.", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        if(!comprobarCaducidad(fecha)) {
-        	JOptionPane.showMessageDialog(this, "Fecha de caducidad inválida o caducada.", "Error", JOptionPane.ERROR_MESSAGE);
-        	    return;
-        }
-        if (!cvvStr.matches("\\d{3}")) {
-            JOptionPane.showMessageDialog(this, "El CVV debe tener 3 dígitos.", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        int confirm = JOptionPane.showConfirmDialog(this, "¿Confirmar el pago de la matrícula?", "Confirmar pago", JOptionPane.YES_NO_OPTION);
-        if (confirm != JOptionPane.YES_OPTION) {
-        	return;
-        }
-        
-        int cvv = Integer.parseInt(cvvStr);
-        
-        tD.guardarTarjeta(solicitante.getDniSolicitantes(), numero, fecha, cvv, titular);
-        ss.crearMatricula(idActividad);
-        mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "admitida");
-        
-        JOptionPane.showMessageDialog(this, "Pago realizado correctamente.\nLa matrícula ha sido confirmada.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-        
-        pagoRealizado = true;
-        dispose();
+		String numero = getTxNumero().getText().trim();
+		String fecha = getTxFecha().getText().trim();
+		String cvvStr = getTxCvv().getText().trim();
+
+		if (titular.isEmpty() || numero.isEmpty() || fecha.isEmpty() || cvvStr.isEmpty()) {
+			JOptionPane.showMessageDialog(this, "Por favor, complete todos los campos.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+		if (!numero.matches("\\d{16}")) {
+			JOptionPane.showMessageDialog(this, "El número de tarjeta debe tener 16 dígitos.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+		if (!comprobarCaducidad(fecha)) {
+			JOptionPane.showMessageDialog(this, "Fecha de caducidad inválida o caducada.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+		if (!cvvStr.matches("\\d{3}")) {
+			JOptionPane.showMessageDialog(this, "El CVV debe tener 3 dígitos.", "Error", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+
+		int confirm = JOptionPane.showConfirmDialog(this, "¿Confirmar el pago de la matrícula?", "Confirmar pago",
+				JOptionPane.YES_NO_OPTION);
+		if (confirm != JOptionPane.YES_OPTION) {
+			return;
+		}
+
+		int cvv = Integer.parseInt(cvvStr);
+
+		tD.guardarTarjeta(solicitante.getDniSolicitantes(), numero, fecha, cvv, titular);
+		if (caso.equals("nueva")) {
+			ss.crearMatricula(idActividad);
+			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "admitida");
+		} else {
+			ss.registrarMatricula(idActividad, solicitante.getDniSolicitantes());
+		}
+
+		JOptionPane.showMessageDialog(this, "Pago realizado correctamente.\nLa matrícula ha sido confirmada.", "Éxito",
+				JOptionPane.INFORMATION_MESSAGE);
+
+		pagoRealizado = true;
+		dispose();
 	}
-	
+
 	private void cerrarSinPagar() {
-		if(!pagoRealizado) {
+		if (!pagoRealizado) {
 			ss.crearMatricula(idActividad);
 			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "anulada");
 		}
 		dispose();
 	}
-	
+
 	private boolean comprobarCaducidad(String fecha) {
-		if(!fecha.matches("(0[1-9]|1[0-2])/[0-9]{2}")) {
+		if (!fecha.matches("(0[1-9]|1[0-2])/[0-9]{2}")) {
 			return false;
 		}
 		String[] partes = fecha.split("/");
 		int mes = Integer.parseInt(partes[0]);
 		int año = 2000 + Integer.parseInt(partes[1]);
-		
+
 		YearMonth fechaTarjeta = YearMonth.of(año, mes);
 		YearMonth fechaActual = YearMonth.now();
-		
-		if(fechaTarjeta.isBefore(fechaActual)) {
+
+		if (fechaTarjeta.isBefore(fechaActual)) {
 			return false;
 		}
 		return true;
 	}
-	
+
 	private JButton getBtnCancelar() {
 		if (btnCancelar == null) {
 			btnCancelar = new JButton("Cancelar");
@@ -240,7 +259,7 @@ public class VentanaPagoMatricula extends JDialog {
 			});
 			btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 16));
 			btnCancelar.setBounds(100, 287, 118, 21);
-			
+
 		}
 		return btnCancelar;
 	}

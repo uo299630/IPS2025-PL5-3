@@ -1,20 +1,28 @@
 package giis.demo.tkrun.service;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.ListaEsperaDto;
+import giis.demo.tkrun.model.SolicitanteDto;
 import giis.demo.tkrun.model.TrimestreDTO;
 
 public class SolicitanteService {
 
 	private List<ActividadDto> actividades;
 	private List<TrimestreDTO> trimestres;
+
 	private String idSolicitante;
 	private HorarioService hs = new HorarioService();
 	private MatriculaService ms = new MatriculaService();
 	private ListaDeEsperaDao le = new ListaDeEsperaDao();
+	private InstalacionesDao idao = new InstalacionesDao();
+	private ReservasSalasDao rdao = new ReservasSalasDao();
+	private SolicitanteDao sdao = new SolicitanteDao();
+	private SalasDao sadao = new SalasDao();
 	private String[] diasSemana = { "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sábados" };
 	private String format = "         ";
 	private boolean primera;
@@ -154,6 +162,67 @@ public class SolicitanteService {
 
 	public void registrarMatricula(int idActividad, String dniSolicitantes) {
 		ms.registrarMatricula(idActividad, dniSolicitantes);
+	}
+
+	public List<String> getFechasDisponibles() {
+		List<String> list = new ArrayList<String>();
+		for (int i = 0; i < 7; i++) {
+			LocalDate fecha = LocalDate.now().plusDays(i);
+			list.add(fecha.toString());
+		}
+		return list;
+	}
+
+	public List<String> getHorasDisponibles(String instalacion, String fecha) {
+		String[] partes = instalacion.split(";");
+		int idSala = Integer.parseInt(partes[1].trim());
+		LocalDate fechaReserva = LocalDate.parse(fecha);
+		return rdao.getHorasDisponibles(idSala, fechaReserva);
+
+	}
+
+	public String reservar(String dniSolicitantes, String instalacion, String fecha, String hora) {
+		String[] partes = instalacion.split(";");
+		int idSala = Integer.parseInt(partes[1].trim());
+		LocalDate fechaReserva = LocalDate.parse(fecha);
+		int horaInt = Integer.parseInt(hora.split(":")[0]);
+		if (fechaReserva.equals(LocalDate.now())) {
+			int horaActualInt = LocalTime.now().getHour();
+			if (horaInt <= horaActualInt) {
+				return "hora_pasada";
+			}
+		}
+		if (rdao.horasSeguidas(dniSolicitantes, idSala, fechaReserva, horaInt)) {
+			return "2horas_seguidas";
+		}
+		return "ok";
+
+	}
+
+	public List<String> getInstalacionesDisponibles() {
+		return idao.listarInstalacionesDisponibles();
+	}
+
+	public double calculatePrecio(String instalacion, String dni) {
+		String[] partes = instalacion.split(";");
+		int idSala = Integer.parseInt(partes[1].trim());
+		SolicitanteDto dto = sdao.findByDni(dni);
+		int idInstalacion = sadao.getIdInstalacionBySala(idSala);
+		double precioBase = idao.getPrecioById(idInstalacion);
+		if (dto.isEsUniversitario()) {
+			return precioBase;
+		}
+		if (dto.isTieneTarjeta()) {
+			return precioBase * 1.1;
+		}
+		return precioBase * 1.2;
+
+	}
+
+	public void crearReserva(String dni, String instalacion, String fecha, String hora) {
+		String[] partes = instalacion.split(";");
+		int idSala = Integer.parseInt(partes[1].trim());
+		rdao.crearReservaPersonal(dni, idSala, fecha, hora);
 	}
 
 }

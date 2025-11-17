@@ -16,11 +16,10 @@ public class SolicitanteDao {
 
 	public SolicitanteDto findByDni(String dni) {
 		String sql = "SELECT * from Solicitantes WHERE dniSolicitantes = ? AND estado = 'activo'";
-		try (Connection cn = db.getConnection(); 
-			 PreparedStatement ps = cn.prepareStatement(sql)) {
+		try (Connection cn = db.getConnection(); PreparedStatement ps = cn.prepareStatement(sql)) {
 			ps.setString(1, dni);
-			try(ResultSet rs = ps.executeQuery()){
-				if(rs.next()) {
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
 					return mapSolicitante(rs);
 				}
 			}
@@ -29,54 +28,42 @@ public class SolicitanteDao {
 		}
 		return null;
 	}
-	
-	/** Devuelve los solicitantes que tienen al menos una matrícula ACTIVA en el trimestre dado. */
+
+	/**
+	 * Devuelve los solicitantes que tienen al menos una matrícula ACTIVA en el
+	 * trimestre dado.
+	 */
 	public List<SolicitanteDto> listarPorTrimestre(int idTrimestre) {
-	    final String sql =
-	        "SELECT DISTINCT s.dniSolicitantes AS dni, s.nombre, s.apellido, " +
-	        "       s.tieneTarjeta AS tarjeta, s.estado AS estado " +
-	        "FROM Solicitantes s " +
-	        "JOIN Matriculas m  ON m.dniSolicitante = s.dniSolicitantes " +
-	        "JOIN Actividades a ON a.idActividad   = m.idActividad " +
-	        "WHERE a.idTrimestre = ? AND m.estado='activo' " +     // quita esta línea si quieres TODAS las matrículas
-	        "ORDER BY s.apellido, s.nombre";
+		final String sql = "SELECT DISTINCT s.dniSolicitantes AS dni, s.nombre, s.apellido, "
+				+ "       s.tieneTarjeta AS tarjeta, s.estado AS estado " + "FROM Solicitantes s "
+				+ "JOIN Matriculas m  ON m.dniSolicitante = s.dniSolicitantes "
+				+ "JOIN Actividades a ON a.idActividad   = m.idActividad "
+				+ "WHERE a.idTrimestre = ? AND m.estado='activo' " + // quita esta línea si quieres TODAS las matrículas
+				"ORDER BY s.apellido, s.nombre";
 
-	    List<SolicitanteDto> out = new ArrayList<>();
-	    try (Connection c = db.getConnection();
-	         PreparedStatement ps = c.prepareStatement(sql)) {
+		List<SolicitanteDto> out = new ArrayList<>();
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
 
-	        ps.setInt(1, idTrimestre);
+			ps.setInt(1, idTrimestre);
 
-	        try (ResultSet rs = ps.executeQuery()) {
-	            while (rs.next()) {
-	                SolicitanteDto s = new SolicitanteDto(
-	                    rs.getString("dni"),
-	                    rs.getString("nombre"),
-	                    rs.getString("apellido"),
-	                    rs.getBoolean("tarjeta"),   // mapea tieneTarjeta (0/1) a boolean
-	                    rs.getString("estado")
-	                );
-	                out.add(s);
-	            }
-	        }
-	    } catch (SQLException e) {
-	        throw new RuntimeException("Error listando solicitantes del trimestre " + idTrimestre, e);
-	    }
-	    return out;
+			try (ResultSet rs = ps.executeQuery()) {
+				while (rs.next()) {
+					SolicitanteDto s = new SolicitanteDto(rs.getString("dni"), rs.getString("nombre"),
+							rs.getString("apellido"), rs.getBoolean("tarjeta"), // mapea tieneTarjeta (0/1) a boolean
+							rs.getString("estado"));
+					out.add(s);
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error listando solicitantes del trimestre " + idTrimestre, e);
+		}
+		return out;
 	}
 
-
-	
-	
-
-	public SolicitanteDto mapSolicitante(ResultSet rs) throws SQLException{
+	public SolicitanteDto mapSolicitante(ResultSet rs) throws SQLException {
 		boolean tieneTarjeta = rs.getInt("tieneTarjeta") == 1;
-		return new SolicitanteDto(
-                rs.getString("dniSolicitantes"),
-                rs.getString("nombre"),
-                rs.getString("apellido"),
-                tieneTarjeta,
-                rs.getString("estado")
-        );
+		boolean esUniversitario = rs.getInt("esUniversitario") == 1;
+		return new SolicitanteDto(rs.getString("dniSolicitantes"), rs.getString("nombre"), rs.getString("apellido"),
+				tieneTarjeta, rs.getString("estado"), esUniversitario);
 	}
 }

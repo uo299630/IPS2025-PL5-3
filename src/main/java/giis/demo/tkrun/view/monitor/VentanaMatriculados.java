@@ -1,4 +1,4 @@
-package giis.demo.tkrun.view;
+package giis.demo.tkrun.view.monitor;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -18,6 +18,9 @@ import java.util.List;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class VentanaMatriculados extends JFrame {
 	private static final long serialVersionUID = 1L;
@@ -30,6 +33,7 @@ public class VentanaMatriculados extends JFrame {
 	DefaultTableModel model;
 	private ActividadDto aDto;
 	private ActividadDao aDao = new ActividadDao();
+	private JButton btPasarLista;
 
 	/**
 	 * Create the frame.
@@ -47,6 +51,7 @@ public class VentanaMatriculados extends JFrame {
 		contentPane.setLayout(new BorderLayout(0, 0));
 		contentPane.add(getLbTitulo(), BorderLayout.NORTH);
 		contentPane.add(getPnListado(), BorderLayout.CENTER);
+		contentPane.add(getBtPasarLista(), BorderLayout.SOUTH);
 	}
 
 	private JLabel getLbTitulo() {
@@ -102,5 +107,17 @@ public class VentanaMatriculados extends JFrame {
 				m.getEstadoActSolicitante()
 			});
 		}
+	}
+	private JButton getBtPasarLista() {
+		if (btPasarLista == null) {
+			btPasarLista = new JButton("Pasar Lista");
+			btPasarLista.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					new VentanaPasarLista(aDto).setVisible(true);
+				}
+			});
+			btPasarLista.setFont(new Font("Tahoma", Font.PLAIN, 18));
+		}
+		return btPasarLista;
 	}
 }

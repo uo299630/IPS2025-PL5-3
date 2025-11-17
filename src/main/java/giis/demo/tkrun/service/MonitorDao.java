@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import giis.demo.tkrun.model.ActividadDto;
@@ -46,6 +47,7 @@ public class MonitorDao {
 		}
 	}
 
+
 	public void asignarActividad(String dni, int idActividad) {
 		String sql = "update Actividades set dniMonitor = ? where idActividad = ?";
 		try(Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)){
@@ -57,6 +59,21 @@ public class MonitorDao {
 		}catch(SQLException e) {
 			e.printStackTrace();
 		}
+}
+	public List<String> getMonitoresActivos() {
+		List<String> lista = new ArrayList<>();
 		
+		String sql = "SELECT dniMonitores, nombre || ' ' || apellido AS nombre FROM Monitores WHERE estado='activo'";
+		try (Connection cn = db.getConnection(); 
+			 PreparedStatement ps = cn.prepareStatement(sql)) {
+			try(ResultSet rs = ps.executeQuery()){
+				while(rs.next()) {
+					lista.add(rs.getString("dniMonitores") + " - " + rs.getString("nombre"));
+				}
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return lista;
 	}
 }

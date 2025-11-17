@@ -6,47 +6,73 @@ public class SolicitanteDto {
 	private String nombre;
 	private String apellido;
 	private boolean tieneTarjeta;
+	private boolean esUniversitario;
 	private String estado;
-	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta,
-			String estado) {
+
+	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado) {
 		super();
 		this.dniSolicitantes = dniSolicitantes;
 		this.nombre = nombre;
 		this.apellido = apellido;
 		this.tieneTarjeta = tieneTarjeta;
 		this.estado = estado;
+		this.esUniversitario = true;
 	}
+
+	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado,
+			boolean esUniversitario) {
+		this(dniSolicitantes, nombre, apellido, tieneTarjeta, estado);
+		this.esUniversitario = esUniversitario;
+	}
+
 	public String getDniSolicitantes() {
 		return dniSolicitantes;
 	}
+
 	public void setDniSolicitantes(String dniSolicitantes) {
 		this.dniSolicitantes = dniSolicitantes;
 	}
+
 	public String getNombre() {
 		return nombre;
 	}
+
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}
+
 	public String getApellido() {
 		return apellido;
 	}
+
 	public void setApellido(String apellido) {
 		this.apellido = apellido;
 	}
+
 	public boolean isTieneTarjeta() {
 		return tieneTarjeta;
 	}
+
 	public void setTieneTarjeta(boolean tieneTarjeta) {
 		this.tieneTarjeta = tieneTarjeta;
 	}
+
 	public String getEstado() {
 		return estado;
 	}
+
 	public void setEstado(String estado) {
 		this.estado = estado;
 	}
-	
+
+	public boolean isEsUniversitario() {
+		return esUniversitario;
+	}
+
+	public void setEsUniversitario(boolean esUniversitario) {
+		this.esUniversitario = esUniversitario;
+	}
+
 	public String toString() {
 		return nombre + " " + apellido + " (" + dniSolicitantes + ")";
 	}

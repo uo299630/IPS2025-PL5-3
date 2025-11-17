@@ -125,16 +125,28 @@ public class VentanaPasarLista extends JFrame {
 		LocalDate fechaIni = aDto.getFechaIni();
         LocalDate fechaFin = aDto.getFechaFin();
         
-        List<LocalDate> fechas = new ArrayList<>();
-        LocalDate fecha = fechaIni;
-        while(!fecha.isAfter(fechaFin)) {
-        	fechas.add(fecha);
-        	fecha = fecha.plusDays(1);
+        String diasTexto = aDto.getDias().trim();
+        if (diasTexto.endsWith(",")) {
+            diasTexto = diasTexto.substring(0, diasTexto.length() - 1);
         }
         
-        for(LocalDate f : fechas) {
-        	getCbFechas().addItem(f);
+        List<String> diasActividad = new ArrayList<>();
+        for (String dia : diasTexto.split(",")) {
+            diasActividad.add(dia.trim().toLowerCase());
         }
+        
+        getCbFechas().removeAllItems();
+        
+        LocalDate fecha = fechaIni;
+        while (!fecha.isAfter(fechaFin)) {
+            String diaSemana = fecha.getDayOfWeek().getDisplayName(java.time.format.TextStyle.FULL, new java.util.Locale("es", "ES")).toLowerCase();
+            
+            if (diasActividad.stream().anyMatch(d -> diaSemana.startsWith(d))) {
+                getCbFechas().addItem(fecha);
+            }
+            fecha = fecha.plusDays(1);
+        }
+        
         getCbFechas().setSelectedItem(-1);
 	}
 	private JPanel getPnTop() {

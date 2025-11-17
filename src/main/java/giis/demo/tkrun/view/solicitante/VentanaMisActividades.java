@@ -30,7 +30,6 @@ public class VentanaMisActividades extends JFrame {
 	private JScrollPane sPTabla;
 	private JTable tablaActividades;
 	DefaultTableModel model;
-	private JLabel lbAyuda;
 
 	/**
 	 * Create the frame.
@@ -48,7 +47,6 @@ public class VentanaMisActividades extends JFrame {
 		contentPane.setLayout(new BorderLayout(0, 0));
 		contentPane.add(getLbTitulo(), BorderLayout.NORTH);
 		contentPane.add(getPanelListado(), BorderLayout.CENTER);
-		contentPane.add(getLbAyuda(), BorderLayout.SOUTH);
 	}
 
 	private JLabel getLbTitulo() {
@@ -113,15 +111,5 @@ public class VentanaMisActividades extends JFrame {
 				horasAsistidas
 			});
 		}
-	}
-	
-	
-	private JLabel getLbAyuda() {
-		if (lbAyuda == null) {
-			lbAyuda = new JLabel("Pulse en la casilla gris para pagar la Actividad que lo permita");
-			lbAyuda.setFont(new Font("Tahoma", Font.PLAIN, 18));
-			lbAyuda.setHorizontalAlignment(SwingConstants.CENTER);
-		}
-		return lbAyuda;
 	}
 }
