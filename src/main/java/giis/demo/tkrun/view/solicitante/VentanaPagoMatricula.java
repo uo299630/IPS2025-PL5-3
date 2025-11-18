@@ -26,7 +26,6 @@ public class VentanaPagoMatricula extends JDialog {
 
 	private JPanel contentPane;
 	private SolicitanteDto solicitante;
-	private int idActividad;
 	private JLabel lbTitulo;
 	private JLabel lbTitular;
 	private JTextField txTitular;
@@ -39,7 +38,6 @@ public class VentanaPagoMatricula extends JDialog {
 	private JButton btPagar;
 	private TarjetaDao tD = new TarjetaDao();
 	private JButton btnCancelar;
-	private String caso;
 	private SolicitanteService ss = new SolicitanteService();
 	private MatriculaDao mD = new MatriculaDao();
 
@@ -48,11 +46,10 @@ public class VentanaPagoMatricula extends JDialog {
 	/**
 	 * Create the frame.
 	 */
-	public VentanaPagoMatricula(SolicitanteDto solicitante, int idActividad, String caso) {
+	public VentanaPagoMatricula(SolicitanteDto solicitante) {
 		setTitle("Ventana de pago");
 		this.solicitante = solicitante;
-		this.idActividad = idActividad;
-		this.caso = caso;
+
 		ss.setSolicitante(solicitante.getDniSolicitantes());
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 496, 355);
@@ -209,12 +206,12 @@ public class VentanaPagoMatricula extends JDialog {
 		int cvv = Integer.parseInt(cvvStr);
 
 		tD.guardarTarjeta(solicitante.getDniSolicitantes(), numero, fecha, cvv, titular);
-		if (caso.equals("nueva")) {
-			ss.crearMatricula(idActividad);
-			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "admitida");
-		} else {
-			ss.registrarMatricula(idActividad, solicitante.getDniSolicitantes());
-		}
+//		if (caso.equals("nueva")) {
+//			ss.crearMatricula(idActividad);
+//			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "admitida");
+//		} else {
+//			ss.registrarMatricula(idActividad, solicitante.getDniSolicitantes());
+//		}
 
 		JOptionPane.showMessageDialog(this, "Pago realizado correctamente.\nLa matrícula ha sido confirmada.", "Éxito",
 				JOptionPane.INFORMATION_MESSAGE);
@@ -224,10 +221,10 @@ public class VentanaPagoMatricula extends JDialog {
 	}
 
 	private void cerrarSinPagar() {
-		if (!pagoRealizado) {
-			ss.crearMatricula(idActividad);
-			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "anulada");
-		}
+//		if (!pagoRealizado) {
+//			ss.crearMatricula(idActividad);
+//			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "anulada");
+//		}
 		dispose();
 	}
 
@@ -262,5 +259,9 @@ public class VentanaPagoMatricula extends JDialog {
 
 		}
 		return btnCancelar;
+	}
+
+	public boolean getIsPagado() {
+		return pagoRealizado;
 	}
 }

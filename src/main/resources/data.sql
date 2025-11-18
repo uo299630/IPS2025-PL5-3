@@ -167,7 +167,7 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 
 INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante) VALUES
 
-('33333333C', 5, 50.00, '2025-11-07', '2025-11-14', 'activo', 'matriculada');
+('33333333C', 5, 50.00, '2025-11-16', '2025-11-20', 'activo', 'matriculada');
 
 DELETE FROM Salas;
 

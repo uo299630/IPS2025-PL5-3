@@ -136,10 +136,16 @@ public class VentanaSolicitantePendientes extends JFrame {
 				JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE, null, opciones, opciones[0]);
 
 		if (opcion == 0) {
-			new VentanaPagoMatricula(solicitante, idActividad, "actu").setVisible(true);
+			VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante);
+			vp.setVisible(true);
+			if (vp.getIsPagado()) {
+				ss.registrarMatricula(idActividad, solicitante.getDniSolicitantes());
+				cargarActividadesMatriculadas();
+				JOptionPane.showMessageDialog(null, "Matricula realizada con exito, gracias");
+			} else {
+				JOptionPane.showMessageDialog(null, "Proceso cancelado");
+			}
 
-			cargarActividadesMatriculadas();
-			JOptionPane.showMessageDialog(null, "Matricula realizada con exito, gracias");
 		} else {
 			JOptionPane.showMessageDialog(null, "Proceso cancelado");
 		}

@@ -19,6 +19,7 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 import giis.demo.tkrun.model.SolicitanteDto;
+import giis.demo.tkrun.service.MatriculaDao;
 import giis.demo.tkrun.service.SolicitanteService;
 
 /**
@@ -40,6 +41,7 @@ public class VentanaSolicitanteHorarios extends JFrame {
 	private JLabel lbMatricular;
 	private JTextField txtId;
 	private JButton btMatricular;
+	private MatriculaDao mD = new MatriculaDao();
 	private SolicitanteDto solicitante;
 	private JLabel lbIDSolicitante;
 	private JLabel lbIDSolicitante2;
@@ -249,7 +251,14 @@ public class VentanaSolicitanteHorarios extends JFrame {
 						opciones[0]);
 
 				if (opcion == 0) {
-					new VentanaPagoMatricula(solicitante, idActividad, "nueva").setVisible(true);
+					VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante);
+					vp.setVisible(true);
+					if (vp.getIsPagado()) {
+						ss.crearMatricula(idActividad);
+						mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "admitida");
+					} else {
+						JOptionPane.showMessageDialog(null, "Proceso cancelado");
+					}
 				} else {
 					JOptionPane.showMessageDialog(null, "Proceso cancelado");
 				}

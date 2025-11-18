@@ -224,9 +224,16 @@ public class VentanaSolicitanteReservaInstalacion extends JFrame {
 					opciones[0]);
 
 			if (opcion == 0) {
-				ss.crearReserva(solicitante.getDniSolicitantes(), instalacion, fecha, hora);
-				JOptionPane.showMessageDialog(this, "Reserva realizada con éxito.");
-				actualizarHoras();
+				VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante);
+				vp.setVisible(true);
+				if (vp.getIsPagado()) {
+					ss.crearReserva(solicitante.getDniSolicitantes(), instalacion, fecha, hora);
+					JOptionPane.showMessageDialog(this, "Reserva realizada con éxito.");
+					actualizarHoras();
+				} else {
+					JOptionPane.showMessageDialog(null, "Proceso cancelado");
+				}
+
 			} else {
 				JOptionPane.showMessageDialog(null, "Proceso cancelado");
 			}
