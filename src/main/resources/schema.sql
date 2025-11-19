@@ -15,7 +15,8 @@ DROP TABLE IF EXISTS Administradores;
 DROP TABLE IF EXISTS Asistencias;
 DROP TABLE IF EXISTS Salas;
 DROP TABLE IF EXISTS ReservasSalas;
-DROP TABLE iF EXISTS Tarjetas;
+DROP TABLE IF EXISTS Tarjetas;
+DROP TABLE IF EXISTS Avisos;
 
 CREATE TABLE Administradores (
     dniAdministradores TEXT PRIMARY KEY,
@@ -156,3 +157,19 @@ CREATE TABLE Tarjetas (
     titular TEXT NOT NULL,
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes)
 );
+CREATE TABLE Avisos (
+    idAviso INTEGER PRIMARY KEY AUTOINCREMENT,
+    dniSolicitante TEXT NOT NULL,
+    telefono TEXT NOT NULL,
+    idActividad INTEGER NOT NULL,
+    fechaAviso DATETIME NOT NULL DEFAULT (datetime('now')),
+     tipoAviso TEXT CHECK (tipoAviso IN 
+        ('CAMBIO_GLOBAL', 'CANCELACION_DIA', 'OTRO')
+    ) NOT NULL,
+    fechaAfectada DATE,   
+    mensaje TEXT NOT NULL,
+    notificado BOOLEAN NOT NULL DEFAULT 0,
+    FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes),
+    FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
+);
+

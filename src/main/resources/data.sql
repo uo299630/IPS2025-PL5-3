@@ -217,3 +217,72 @@ INSERT INTO Instalaciones (idActividad, fechaIniReserva, fechaFinReserva, precio
 (NULL, NULL, NULL, 55.00, NULL, NULL, 'sin reservar'),
 (NULL, NULL, NULL, 60.00, NULL, NULL, 'sin reservar'),
 (NULL, NULL, NULL, 70.00, NULL, NULL, 'sin reservar');
+
+
+
+DELETE FROM Avisos;
+
+-- Actividad 2: Caminata por montaña (ACTIVA)
+-- Varios avisos, para varios solicitantes
+INSERT INTO Avisos 
+(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje, notificado)
+VALUES
+('55555555E', '600111000', 2, 'CAMBIO_GLOBAL', NULL,
+ 'Se ha actualizado el horario de la actividad.', 0),
+
+('11111112M', '600222000', 2, 'CANCELACION_DIA', '2025-02-10',
+ 'La sesión del día 10/02 ha sido cancelada.', 0),
+
+('12121212N', '600333000', 2, 'CANCELACION_DIA', '2025-02-17',
+ 'La clase del día 17/02 ha sido cancelada por mantenimiento.', 0);
+
+
+
+-- Actividad 4: Baloncesto (ACTIVA)
+-- Avisos pendientes y uno ya notificado
+INSERT INTO Avisos 
+(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje, notificado)
+VALUES
+('99999999K', '600444000', 4, 'CAMBIO_GLOBAL', NULL,
+ 'Se ha modificado el monitor de la actividad.', 0),
+
+('11111112M', '600555000', 4, 'CANCELACION_DIA', '2025-05-02',
+ 'Entrenamiento del viernes 02/05 cancelado.', 0),
+
+('12121212N', '600666000', 4, 'CAMBIO_GLOBAL', NULL,
+ 'Pequeños ajustes en la planificación.', 1);  -- YA NOTIFICADO → NO DEBE APARECER
+
+
+
+-- Actividad 8: Fútbol (ACTIVA)
+-- Un único aviso
+INSERT INTO Avisos 
+(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje, notificado)
+VALUES
+('12121212N', '600777000', 8, 'CAMBIO_GLOBAL', NULL,
+ 'Se ha cambiado el lugar de entrenamiento.', 0);
+
+
+
+-- Actividad 1: "Caminata por ciudad" (INACTIVA → NO DEBERÍA APARECER)
+-- Aunque tenga avisos, no deben mostrarse porque actividad no está activa
+INSERT INTO Avisos 
+(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje, notificado)
+VALUES
+('33333333C', '600888000', 1, 'CAMBIO_GLOBAL', NULL,
+ 'Mensaje de prueba para actividad inactiva.', 0);
+
+
+
+-- Actividad 7: Para probar solicitantes con datos raros
+INSERT INTO Avisos
+(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje, notificado)
+VALUES
+('11111112M', 'SIN_TELEFONO', 7, 'CAMBIO_GLOBAL', NULL,
+ 'Aviso sin teléfono (placeholder).', 0),
+
+('55555555E', '000000000', 7, 'CANCELACION_DIA', '2025-11-15',
+ 'Cancelación del día 15/11.', 0),
+
+('77777777I', ' ', 7, 'CAMBIO_GLOBAL', NULL,
+ 'Horario ajustado para noviembre.', 0);
