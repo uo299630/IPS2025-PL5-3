@@ -157,6 +157,7 @@ CREATE TABLE Tarjetas (
     titular TEXT NOT NULL,
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes)
 );
+
 CREATE TABLE Avisos (
     idAviso INTEGER PRIMARY KEY AUTOINCREMENT,
     dniSolicitante TEXT NOT NULL,

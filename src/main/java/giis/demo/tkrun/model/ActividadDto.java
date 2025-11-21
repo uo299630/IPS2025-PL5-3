@@ -195,10 +195,14 @@ public class ActividadDto {
 	public String toStringIdYNombre() {
 		return idActividad + " - " + nombre;
 	}
+	
+	public String toStringIdNombreDiaHoras() {
+	    return "" + idActividad + " | " + nombre + " | " + dias + " | " + horaIni + " | " + horaFin;
+	}
 
 	@Override
 	public String toString() {
-		return "ActividadDto [idActividad=" + idActividad + ", nombre=" + nombre + ", plazasMin=" + plazasMin
+		return "[idActividad=" + idActividad + ", nombre=" + nombre + ", plazasMin=" + plazasMin
 				+ ", plazasMax=" + plazasMax + ", fechaIni=" + fechaIni + ", fechaFin=" + fechaFin + ", tipo=" + tipo
 				+ ", dniMonitores=" + dniMonitores + ", duracion=" + duracion + ", dias=" + dias + ", responsable="
 				+ responsable + ", anulada=" + anulada + ", estado=" + estado + ", idTrimestre=" + idTrimestre

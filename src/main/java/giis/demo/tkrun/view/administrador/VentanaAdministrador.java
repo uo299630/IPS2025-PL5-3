@@ -103,6 +103,14 @@ public class VentanaAdministrador extends JFrame {
 			}
 		});
 		panel.add(btCancelarActividades);
+		
+		JButton AsignarMonitor = new JButton("Asignar Monitor");
+		AsignarMonitor.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaAsignarMonitor().setVisible(true);
+			}
+		});
+		panel.add(AsignarMonitor);
 		panel.add(btnSalir);
 
 		getContentPane().add(panel);
