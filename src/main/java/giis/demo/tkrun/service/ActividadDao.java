@@ -656,4 +656,58 @@ public class ActividadDao {
 		}
 	}
 
+	public List<ActividadDto> getAllActividadesSinMonitor() {
+		List<ActividadDto> actividades = new ArrayList<>();
+		String sql = "SELECT idActividad, nombre, dias, horaIni, horaFin "
+	               + "FROM Actividades "
+	               + "WHERE (dniMonitores = '' OR dniMonitores IS NULL) "
+	               + "AND anulada = 0 AND estado = 'activo'";
+
+		try (Connection conn = db.getConnection();
+				PreparedStatement pst = conn.prepareStatement(sql);
+				ResultSet rs = pst.executeQuery()) {
+
+			while (rs.next()) {
+				ActividadDto a = new ActividadDto();
+				a.setIdActividad(rs.getInt("idActividad"));
+				a.setNombre(rs.getString("nombre"));
+				a.setDias(rs.getString("dias"));
+				String horaIniStr = rs.getString("horaIni");
+				String horaFinStr = rs.getString("horaFin");
+		        
+		        Time horaIni = null;
+		        Time horaFin = null;
+				
+		        if (horaIniStr != null && !horaIniStr.isBlank()) {
+		            if (horaIniStr.length() == 5) { // formato HH:mm
+		            	horaIniStr += ":00";
+		            	horaIni = Time.valueOf(horaIniStr);
+		            }
+		            else {
+		            	horaIni = new Time(Long.parseLong(horaIniStr));
+		            }
+		            a.setHoraIni(horaIni);
+		        }
+
+		        if (horaFinStr != null && !horaFinStr.isBlank()) {
+		            if (horaFinStr.length() == 5) { // formato HH:mm
+		            	horaFinStr += ":00";
+		            	horaFin = Time.valueOf(horaFinStr);
+		            }
+		            else {
+		            	horaFin = new Time(Long.parseLong(horaFinStr));
+		            }
+		            a.setHoraFin(horaFin);
+		        }  
+		        
+				actividades.add(a);
+			}
+
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener todas las actividades: " + e.getMessage(), e);
+		}
+
+		return actividades;
+	}
+
 }

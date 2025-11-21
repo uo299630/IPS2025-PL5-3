@@ -84,6 +84,13 @@ INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo,
 -- Caso 4: MISMA SALA, PARCIALMENTE SOLAPADO → DEBE DETECTAR COLISIÓN
 ('Pilates parcial conflicto', 5, 10, '2025-01-20', '2025-03-25', 'Interior', '77777777G', 60,
  'Martes', 'Ana Rodríguez', 0, 'activo', 1, 45.00, '10:30', '11:30');
+ 
+INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, duracion, dias, responsable, anulada, estado, idTrimestre, precio, horaIni, horaFin) VALUES
+('Caminata matinal', 5, 20, '2025-11-22', '2025-11-22', 'Aire libre', NULL, 120, 'Sábado', 'N/A', 0, 'activo', 3, 50.00, '10:00', '12:00'),
+('Senderismo libre', 5, 15, '2025-11-22', '2025-11-22', 'Aire libre', NULL, 120, 'Sábado', 'N/A', 0, 'activo', 3, 60.00, '11:00', '13:00'),
+('Yoga sin monitor', 10, 10, '2025-11-22', '2025-11-22', 'Interior', NULL, 60, 'Sábado', 'N/A', 0, 'activo', 3, 40.00, '11:30', '12:30'),
+('Pilates parcial libre', 12, 12, '2025-11-22', '2025-11-22', 'Interior', NULL, 60, 'Sábado', 'N/A', 0, 'activo', 3, 45.00, '11:00', '12:00'),
+('Baloncesto abierto', 20, 20, '2025-11-22', '2025-11-22', 'Deporte', NULL, 120, 'Sábado', 'N/A', 0, 'activo', 3, 65.00, '16:00', '18:00'); 
 
 DELETE FROM ListaEspera;
 INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto, estado) VALUES
