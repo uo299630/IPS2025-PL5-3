@@ -27,7 +27,7 @@ public class VentanaSolicitanteOpciones extends JFrame {
 
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
-		contentPane.setLayout(new GridLayout(6, 1, 10, 10));
+		contentPane.setLayout(new GridLayout(7, 1, 10, 10));
 		setContentPane(contentPane);
 
 		JLabel lblTitulo = new JLabel("Bienvenido, " + solicitante.getNombre());
@@ -74,6 +74,15 @@ public class VentanaSolicitanteOpciones extends JFrame {
 		});
 		ReservaInstalaciones.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		contentPane.add(ReservaInstalaciones);
+
+		JButton btJustificantes = new JButton("Mis Justificantes");
+		btJustificantes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaSolicitanteJustificante(solicitante).setVisible(true);
+			}
+		});
+		btJustificantes.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		contentPane.add(btJustificantes);
 		contentPane.add(btnSalir);
 	}
 }
