@@ -135,9 +135,6 @@ public class VentanaSolicitanteJustificante extends JFrame {
 					String[] partes = nombre.split("_");
 					String añosString = partes[1].replace(".pdf", "");
 
-//					String[] años = añosString.split("-");
-//					int año = Integer.parseInt(años[0]);
-
 					getCbAños().addItem(añosString);
 				} catch (Exception ex) {
 					ex.printStackTrace();
