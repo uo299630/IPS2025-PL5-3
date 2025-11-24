@@ -8,6 +8,7 @@ public class SolicitanteDto {
 	private boolean tieneTarjeta;
 	private boolean esUniversitario;
 	private String estado;
+	private String telefono;
 
 	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado) {
 		super();
@@ -17,6 +18,16 @@ public class SolicitanteDto {
 		this.tieneTarjeta = tieneTarjeta;
 		this.estado = estado;
 		this.esUniversitario = true;
+	}
+	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado,String telefono) {
+		super();
+		this.dniSolicitantes = dniSolicitantes;
+		this.nombre = nombre;
+		this.apellido = apellido;
+		this.tieneTarjeta = tieneTarjeta;
+		this.estado = estado;
+		this.esUniversitario = true;
+		this.telefono = telefono;
 	}
 
 	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado,
@@ -75,5 +86,9 @@ public class SolicitanteDto {
 
 	public String toString() {
 		return nombre + " " + apellido + " (" + dniSolicitantes + ")";
+	}
+
+	public String getTelefono() {
+		return telefono;
 	}
 }
