@@ -28,7 +28,7 @@ public class VentanaSolicitanteJustificante extends JFrame {
 	private JButton btGenerar;
 	private JButton btSalir;
 	private JLabel lbAño;
-	private JComboBox<Integer> cbAños;
+	private JComboBox<String> cbAños;
 
 	public VentanaSolicitanteJustificante(SolicitanteDto solicitante) {
 		this.solicitante = solicitante;
@@ -79,8 +79,8 @@ public class VentanaSolicitanteJustificante extends JFrame {
 	}
 
 	protected void generar() {
-		int año = (int) getCbAños().getSelectedItem();
-		if (año == 0) {
+		String año = (String) getCbAños().getSelectedItem();
+		if (año == null) {
 			JOptionPane.showMessageDialog(null, "Seleccione un año.");
 			return;
 		}
@@ -110,16 +110,16 @@ public class VentanaSolicitanteJustificante extends JFrame {
 
 	private JLabel getLbAño() {
 		if (lbAño == null) {
-			lbAño = new JLabel("Seleccione un año");
-			lbAño.setBounds(51, 85, 101, 26);
+			lbAño = new JLabel("Seleccione el curso:");
+			lbAño.setBounds(51, 85, 170, 26);
 		}
 		return lbAño;
 	}
 
-	private JComboBox<Integer> getCbAños() {
+	private JComboBox<String> getCbAños() {
 		if (cbAños == null) {
-			cbAños = new JComboBox<Integer>();
-			cbAños.setBounds(162, 88, 87, 23);
+			cbAños = new JComboBox<String>();
+			cbAños.setBounds(225, 87, 87, 23);
 		}
 		return cbAños;
 	}
@@ -133,10 +133,12 @@ public class VentanaSolicitanteJustificante extends JFrame {
 			if (nombre.startsWith(dni + "_")) {
 				try {
 					String[] partes = nombre.split("_");
-					String añoString = partes[1].replace(".pdf", "");
-					int año = Integer.parseInt(añoString);
+					String añosString = partes[1].replace(".pdf", "");
 
-					getCbAños().addItem(año);
+//					String[] años = añosString.split("-");
+//					int año = Integer.parseInt(años[0]);
+
+					getCbAños().addItem(añosString);
 				} catch (Exception ex) {
 					ex.printStackTrace();
 				}
