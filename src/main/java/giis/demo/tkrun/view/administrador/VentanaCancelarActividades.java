@@ -7,10 +7,8 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.ActividadDto;
-import giis.demo.tkrun.model.MatriculaDto;
 import giis.demo.tkrun.service.ActividadDao;
 import giis.demo.tkrun.service.MatriculaDao;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 
@@ -19,8 +17,6 @@ import java.awt.Font;
 import javax.swing.SwingConstants;
 import javax.swing.JScrollPane;
 import javax.swing.JList;
-import javax.swing.JOptionPane;
-
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
@@ -92,7 +88,7 @@ public class VentanaCancelarActividades extends JFrame {
 		return listaActividades;
 	}
 	
-	private void cargarActividades() {
+	void cargarActividades() {
 		model.clear();
 		actividades = aDao.getActividadesCancelables();
 		for(ActividadDto a : actividades) {
@@ -103,30 +99,8 @@ public class VentanaCancelarActividades extends JFrame {
 	
 	private void mostrarMatriculados(int index) {
 		ActividadDto a = actividades.get(index);
-		List<MatriculaDto> matriculados = mDao.listarPorActividadActivas(a.getIdActividad());
 		
-		StringBuilder sb = new StringBuilder("Matriculados en " + a.getNombre() + ":\n\n");
-		if(matriculados.isEmpty()) {
-			sb.append("No hay matriculados.\n");
-		}
-		else {
-			for(MatriculaDto m : matriculados) {
-				sb.append("DNI: ").append(m.getDniSolicitante()).append(" - Importe: ").append(m.getPrecio()).append(" €\n");
-			}
-		}
-		
-		int opcion = JOptionPane.showConfirmDialog(this,
-                sb + "\n¿Desea cancelar esta actividad y devolver los importes?",
-                "Confirmar cancelación", JOptionPane.YES_NO_OPTION);
-		
-		if(opcion==JOptionPane.YES_OPTION) {
-			aDao.cancelarActividad(a.getIdActividad());
-			JOptionPane.showMessageDialog(this,
-                    "La actividad '" + a.getNombre() + "' ha sido cancelada.\n" +
-                    "Se han devuelto los importes a los matriculados.",
-                    "Actividad cancelada", JOptionPane.INFORMATION_MESSAGE);
-            cargarActividades();
-		}
+		new VentanaReembolso(a,this).setVisible(true);
 	}
 	
 	private class CustomListCellRenderer extends DefaultListCellRenderer {

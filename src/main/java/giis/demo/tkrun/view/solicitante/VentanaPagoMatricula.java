@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.math.BigDecimal;
 import java.time.YearMonth;
 
 import javax.swing.JButton;
@@ -16,8 +17,9 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
+import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.SolicitanteDto;
-import giis.demo.tkrun.service.MatriculaDao;
+import giis.demo.tkrun.service.ActividadDao;
 import giis.demo.tkrun.service.SolicitanteService;
 import giis.demo.tkrun.service.TarjetaDao;
 
@@ -38,15 +40,18 @@ public class VentanaPagoMatricula extends JDialog {
 	private JButton btPagar;
 	private TarjetaDao tD = new TarjetaDao();
 	private JButton btnCancelar;
+	private JTextField txtPrecio;
+	private BigDecimal precio;
 	private SolicitanteService ss = new SolicitanteService();
-	private MatriculaDao mD = new MatriculaDao();
+	private ActividadDao aDao = new ActividadDao();
 
 	private boolean pagoRealizado = false;
 
 	/**
 	 * Create the frame.
 	 */
-	public VentanaPagoMatricula(SolicitanteDto solicitante) {
+	public VentanaPagoMatricula(SolicitanteDto solicitante, BigDecimal precio) {
+		this.precio = precio;
 		setTitle("Ventana de pago");
 		this.solicitante = solicitante;
 
@@ -72,6 +77,7 @@ public class VentanaPagoMatricula extends JDialog {
 		contentPane.add(getTxCvv());
 		contentPane.add(getBtPagar());
 		contentPane.add(getBtnCancelar());
+		contentPane.add(getTxtPrecio());
 	}
 
 	private JLabel getLbTitulo() {
@@ -263,5 +269,16 @@ public class VentanaPagoMatricula extends JDialog {
 
 	public boolean getIsPagado() {
 		return pagoRealizado;
+	}
+
+	private JTextField getTxtPrecio() {
+		if (txtPrecio == null) {
+			txtPrecio = new JTextField();
+			txtPrecio.setText(precio.toString() + "€");
+			txtPrecio.setEditable(false);
+			txtPrecio.setBounds(381, 222, 96, 21);
+			txtPrecio.setColumns(10);
+		}
+		return txtPrecio;
 	}
 }

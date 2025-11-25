@@ -344,6 +344,7 @@ public class VentanaPlanificarQuincenal extends JFrame {
 			int idSala = sDao.getIdSalaPorNombre(salaSeleccionada);
 			
 			List<String> listaDiasSeleccionados = Arrays.stream(diasSel.split(",")).map(String::trim).collect(Collectors.toList());
+			
 			List<String> diasOcupados = new ArrayList<>();
 			
 			LocalDate fechaIni = ((Date)getSpFechaIni().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
@@ -364,8 +365,8 @@ public class VentanaPlanificarQuincenal extends JFrame {
 	        	 
 	        	 if(listaDiasSeleccionados.contains(diaSemana)) {
 	        		 ArrayList<Integer> disponibles = sDao.getSalasDisponibles(fecha.toString(), horaIni.toString(), horaFin.toString());
-	        		 if(!disponibles.contains(idSala) && !diasOcupados.contains(diaSemana)) {
-	        			 diasOcupados.add(diaSemana);
+	        		 if(!disponibles.contains(idSala)) {
+	        			 diasOcupados.add(diaSemana + " - " + fecha);
 	        		 }
 	        	 }
 	        }
@@ -387,11 +388,11 @@ public class VentanaPlanificarQuincenal extends JFrame {
 	        	    return;
 	        }
 	        
-	        System.out.println(" " + Time.valueOf(horaIni) + " " + Time.valueOf(horaFin));
+	        
 	        
 	        ActividadDto act = new ActividadDto();
 	        act.setNombre(nombre);
-	        System.out.println(" " + Time.valueOf(horaIni) + " " + Time.valueOf(horaFin));
+	        
 	        act.setPlazasMin(5);
 	        act.setPlazasMax(20);
 	        act.setFechaIni(fechaIni);
@@ -402,7 +403,9 @@ public class VentanaPlanificarQuincenal extends JFrame {
 	        act.setDias(diasSel);
 	        act.setResponsable(null);
 	        act.setHoraIni(Time.valueOf(horaIni));
+	        System.out.println(Time.valueOf(horaIni));
 	        act.setHoraFin(Time.valueOf(horaFin));
+	        System.out.println(Time.valueOf(horaFin));
 	        act.setEstado("activo");
 	        act.setIdTrimestre(trimestreIni);
 	        act.setPrecio(precio);

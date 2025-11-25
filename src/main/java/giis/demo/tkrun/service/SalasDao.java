@@ -1,11 +1,9 @@
 package giis.demo.tkrun.service;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,7 +39,7 @@ public class SalasDao {
 
 		String sql = "SELECT s.idSala FROM Salas s WHERE s.idSala NOT IN (SELECT r.idSala "
 				+ "FROM ReservasSalas r WHERE r.estado = 'reservado' AND DATE(?) "
-				+ "BETWEEN DATE(r.fechaIni) AND DATE(r.fechaFin) AND ("
+				+ ">= DATE(r.fechaIni) AND DATE(?) <= DATE(r.fechaFin) AND ("
 				+ "(TIME(?) >= TIME(r.horaInicio) AND TIME(?) < TIME(r.horaFin)) "
 				+ "OR (TIME(?) > TIME(r.horaInicio) AND TIME(?) <= TIME(r.horaFin))"
 				+ "OR (TIME(r.horaInicio) >= TIME(?) AND TIME(r.horaFin) <= TIME(?))))";
@@ -49,12 +47,13 @@ public class SalasDao {
 		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
 
 			pst.setString(1, fecha);
-			pst.setString(2, horaInicio);
+			pst.setString(2, fecha);
 			pst.setString(3, horaInicio);
-			pst.setString(4, horaFin);
+			pst.setString(4, horaInicio);
 			pst.setString(5, horaFin);
-			pst.setString(6, horaInicio);
-			pst.setString(7, horaFin);
+			pst.setString(6, horaFin);
+			pst.setString(7, horaInicio);
+			pst.setString(8, horaFin);
 
 			try (ResultSet rs = pst.executeQuery()) {
 				while (rs.next()) {
@@ -128,10 +127,10 @@ public class SalasDao {
 	         PreparedStatement pst = con.prepareStatement(sql)) {
 
 	        pst.setInt(1, idSala);
-	        pst.setDate(2, Date.valueOf(fecha));
-	        pst.setDate(3, Date.valueOf(fecha));
-	        pst.setTime(4, Time.valueOf(horaFin));
-	        pst.setTime(5, Time.valueOf(horaIni));
+	        pst.setString(2, fecha);
+	        pst.setString(3, fecha);
+	        pst.setString(4, horaFin);
+	        pst.setString(5, horaIni);
 
 	        try (ResultSet rs = pst.executeQuery()) {
 	            if (rs.next()) {

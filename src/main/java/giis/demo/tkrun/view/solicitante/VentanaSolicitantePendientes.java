@@ -15,6 +15,7 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 import giis.demo.tkrun.model.SolicitanteDto;
+import giis.demo.tkrun.service.ActividadDao;
 import giis.demo.tkrun.service.SolicitanteService;
 
 public class VentanaSolicitantePendientes extends JFrame {
@@ -22,6 +23,7 @@ public class VentanaSolicitantePendientes extends JFrame {
 
 	private SolicitanteDto solicitante;
 	private SolicitanteService ss;
+	private ActividadDao aD = new ActividadDao();
 
 	private JPanel panel;
 	private JLabel lbTitulo;
@@ -136,7 +138,7 @@ public class VentanaSolicitantePendientes extends JFrame {
 				JOptionPane.YES_NO_OPTION, JOptionPane.INFORMATION_MESSAGE, null, opciones, opciones[0]);
 
 		if (opcion == 0) {
-			VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante);
+			VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante, aD.obtenerPrecioPorActividad(idActividad));
 			vp.setVisible(true);
 			if (vp.getIsPagado()) {
 				ss.registrarMatricula(idActividad, solicitante.getDniSolicitantes());
