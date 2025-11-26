@@ -13,7 +13,6 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
-import giis.demo.tkrun.view.VentanaAnularMatricula;
 
 /**
  * Ventana principal del administrador. Desde aquí se accede a la planificación
@@ -111,6 +110,15 @@ public class VentanaAdministrador extends JFrame {
 			}
 		});
 		panel.add(AsignarMonitor);
+		
+		JButton horario = new JButton("Horario");
+		horario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new VentanaHorarioAdministrador().setVisible(true);
+			}
+		});
+		panel.add(horario);
+		
 		panel.add(btnSalir);
 
 		getContentPane().add(panel);
