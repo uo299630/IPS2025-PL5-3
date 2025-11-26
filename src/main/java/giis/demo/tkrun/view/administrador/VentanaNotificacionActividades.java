@@ -86,8 +86,17 @@ public class VentanaNotificacionActividades extends JFrame {
 	lblSolicitantes.setBounds(20, 170, 200, 25);
 	contentPane.add(lblSolicitantes);
 
-	modeloTabla = new DefaultTableModel(new Object[][] {},
-	    new String[] { "Nombre", "Teléfono", "Estado", "idAviso" });
+	modeloTabla = new DefaultTableModel(
+		    new Object[][] {},
+		    new String[] { "Nombre", "Teléfono", "Estado", "idAviso" }
+		) {
+		    private static final long serialVersionUID = 1L;
+
+		    @Override
+		    public boolean isCellEditable(int row, int column) {
+		        return false;
+		    }
+		};
 
 	tablaSolicitantes = new JTable(modeloTabla);
 	tablaSolicitantes.setRowHeight(22);
