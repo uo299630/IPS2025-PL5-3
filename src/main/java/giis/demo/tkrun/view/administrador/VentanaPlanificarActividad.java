@@ -2,7 +2,12 @@ package giis.demo.tkrun.view.administrador;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.SpinnerDateModel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.service.ActividadDao;
@@ -16,13 +21,14 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.math.BigDecimal;
 import java.sql.Time;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,19 +38,12 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-import javax.swing.JTextField;
-import javax.swing.SpinnerDateModel;
-import javax.swing.JSpinner;
-import javax.swing.JComboBox;
-import javax.swing.JCheckBox;
-import javax.swing.JButton;
-import javax.swing.event.ChangeListener;
-import javax.swing.event.ChangeEvent;
 import javax.swing.DefaultComboBoxModel;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 
-public class VentanaPlanificarQuincenal extends JFrame {
+public class VentanaPlanificarActividad extends JFrame {
 	private static final long serialVersionUID = 1L;
 	
 	private JPanel contentPane;
@@ -69,19 +68,20 @@ public class VentanaPlanificarQuincenal extends JFrame {
     private InstalacionesDao iDao = new InstalacionesDao();
     private JLabel lbFechaIni;
     private JLabel lbFechaFin;
-    private JTextField txFechaFin;
     private JLabel lbTipoActividad;
     private JComboBox<String> cbTipoActividad;
     private JLabel lbHoraInicio;
     private JLabel lbHoraFin;
     private JLabel lbSala;
     private JLabel lbDias;
+    private JSpinner spFechaFin;
+    private JCheckBox chQuincenal;
 
 	/**
 	 * Create the frame.
 	 */
-	public VentanaPlanificarQuincenal() {
-		setTitle("Planificación Actividad Quincenal");
+	public VentanaPlanificarActividad() {
+		setTitle("Planificación Actividad");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 599, 521);
 		contentPane = new JPanel();
@@ -97,7 +97,7 @@ public class VentanaPlanificarQuincenal extends JFrame {
 
 	private JLabel getLbTitulo() {
 		if (lbTitulo == null) {
-			lbTitulo = new JLabel("Nueva Actividad Quincenal");
+			lbTitulo = new JLabel("Nueva Actividad");
 			lbTitulo.setFont(new Font("Tahoma", Font.BOLD, 20));
 			lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		}
@@ -120,15 +120,28 @@ public class VentanaPlanificarQuincenal extends JFrame {
 			panel.add(getPnDias());
 			panel.add(getLbFechaIni());
 			panel.add(getLbFechaFin());
-			panel.add(getTxFechaFin());
 			panel.add(getLbTipoActividad());
 			panel.add(getCbTipoActividad());
 			panel.add(getLbHoraInicio());
 			panel.add(getLbHoraFin());
 			panel.add(getLbSala());
 			panel.add(getLbDias());
+			panel.add(getSpFechaFin());
+			panel.add(getChQuincenal());
 		}
 		return panel;
+	}
+	private JButton getBtCrear() {
+		if (btCrear == null) {
+			btCrear = new JButton("Crear Actividad");
+			btCrear.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					crearYReservar();
+				}
+			});
+			btCrear.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		}
+		return btCrear;
 	}
 	private JTextField getTxNombre() {
 		if (txNombre == null) {
@@ -185,24 +198,29 @@ public class VentanaPlanificarQuincenal extends JFrame {
 	private JSpinner getSpFechaIni() {
 		if (spFechaIni == null) {
 			spFechaIni = new JSpinner(new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH));
-			spFechaIni.setFont(new Font("Tahoma", Font.PLAIN, 12));
 			spFechaIni.addChangeListener(new ChangeListener() {
 				public void stateChanged(ChangeEvent e) {
-					actualizarFechaFin();
+					if(getChQuincenal().isSelected()) {
+						actualizarFechaFinQuincenal();
+					}
 				}
 			});
+			spFechaIni.setFont(new Font("Tahoma", Font.PLAIN, 12));
 			JSpinner.DateEditor editor = new JSpinner.DateEditor(spFechaIni, "yyyy-MM-dd");
 	        spFechaIni.setEditor(editor);
 			spFechaIni.setBounds(231, 63, 96, 20);
 		}
 		return spFechaIni;
 	}
-	
-	private void actualizarFechaFin() {
-		LocalDate fechaIni = ((Date) getSpFechaIni().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-		LocalDate fechaFin = fechaIni.plusDays(14);
-		DateTimeFormatter formatter = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd");
-		txFechaFin.setText(fechaFin.format(formatter));
+	private JSpinner getSpFechaFin() {
+		if (spFechaFin == null) {
+			spFechaFin = new JSpinner(new SpinnerDateModel(new Date(), null, null, Calendar.DAY_OF_MONTH));
+			spFechaFin.setFont(new Font("Tahoma", Font.PLAIN, 12));
+			JSpinner.DateEditor editor = new JSpinner.DateEditor(spFechaFin, "yyyy-MM-dd");
+			spFechaFin.setEditor(editor);
+			spFechaFin.setBounds(433, 63, 96, 20);
+		}
+		return spFechaFin;
 	}
 	
 	private JSpinner getSpHoraIni() {
@@ -276,19 +294,6 @@ public class VentanaPlanificarQuincenal extends JFrame {
 		}
 		return diasSeleccionados.toString();
 	}
-	private JButton getBtCrear() {
-		if (btCrear == null) {
-			btCrear = new JButton("Crear Actividad");
-			btCrear.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					crearYReservar();
-				}
-			});
-			btCrear.setFont(new Font("Tahoma", Font.PLAIN, 16));
-		}
-		return btCrear;
-	}
-	
 	private void inicializarComboSalas() {
         for (String s : sDao.getNombresSalas()) {
             cbSalas.addItem(s);
@@ -298,7 +303,6 @@ public class VentanaPlanificarQuincenal extends JFrame {
 	private void calcularDuracion() {
 		LocalTime horaIni = ((Date) getSpHoraIni().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalTime();
         LocalTime horaFin = ((Date) getSpHoraFin().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalTime();
-        
         
         long minutos = Duration.between(horaIni, horaFin).toMinutes();
         if(minutos<=0) {
@@ -317,7 +321,7 @@ public class VentanaPlanificarQuincenal extends JFrame {
 			}
 			
 			String duracion = getTxDuracion().getText().toString();
-			if(Integer.valueOf(duracion)<0) {
+			if(duracion.isBlank()) {
 				JOptionPane.showMessageDialog(this, "La duración no puede ser negativa");
 	            return;
 			}
@@ -348,7 +352,13 @@ public class VentanaPlanificarQuincenal extends JFrame {
 			List<String> diasOcupados = new ArrayList<>();
 			
 			LocalDate fechaIni = ((Date)getSpFechaIni().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-			LocalDate fechaFin = fechaIni.plusDays(14);
+			LocalDate fechaFin;
+			if(getChQuincenal().isSelected()) {
+				fechaFin = fechaIni.plusDays(14);
+			}
+			else {
+				fechaFin = ((Date)getSpFechaFin().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+			}
 			
 			LocalTime horaIni = ((Date) getSpHoraIni().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalTime();
 	        LocalTime horaFin = ((Date) getSpHoraFin().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalTime();
@@ -383,12 +393,17 @@ public class VentanaPlanificarQuincenal extends JFrame {
 	        
 	        if(trimestreIni!=trimestreFin) {
 	        	JOptionPane.showMessageDialog(this,
-	        	        "La quincena abarca más de un trimestre. No se puede crear la actividad.",
+	        	        "La duración de la actividad abarca más de un trimestre. No es posible crearla.",
 	        	        "Error de trimestre", JOptionPane.ERROR_MESSAGE);
 	        	    return;
 	        }
 	        
-	        
+	        if(trimestreIni==-1 || trimestreFin==-1) {
+	        	JOptionPane.showMessageDialog(this,
+	        	        "La fecha no se corresponde a un trimestre existente.",
+	        	        "Error de trimestre", JOptionPane.ERROR_MESSAGE);
+	        	    return;
+	        }
 	        
 	        ActividadDto act = new ActividadDto();
 	        act.setNombre(nombre);
@@ -440,17 +455,6 @@ public class VentanaPlanificarQuincenal extends JFrame {
 		}
 		return lbFechaFin;
 	}
-	private JTextField getTxFechaFin() {
-		if (txFechaFin == null) {
-			txFechaFin = new JTextField();
-			txFechaFin.setFont(new Font("Tahoma", Font.PLAIN, 12));
-			txFechaFin.setEditable(false);
-			txFechaFin.setBounds(433, 63, 96, 20);
-			txFechaFin.setColumns(10);
-			actualizarFechaFin();
-		}
-		return txFechaFin;
-	}
 	private JLabel getLbTipoActividad() {
 		if (lbTipoActividad == null) {
 			lbTipoActividad = new JLabel("Tipo de actividad:");
@@ -499,5 +503,34 @@ public class VentanaPlanificarQuincenal extends JFrame {
 			lbDias.setBounds(86, 305, 45, 13);
 		}
 		return lbDias;
+	}
+	private JCheckBox getChQuincenal() {
+		if (chQuincenal == null) {
+			chQuincenal = new JCheckBox("Quincenal");
+			chQuincenal.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					onQuincenalChange();
+				}
+			});
+			chQuincenal.setBounds(409, 22, 120, 20);
+		}
+		return chQuincenal;
+	}
+	
+	private void onQuincenalChange() {
+		if (getChQuincenal().isSelected()) {
+	        // Bloquear fecha fin y calcularla
+			getSpFechaFin().setEnabled(false);
+	        actualizarFechaFinQuincenal();
+	    } else {
+	        // Activar fecha fin editable
+	    	getSpFechaFin().setEnabled(true);
+	    }
+	}
+	
+	private void actualizarFechaFinQuincenal() {
+		LocalDate fechaIni = ((Date) getSpFechaIni().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		LocalDate fechaFin = fechaIni.plusDays(14);
+		getSpFechaFin().setValue(Date.from(fechaFin.atStartOfDay(ZoneId.systemDefault()).toInstant()));
 	}
 }
