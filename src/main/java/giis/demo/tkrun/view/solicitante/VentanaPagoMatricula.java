@@ -17,9 +17,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.SolicitanteDto;
-import giis.demo.tkrun.service.ActividadDao;
 import giis.demo.tkrun.service.SolicitanteService;
 import giis.demo.tkrun.service.TarjetaDao;
 
@@ -43,8 +41,6 @@ public class VentanaPagoMatricula extends JDialog {
 	private JTextField txtPrecio;
 	private BigDecimal precio;
 	private SolicitanteService ss = new SolicitanteService();
-	private ActividadDao aDao = new ActividadDao();
-
 	private boolean pagoRealizado = false;
 
 	/**

@@ -88,13 +88,13 @@ public class VentanaAdministrador extends JFrame {
 		panel.add(btnAnularMatricula);
 		panel.add(btnPlanificar);
 		
-		JButton btQuincenales = new JButton("Planificar Quincenales");
-		btQuincenales.addActionListener(new ActionListener() {
+		JButton btPlanificar = new JButton("Planificar Actividad");
+		btPlanificar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				new VentanaPlanificarQuincenal().setVisible(true);
+				new VentanaPlanificarActividad().setVisible(true);
 			}
 		});
-		panel.add(btQuincenales);
+		panel.add(btPlanificar);
 		
 		JButton btCancelarActividades = new JButton("CancelarActividades");
 		btCancelarActividades.addActionListener(new ActionListener() {

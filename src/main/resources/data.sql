@@ -155,13 +155,13 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('88888888J', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
 ('10101010L', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
 
--- Actividad 4: Baloncesto
+-- Actividad 4: Padel
 ('99999999K', 4, 65.00, '2025-04-10', '2025-06-25', 'activo'),
 ('11111112M', 4, 65.00, '2025-04-11', '2025-06-25', 'activo'),
 ('12121212N', 4, 65.00, '2025-04-12', '2025-06-25', 'activo'),
 ('33333333C', 4, 65.00, '2025-04-12', '2025-06-25', 'activo'),
 
--- Tenis
+-- Baloncesto
 ('12121212N', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 ('11111112M', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 
@@ -169,8 +169,8 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('11111112M', 7, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 
 -- Futbol
-('12121212N', 8, 75.00, '2025-11-12', '2025-12-25', 'activo'),
-('99999999K', 8, 75.00, '2025-10-12', '2025-12-25', 'activo');
+('12121212N', 9, 75.00, '2025-11-12', '2025-12-25', 'activo'),
+('99999999K', 9, 75.00, '2025-10-12', '2025-12-25', 'activo');
 
 INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante) VALUES
 
