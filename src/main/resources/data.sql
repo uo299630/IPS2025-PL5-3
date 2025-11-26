@@ -195,6 +195,30 @@ INSERT INTO Salas (nombre, idActividad, idInstalaciones, estado) VALUES
 
 DELETE FROM ReservasSalas;
 
+
+-- Caso 1: Reservas vinculadas a actividad 7 (MARTES)
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (2, 7, '2025-11-18', '2025-11-25', '10:00', '12:00', 'reservado', NULL);
+
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (2, 7, '2025-11-25', '2025-11-30', '09:00', '10:30', 'reservado', NULL);
+
+-- Caso 2: Reserva de actividad 7 pero OTRO martes
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (3, 5, '2025-12-02', '2025-12-12', '11:00', '12:00', 'reservado', NULL);
+
+-- Caso 3: Reserva personal (sin actividad)
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (4, NULL, '2025-11-18', '2025-11-25', '17:00', '18:00', 'reservado', '55555555E');
+
+-- Caso 4: Reserva de rango vinculada a actividad 7
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (5, 7, '2025-11-17', '2025-11-22', '10:00', '11:00', 'reservado', NULL);
+
+-- Caso 5: Reserva ya cancelada
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (6, 7, '2025-11-18', '2025-11-25', '15:00', '16:00', 'cancelado', NULL);
+
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
 VALUES 
 --Caso prueba una sala reservada en una hora no se podra reservar
@@ -203,10 +227,6 @@ VALUES
 (1, 4, '2025-11-12', '2025-11-12','11:00', '12:00', 'reservado', '11111112M'),
 
 (1, 4, '2025-03-10', '2025-06-10','16:00', '18:00', 'reservado', null);
-
--- Otra reserva el mismo día, diferente horario
-INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado)
-VALUES (1, NULL, '2025-03-12', '2025-06-12', '09:00', '12:00', 'reservado');
 
 DELETE FROM Instalaciones;
 
@@ -242,24 +262,6 @@ VALUES
 
 ('12121212N', '600333000', 2, 'CANCELACION_DIA', '2025-02-17',
  'La clase del día 17/02 ha sido cancelada por mantenimiento.', 0);
-
-
-
--- Actividad 4: Baloncesto (ACTIVA)
--- Avisos pendientes y uno ya notificado
-INSERT INTO Avisos 
-(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje, notificado)
-VALUES
-('99999999K', '600444000', 4, 'CAMBIO_GLOBAL', NULL,
- 'Se ha modificado el monitor de la actividad.', 0),
-
-('11111112M', '600555000', 4, 'CANCELACION_DIA', '2025-05-02',
- 'Entrenamiento del viernes 02/05 cancelado.', 0),
-
-('12121212N', '600666000', 4, 'CAMBIO_GLOBAL', NULL,
- 'Pequeños ajustes en la planificación.', 1);  -- YA NOTIFICADO → NO DEBE APARECER
-
-
 
 -- Actividad 8: Fútbol (ACTIVA)
 -- Un único aviso
