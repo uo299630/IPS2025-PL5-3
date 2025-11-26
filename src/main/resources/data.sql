@@ -205,7 +205,7 @@ VALUES (2, 7, '2025-11-25', '2025-11-30', '09:00', '10:30', 'reservado', NULL);
 
 -- Caso 2: Reserva de actividad 7 pero OTRO martes
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
-VALUES (3, 7, '2025-12-02', '2025-12-12', '11:00', '12:00', 'reservado', NULL);
+VALUES (3, 5, '2025-12-02', '2025-12-12', '11:00', '12:00', 'reservado', NULL);
 
 -- Caso 3: Reserva personal (sin actividad)
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
