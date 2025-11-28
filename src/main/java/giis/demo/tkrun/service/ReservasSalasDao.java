@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Time;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -19,319 +20,361 @@ import giis.demo.util.Database;
 
 public class ReservasSalasDao {
 
-    private Database db = new Database();
-    private ActividadDao actividadDao = new ActividadDao();
-    private SalasDao salasDao = new SalasDao();
+	private Database db = new Database();
+	private ActividadDao actividadDao = new ActividadDao();
+	private SalasDao salasDao = new SalasDao();
 
-    public void crearReservaPorActividad(int idSala, int idActividad, LocalDate fechaReserva) {
-        ActividadDto actividad = actividadDao.getActividadPorId(idActividad);
-        if (actividad == null) throw new RuntimeException("No existe la actividad con id: " + idActividad);
+	private String normalizarHora(LocalTime t) {
+		return String.format("%02d:%02d", t.getHour(), t.getMinute());
+	}
 
-        String horaInicio = String.valueOf(actividad.getHoraIni());
-        String horaFin = String.valueOf(actividad.getHoraFin());
+	public void crearReservaPorActividad(int idSala, int idActividad, LocalDate fechaReserva) {
+		ActividadDto actividad = actividadDao.getActividadPorId(idActividad);
+		if (actividad == null)
+			throw new RuntimeException("No existe la actividad con id: " + idActividad);
 
-        String sql = "INSERT INTO ReservasSalas "
-                + "(idSala, idActividad, fechaReserva, horaInicio, horaFin, estado, idSolicitante)"
-                + " VALUES (?, ?, ?, ?, ?, 'reservado', NULL)";
+		String horaInicio = normalizarHora(actividad.getHoraIni().toLocalTime());
+		String horaFin = normalizarHora(actividad.getHoraFin().toLocalTime());
 
-        try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
-            pst.setInt(1, idSala);
-            pst.setInt(2, idActividad);
-            pst.setString(3, fechaReserva.toString());
-            pst.setString(4, horaInicio);
-            pst.setString(5, horaFin);
-            pst.executeUpdate();
-            salasDao.actualizarEstadoSala(idSala, "reservado");
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al crear reserva: " + e.getMessage(), e);
-        }
-    }
+		String sql = "INSERT INTO ReservasSalas "
+				+ "(idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, 'reservado', NULL)";
 
-    public void liberarSalaSiNoTieneReservasActivas(int idSala, String fechaActual, String horaActual) {
-        String sql = "SELECT COUNT(*) AS num FROM ReservasSalas "
-                + "WHERE idSala=? AND estado='reservado' AND "
-                + "(fechaReserva > ? OR (fechaReserva = ? AND horaFin > ?))";
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idSala);
+			pst.setInt(2, idActividad);
+			pst.setString(3, fechaReserva.toString());
+			pst.setString(4, fechaReserva.toString());
+			pst.setString(5, horaInicio);
+			pst.setString(6, horaFin);
+			pst.executeUpdate();
+			salasDao.actualizarEstadoSala(idSala, "reservado");
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al crear reserva: " + e.getMessage(), e);
+		}
+	}
 
-        try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
-            pst.setInt(1, idSala);
-            pst.setString(2, fechaActual);
-            pst.setString(3, fechaActual);
-            pst.setString(4, horaActual);
+	public void crearReservaPuntual(int idSala, LocalDate fecha, LocalTime horaIni, LocalTime horaFin,
+			String nombreActividad, int idActividad, String dniSolicitante) {
+		String sql = "INSERT INTO ReservasSalas "
+				+ "(idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, idSolicitante, estado) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, ?, 'reservado')";
 
-            try (ResultSet rs = pst.executeQuery()) {
-                if (rs.next() && rs.getInt("num") == 0) {
-                    salasDao.actualizarEstadoSala(idSala, "sin reservar");
-                }
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al liberar sala: " + e.getMessage(), e);
-        }
-    }
+		try (Connection conn = db.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+			ps.setInt(1, idSala);
+			ps.setInt(2, idActividad);
+			ps.setString(3, fecha.toString());
+			ps.setString(4, fecha.toString());
+			ps.setString(5, normalizarHora(horaIni));
+			ps.setString(6, normalizarHora(horaFin));
+			ps.setString(7, dniSolicitante);
+			ps.executeUpdate();
+		} catch (Exception ex) {
+			throw new RuntimeException("Error al crear reserva puntual: " + ex.getMessage(), ex);
+		}
+	}
 
-    public List<String> getHorasDisponibles(int idSala, LocalDate fecha) {
-        List<String> disponibles = new ArrayList<>();
-        for (int h = 8; h < 22; h++) {
-            disponibles.add(String.format("%02d:00-%02d:00", h, h + 1));
-        }
+	public void crearReservaPersonal(String dniSolicitante, int idSala, String fecha, String hora) {
+		String hIni = hora.split("-")[0].trim();
+		String hFin = hora.split("-")[1].trim();
 
-        String sql = "SELECT horaInicio, horaFin FROM ReservasSalas "
-                + "WHERE idSala = ? AND estado = 'reservado' AND ? BETWEEN fechaIni AND fechaFin";
+		LocalTime horaInicio = LocalTime.parse(hIni);
+		LocalTime horaFin = LocalTime.parse(hFin);
 
-        try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
-            pst.setInt(1, idSala);
-            pst.setString(2, fecha.toString());
+		String sql = "INSERT INTO ReservasSalas "
+				+ "(idSala, fechaIni, fechaFin, horaInicio, horaFin, idSolicitante, estado) "
+				+ "VALUES (?, ?, ?, ?, ?, ?, 'reservado')";
 
-            try (ResultSet rs = pst.executeQuery()) {
-                List<String> horasReservadas = new ArrayList<>();
-                while (rs.next()) {
-                    int inicio = Integer.parseInt(rs.getString("horaInicio").split(":")[0]);
-                    int fin = Integer.parseInt(rs.getString("horaFin").split(":")[0]);
-                    for (int i = inicio; i < fin; i++) {
-                        horasReservadas.add(String.format("%02d:00-%02d:00", i, i + 1));
-                    }
-                }
-                disponibles.removeAll(horasReservadas);
-            }
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setInt(1, idSala);
+			ps.setString(2, fecha);
+			ps.setString(3, fecha);
+			ps.setString(4, normalizarHora(horaInicio));
+			ps.setString(5, normalizarHora(horaFin));
+			ps.setString(6, dniSolicitante);
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al crear reserva personal: " + e.getMessage(), e);
+		}
+	}
 
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener horas disponibles: " + e.getMessage(), e);
-        }
+	public void liberarSalaSiNoTieneReservasActivas(int idSala, String fechaActual, String horaActual) {
+		String sql = "SELECT COUNT(*) AS num FROM ReservasSalas " + "WHERE idSala=? AND estado='reservado' AND "
+				+ "(fechaIni > ? OR (fechaIni = ? AND horaFin > ?))";
 
-        return disponibles;
-    }
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idSala);
+			pst.setString(2, fechaActual);
+			pst.setString(3, fechaActual);
+			pst.setString(4, horaActual);
 
-    public boolean horasSeguidas(String id, int idSala, LocalDate fecha, int hora) {
-        if (id == null || id.isEmpty()) return false;
+			try (ResultSet rs = pst.executeQuery()) {
+				if (rs.next() && rs.getInt("num") == 0) {
+					salasDao.actualizarEstadoSala(idSala, "sin reservar");
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al liberar sala: " + e.getMessage(), e);
+		}
+	}
 
-        String sql = "SELECT horaInicio, horaFin FROM ReservasSalas "
-                + "WHERE idSala = ? AND estado = 'reservado' AND ? BETWEEN fechaIni AND fechaFin "
-                + "AND idSolicitante = ?";
+	public List<String> getHorasDisponibles(int idSala, LocalDate fecha) {
+		List<String> disponibles = new ArrayList<>();
+		for (int h = 8; h < 22; h++)
+			disponibles.add(String.format("%02d:00-%02d:00", h, h + 1));
 
-        try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
-            pst.setInt(1, idSala);
-            pst.setString(2, fecha.toString());
-            pst.setString(3, id);
+		String sql = "SELECT horaInicio, horaFin FROM ReservasSalas "
+				+ "WHERE idSala = ? AND estado = 'reservado' AND ? BETWEEN fechaIni AND fechaFin";
 
-            try (ResultSet rs = pst.executeQuery()) {
-                while (rs.next()) {
-                    int inicio = Integer.parseInt(rs.getString("horaInicio").split(":")[0]);
-                    int fin = Integer.parseInt(rs.getString("horaFin").split(":")[0]);
-                    if (hora == inicio - 1 || hora == fin) return true;
-                }
-            }
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idSala);
+			pst.setString(2, fecha.toString());
 
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al comprobar horas contiguas: " + e.getMessage(), e);
-        }
+			try (ResultSet rs = pst.executeQuery()) {
+				List<String> horasReservadas = new ArrayList<>();
+				while (rs.next()) {
+					int ini = Integer.parseInt(rs.getString("horaInicio").substring(0, 2));
+					int fin = Integer.parseInt(rs.getString("horaFin").substring(0, 2));
+					for (int i = ini; i < fin; i++)
+						horasReservadas.add(String.format("%02d:00-%02d:00", i, i + 1));
+				}
+				disponibles.removeAll(horasReservadas);
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener horas disponibles: " + e.getMessage(), e);
+		}
 
-        return false;
-    }
+		return disponibles;
+	}
 
-    public void crearReservaPersonal(String dniSolicitante, int idSala, String fecha, String hora) {
-        String horaInicioStr = hora.split("-")[0];
-        String horaFinStr = hora.split("-")[1];
+	public boolean horasSeguidas(String id, int idSala, LocalDate fecha, int hora) {
+		if (id == null || id.isEmpty())
+			return false;
 
-        LocalTime horaInicio = LocalTime.parse(horaInicioStr.trim());
-        LocalTime horaFin = LocalTime.parse(horaFinStr.trim());
+		String sql = "SELECT horaInicio, horaFin FROM ReservasSalas "
+				+ "WHERE idSala = ? AND estado = 'reservado' AND ? BETWEEN fechaIni AND fechaFin "
+				+ "AND idSolicitante = ?";
 
-        String sql = "INSERT INTO ReservasSalas "
-                + "(idSala, fechaIni, fechaFin, horaInicio, horaFin, idSolicitante, estado) "
-                + "VALUES (?, ?, ?, ?, ?, ?, 'reservado')";
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idSala);
+			pst.setString(2, fecha.toString());
+			pst.setString(3, id);
 
-        try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, idSala);
-            ps.setString(2, fecha);
-            ps.setString(3, fecha);
-            ps.setString(4, horaInicio.toString());
-            ps.setString(5, horaFin.toString());
-            ps.setString(6, dniSolicitante);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al crear reserva personal: " + e.getMessage(), e);
-        }
-    }
+			try (ResultSet rs = pst.executeQuery()) {
+				while (rs.next()) {
+					int ini = Integer.parseInt(rs.getString("horaInicio").substring(0, 2));
+					int fin = Integer.parseInt(rs.getString("horaFin").substring(0, 2));
+					if (hora == ini - 1 || hora == fin)
+						return true;
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al comprobar horas contiguas: " + e.getMessage(), e);
+		}
 
-    public void cancelarReservaDelDia(int idReserva, LocalDate fecha, String motivoExtra) {
-        String sqlIdAct = "SELECT idActividad, idSolicitante FROM ReservasSalas WHERE idReservaSala = ?";
-        try (Connection conn = db.getConnection()) {
-            int idActividad;
-            String dniSolicitante;
+		return false;
+	}
 
-            try (PreparedStatement pst = conn.prepareStatement(sqlIdAct)) {
-                pst.setInt(1, idReserva);
-                ResultSet rs = pst.executeQuery();
-                if (!rs.next()) throw new RuntimeException("No existe la reserva con ese ID.");
-                idActividad = rs.getInt("idActividad");
-                dniSolicitante = rs.getString("idSolicitante");
-            }
+	public void cancelarReservaDelDia(int idReserva, LocalDate fecha, String motivoExtra) {
+		String sqlIdAct = "SELECT idActividad, idSolicitante FROM ReservasSalas WHERE idReservaSala = ?";
+		try (Connection conn = db.getConnection()) {
+			int idActividad;
+			String dniSolicitante;
 
-            // Insertar cancelación puntual
-            String sqlCancel = "INSERT INTO CancelacionesActividad (idActividad, fecha, motivo) VALUES (?, ?, ?)";
-            try (PreparedStatement pst = conn.prepareStatement(sqlCancel)) {
-                pst.setInt(1, idActividad);
-                pst.setString(2, fecha.toString());
-                pst.setString(3, motivoExtra != null ? motivoExtra : "Cancelación puntual");
-                pst.executeUpdate();
-            }
+			try (PreparedStatement pst = conn.prepareStatement(sqlIdAct)) {
+				pst.setInt(1, idReserva);
+				ResultSet rs = pst.executeQuery();
+				if (!rs.next())
+					throw new RuntimeException("No existe la reserva con ese ID.");
+				idActividad = rs.getInt("idActividad");
+				dniSolicitante = rs.getString("idSolicitante");
+			}
 
-            // Avisos
-            SolicitanteDao solicitanteDao = new SolicitanteDao();
-            List<SolicitanteDto> matriculados = new ArrayList<>();
+			String sqlCancel = "INSERT INTO CancelacionesActividad (idActividad, fecha, motivo) VALUES (?, ?, ?)";
+			try (PreparedStatement pst = conn.prepareStatement(sqlCancel)) {
+				pst.setInt(1, idActividad);
+				pst.setString(2, fecha.toString());
+				pst.setString(3, motivoExtra != null ? motivoExtra : "Cancelación puntual");
+				pst.executeUpdate();
+			}
 
-            if (dniSolicitante != null && !"ADMIN".equals(dniSolicitante)) {
-                SolicitanteDto s = solicitanteDao.findByDni(dniSolicitante);
-                if (s != null) matriculados.add(s);
-            } else {
-                String sqlMat = "SELECT s.* FROM Solicitantes s "
-                        + "JOIN Matriculas m ON m.dniSolicitante = s.dniSolicitantes "
-                        + "WHERE m.idActividad = ? AND m.estado='activo'";
-                try (PreparedStatement pst = conn.prepareStatement(sqlMat)) {
-                    pst.setInt(1, idActividad);
-                    ResultSet rs = pst.executeQuery();
-                    while (rs.next()) matriculados.add(solicitanteDao.mapSolicitante(rs));
-                }
-            }
+			SolicitanteDao solicitanteDao = new SolicitanteDao();
+			List<SolicitanteDto> matriculados = new ArrayList<>();
 
-            String mensaje = "Se ha cancelado la actividad del día " + fecha + ".";
-            String sqlAviso = "INSERT INTO Avisos "
-                    + "(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje) "
-                    + "VALUES (?, ?, ?, 'CANCELACION_DIA', ?, ?)";
-            for (SolicitanteDto s : matriculados) {
-                String telefono = s.getTelefono() != null ? s.getTelefono() : "";
-                try (PreparedStatement pst = conn.prepareStatement(sqlAviso)) {
-                    pst.setString(1, s.getDniSolicitantes());
-                    pst.setString(2, telefono);
-                    pst.setInt(3, idActividad);
-                    pst.setString(4, fecha.toString());
-                    pst.setString(5, mensaje);
-                    pst.executeUpdate();
-                }
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al cancelar día puntual: " + e.getMessage(), e);
-        }
-    }
+			if (dniSolicitante != null && !"ADMIN".equals(dniSolicitante)) {
+				SolicitanteDto s = solicitanteDao.findByDni(dniSolicitante);
+				if (s != null)
+					matriculados.add(s);
+			} else {
+				String sqlMat = "SELECT s.* FROM Solicitantes s "
+						+ "JOIN Matriculas m ON m.dniSolicitante = s.dniSolicitantes "
+						+ "WHERE m.idActividad = ? AND m.estado='activo'";
+				try (PreparedStatement pst = conn.prepareStatement(sqlMat)) {
+					pst.setInt(1, idActividad);
+					ResultSet rs = pst.executeQuery();
+					while (rs.next())
+						matriculados.add(solicitanteDao.mapSolicitante(rs));
+				}
+			}
 
-    public List<ReservasSalasDto> obtenerReservasPorFecha(LocalDate fecha) {
-        List<ReservasSalasDto> lista = new ArrayList<>();
-        String sql = "SELECT r.idReservaSala, r.idSala, s.nombre AS nombreSala, r.idActividad, "
-                + "COALESCE(a.nombre, 'Reserva personal') AS nombreActividad, "
-                + "r.fechaIni, r.fechaFin, r.horaInicio, r.horaFin, r.idSolicitante AS dniSolicitante, r.estado "
-                + "FROM ReservasSalas r "
-                + "JOIN Salas s ON r.idSala = s.idSala "
-                + "LEFT JOIN Actividades a ON r.idActividad = a.idActividad "
-                + "WHERE r.estado != 'cancelado' "
-                + "  AND ? BETWEEN r.fechaIni AND r.fechaFin "
-                + "  AND (r.idActividad IS NULL OR a.dias LIKE '%' || ? || '%') "
-                + "  AND NOT EXISTS ( "
-                + "      SELECT 1 FROM CancelacionesActividad c "
-                + "      WHERE c.idActividad = r.idActividad "
-                + "        AND c.fecha = ? "
-                + ");";
-        try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
-            String diaSemana = fecha.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("es", "ES")).toLowerCase()
-                    .replace("á","a").replace("é","e").replace("í","i").replace("ó","o").replace("ú","u");
-            pst.setString(1, fecha.toString());
-            pst.setString(2, diaSemana);
-            pst.setString(3, fecha.toString());
-            try (ResultSet rs = pst.executeQuery()) {
-                while (rs.next()) {
-                    lista.add(new ReservasSalasDto(
-                            rs.getInt("idReservaSala"),
-                            rs.getInt("idSala"),
-                            rs.getString("nombreSala"),
-                            rs.getInt("idActividad"),
-                            rs.getString("nombreActividad"),
-                            LocalDate.parse(rs.getString("fechaIni")),
-                            LocalDate.parse(rs.getString("fechaFin")),
-                            LocalTime.parse(rs.getString("horaInicio")),
-                            LocalTime.parse(rs.getString("horaFin")),
-                            rs.getString("dniSolicitante") == null ? "-" : rs.getString("dniSolicitante"),
-                            rs.getString("estado")
-                    ));
-                }
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener reservas: " + e.getMessage(), e);
-        }
-        return lista;
-    }
+			String mensaje = "Se ha cancelado la actividad del día " + fecha + ".";
+			String sqlAviso = "INSERT INTO Avisos "
+					+ "(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje) "
+					+ "VALUES (?, ?, ?, 'CANCELACION_DIA', ?, ?)";
+			for (SolicitanteDto s : matriculados) {
+				String telefono = s.getTelefono() != null ? s.getTelefono() : "";
+				try (PreparedStatement pst = conn.prepareStatement(sqlAviso)) {
+					pst.setString(1, s.getDniSolicitantes());
+					pst.setString(2, telefono);
+					pst.setInt(3, idActividad);
+					pst.setString(4, fecha.toString());
+					pst.setString(5, mensaje);
+					pst.executeUpdate();
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al cancelar día puntual: " + e.getMessage(), e);
+		}
+	}
 
-    public List<ReservasSalasDto> obtenerReservasEntreFechas(LocalDate inicio, LocalDate fin) {
-        List<ReservasSalasDto> lista = new ArrayList<>();
-        String sql = "SELECT r.idReservaSala, r.idSala, s.nombre AS nombreSala, r.idActividad, "
-                + "COALESCE(a.nombre, 'Reserva personal') AS nombreActividad, "
-                + "r.fechaIni, r.fechaFin, r.horaInicio, r.horaFin, r.idSolicitante AS dniSolicitante, r.estado, a.dias "
-                + "FROM ReservasSalas r "
-                + "JOIN Salas s ON r.idSala = s.idSala "
-                + "LEFT JOIN Actividades a ON r.idActividad = a.idActividad "
-                + "WHERE r.estado != 'cancelado' "
-                + "  AND r.fechaFin >= ? AND r.fechaIni <= ? "
-                + "ORDER BY r.fechaIni, r.horaInicio";
+	public List<ReservasSalasDto> obtenerReservasPorFecha(LocalDate fecha) {
+		List<ReservasSalasDto> lista = new ArrayList<>();
+		String sql = "SELECT r.idReservaSala, r.idSala, s.nombre AS nombreSala, r.idActividad, "
+				+ "COALESCE(a.nombre, 'Reserva personal') AS nombreActividad, "
+				+ "r.fechaIni, r.fechaFin, r.horaInicio, r.horaFin, r.idSolicitante AS dniSolicitante, r.estado "
+				+ "FROM ReservasSalas r " + "JOIN Salas s ON r.idSala = s.idSala "
+				+ "LEFT JOIN Actividades a ON r.idActividad = a.idActividad " + "WHERE r.estado != 'cancelado' "
+				+ "  AND ? BETWEEN r.fechaIni AND r.fechaFin "
+				+ "  AND (r.idActividad IS NULL OR a.dias LIKE '%' || ? || '%') " + "  AND NOT EXISTS ( "
+				+ "      SELECT 1 FROM CancelacionesActividad c " + "      WHERE c.idActividad = r.idActividad "
+				+ "        AND c.fecha = ? " + ");";
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			String diaSemana = fecha.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("es", "ES")).toLowerCase()
+					.replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u");
+			pst.setString(1, fecha.toString());
+			pst.setString(2, diaSemana);
+			pst.setString(3, fecha.toString());
+			try (ResultSet rs = pst.executeQuery()) {
+				while (rs.next()) {
+					lista.add(new ReservasSalasDto(rs.getInt("idReservaSala"), rs.getInt("idSala"),
+							rs.getString("nombreSala"), rs.getInt("idActividad"), rs.getString("nombreActividad"),
+							LocalDate.parse(rs.getString("fechaIni")), LocalDate.parse(rs.getString("fechaFin")),
+							LocalTime.parse(rs.getString("horaInicio")), LocalTime.parse(rs.getString("horaFin")),
+							rs.getString("dniSolicitante") == null ? "-" : rs.getString("dniSolicitante"),
+							rs.getString("estado")));
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener reservas: " + e.getMessage(), e);
+		}
+		return lista;
+	}
 
-        try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
-            pst.setString(1, inicio.toString());
-            pst.setString(2, fin.toString());
+	public List<ReservasSalasDto> obtenerReservasEntreFechas(LocalDate inicio, LocalDate fin) {
+		List<ReservasSalasDto> lista = new ArrayList<>();
+		String sql = "SELECT r.idReservaSala, r.idSala, s.nombre AS nombreSala, r.idActividad, "
+				+ "COALESCE(a.nombre, 'Reserva personal') AS nombreActividad, "
+				+ "r.fechaIni, r.fechaFin, r.horaInicio, r.horaFin, r.idSolicitante AS dniSolicitante, r.estado, a.dias "
+				+ "FROM ReservasSalas r " + "JOIN Salas s ON r.idSala = s.idSala "
+				+ "LEFT JOIN Actividades a ON r.idActividad = a.idActividad " + "WHERE r.estado != 'cancelado' "
+				+ "  AND r.fechaFin >= ? AND r.fechaIni <= ? " + "ORDER BY r.fechaIni, r.horaInicio";
 
-            try (ResultSet rs = pst.executeQuery()) {
-                while (rs.next()) {
-                    String diasStr = rs.getString("dias");
-                    LocalDate fechaIni = LocalDate.parse(rs.getString("fechaIni"));
-                    LocalDate fechaFin = LocalDate.parse(rs.getString("fechaFin"));
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setString(1, inicio.toString());
+			pst.setString(2, fin.toString());
 
-                    for (LocalDate fecha = fechaIni.isBefore(inicio) ? inicio : fechaIni;
-                         !fecha.isAfter(fechaFin) && !fecha.isAfter(fin);
-                         fecha = fecha.plusDays(1)) {
+			try (ResultSet rs = pst.executeQuery()) {
+				while (rs.next()) {
+					String diasStr = rs.getString("dias");
+					LocalDate fechaIni = LocalDate.parse(rs.getString("fechaIni"));
+					LocalDate fechaFin = LocalDate.parse(rs.getString("fechaFin"));
 
-                        // Filtrar por días de la actividad
-                        boolean incluir = (diasStr == null || diasStr.isEmpty());
-                        if (!incluir) {
-                            DayOfWeek dayOfWeek = fecha.getDayOfWeek();
-                            String nombreDia = dayOfWeek.getDisplayName(TextStyle.FULL, Locale.of("es","ES")).toLowerCase()
-                                    .replace("á","a").replace("é","e").replace("í","i")
-                                    .replace("ó","o").replace("ú","u");
-                            for (String d : diasStr.split(",")) {
-                                if (d.trim().equalsIgnoreCase(nombreDia)) {
-                                    incluir = true;
-                                    break;
-                                }
-                            }
-                        }
+					for (LocalDate fecha = fechaIni.isBefore(inicio) ? inicio : fechaIni; !fecha.isAfter(fechaFin)
+							&& !fecha.isAfter(fin); fecha = fecha.plusDays(1)) {
 
-                        // NUEVO: comprobar si hay cancelación puntual en CancelacionesActividad
-                        String sqlCancel = "SELECT 1 FROM CancelacionesActividad WHERE idActividad = ? AND fecha = ?";
-                        try (PreparedStatement pstCancel = conn.prepareStatement(sqlCancel)) {
-                            pstCancel.setInt(1, rs.getInt("idActividad"));
-                            pstCancel.setString(2, fecha.toString());
-                            try (ResultSet rsCancel = pstCancel.executeQuery()) {
-                                if (rsCancel.next()) {
-                                    incluir = false; // si hay cancelación, no incluir
-                                }
-                            }
-                        }
+						boolean incluir = fechaIni.equals(fechaFin) || rs.getInt("idActividad") == 0;
 
-                        if (incluir) {
-                            lista.add(new ReservasSalasDto(
-                                    rs.getInt("idReservaSala"),
-                                    rs.getInt("idSala"),
-                                    rs.getString("nombreSala"),
-                                    rs.getInt("idActividad"),
-                                    rs.getString("nombreActividad"),
-                                    fecha,
-                                    fecha,
-                                    LocalTime.parse(rs.getString("horaInicio")),
-                                    LocalTime.parse(rs.getString("horaFin")),
-                                    rs.getString("dniSolicitante") == null ? "-" : rs.getString("dniSolicitante"),
-                                    rs.getString("estado")
-                            ));
-                        }
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException("Error al obtener reservas entre fechas: " + e.getMessage(), e);
-        }
-        return lista;
-    }
+						if (!incluir && diasStr != null && !diasStr.isEmpty()) {
+							DayOfWeek dayOfWeek = fecha.getDayOfWeek();
+							String nombreDia = dayOfWeek.getDisplayName(TextStyle.FULL, Locale.of("es", "ES"))
+									.toLowerCase().replace("á", "a").replace("é", "e").replace("í", "i")
+									.replace("ó", "o").replace("ú", "u");
+							for (String d : diasStr.split(",")) {
+								if (d.trim().equalsIgnoreCase(nombreDia)) {
+									incluir = true;
+									break;
+								}
+							}
+						}
+
+						String sqlCancel = "SELECT 1 FROM CancelacionesActividad WHERE idActividad = ? AND fecha = ?";
+						try (PreparedStatement pstCancel = conn.prepareStatement(sqlCancel)) {
+							pstCancel.setInt(1, rs.getInt("idActividad"));
+							pstCancel.setString(2, fecha.toString());
+							try (ResultSet rsCancel = pstCancel.executeQuery()) {
+								if (rsCancel.next())
+									incluir = false;
+							}
+						}
+
+						if (incluir) {
+							lista.add(new ReservasSalasDto(rs.getInt("idReservaSala"), rs.getInt("idSala"),
+									rs.getString("nombreSala"), rs.getInt("idActividad"),
+									rs.getString("nombreActividad"), fecha, fecha,
+									LocalTime.parse(rs.getString("horaInicio")),
+									LocalTime.parse(rs.getString("horaFin")),
+									rs.getString("dniSolicitante") == null ? "-" : rs.getString("dniSolicitante"),
+									rs.getString("estado")));
+						}
+					}
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener reservas entre fechas: " + e.getMessage(), e);
+		}
+		return lista;
+	}
+
+	public List<ConflictoHorario> obtenerConflictosSala(int idSala, LocalDate fecha, LocalTime horaIni,
+			LocalTime horaFin) {
+		List<ConflictoHorario> lista = new ArrayList<>();
+
+		String diaSemana = fecha.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("es", "ES")).toLowerCase()
+				.replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u");
+
+		String sql = "SELECT r.idActividad, r.horaInicio, r.horaFin "
+				+ "FROM ReservasSalas r "
+				+ "LEFT JOIN Actividades a ON r.idActividad = a.idActividad "
+				+ "WHERE r.idSala = ? AND r.estado = 'reservado' "
+				+ "AND r.fechaIni <= ? AND r.fechaFin >= ? "
+				+ "AND NOT (r.horaFin <= ? OR r.horaInicio >= ?) "
+				+ "AND (r.idActividad IS NULL OR a.dias IS NULL OR a.dias = '' "
+				+ "     OR instr(lower(replace(replace(replace(replace(replace(a.dias,'á','a'),'é','e'),'í','i'),'ó','o'),'ú','u')), ?) > 0) "
+				+ "AND NOT EXISTS (SELECT 1 FROM CancelacionesActividad c WHERE c.idActividad = r.idActividad AND c.fecha = ?)";
+
+		try (Connection c = db.getConnection(); PreparedStatement pst = c.prepareStatement(sql)) {
+			pst.setInt(1, idSala);
+			pst.setString(2, fecha.toString());
+			pst.setString(3, fecha.toString());
+			pst.setString(4, normalizarHora(horaIni));
+			pst.setString(5, normalizarHora(horaFin));
+			pst.setString(6, diaSemana);
+			pst.setString(7, fecha.toString());
+
+			try (ResultSet rs = pst.executeQuery()) {
+				while (rs.next()) {
+					int idAct = rs.getInt("idActividad");
+					String label = idAct == 0 ? "Reserva personal" : "Actividad " + idAct;
+					Time ini = Time.valueOf(rs.getString("horaInicio") + ":00");
+					Time fin = Time.valueOf(rs.getString("horaFin") + ":00");
+					lista.add(new ConflictoHorario(label, fecha.toString(), ini, fin));
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al obtener conflictos: " + e.getMessage(), e);
+		}
+
+		return lista;
+	}
 
 }

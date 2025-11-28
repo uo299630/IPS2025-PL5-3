@@ -10,14 +10,13 @@ import javax.swing.JFrame;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.MonitorDto;
 import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.ConflictoHorario;
 import giis.demo.tkrun.service.MonitorDao;
 
 public class VentanaAsignarMonitor extends JFrame {
@@ -36,7 +35,6 @@ public class VentanaAsignarMonitor extends JFrame {
 
 	private MonitorDao mdao = new MonitorDao();
 	private ActividadDao adao = new ActividadDao();
-
 
 	public VentanaAsignarMonitor() {
 		setTitle("Asignación de Monitores");
@@ -69,8 +67,6 @@ public class VentanaAsignarMonitor extends JFrame {
 	// -------------------------------------------------------------
 	// Lógica de asignación y conflictos
 	// -------------------------------------------------------------
-
-
 	private List<ConflictoHorario> obtenerConflictos(Time horaIni, Time horaFin, String dias, String dni) {
 		List<ConflictoHorario> conflictos = new java.util.ArrayList<>();
 
@@ -132,36 +128,29 @@ public class VentanaAsignarMonitor extends JFrame {
 			btnAsignar = new JButton("Asignar Monitor");
 
 			btnAsignar.addActionListener(e -> {
-			    ActividadDto actividad = listaActividades.getSelectedValue();
-			    MonitorDto monitor = listaMonitores.getSelectedValue();
+				ActividadDto actividad = listaActividades.getSelectedValue();
+				MonitorDto monitor = listaMonitores.getSelectedValue();
 
-			    if (actividad == null || monitor == null) {
-			        JOptionPane.showMessageDialog(this, "Debe seleccionar un monitor y una actividad.");
-			        return;
-			    }
+				if (actividad == null || monitor == null) {
+					JOptionPane.showMessageDialog(this, "Debe seleccionar un monitor y una actividad.");
+					return;
+				}
 
-			    List<ConflictoHorario> conflictos = obtenerConflictos(
-			            actividad.getHoraIni(),
-			            actividad.getHoraFin(),
-			            actividad.getDias(),
-			            monitor.getDniMonitores()
-			    );
+				List<ConflictoHorario> conflictos = obtenerConflictos(actividad.getHoraIni(), actividad.getHoraFin(),
+						actividad.getDias(), monitor.getDniMonitores());
 
-			    if (!conflictos.isEmpty()) {
-			        VentanaConflictos vc = new VentanaConflictos(conflictos);
-			        vc.setVisible(true);
-			        return;
-			    }
+				if (!conflictos.isEmpty()) {
+					VentanaConflictos vc = new VentanaConflictos(conflictos);
+					vc.setVisible(true);
+					return;
+				}
 
-			    asignarMonitorActividad(monitor.getDniMonitores(), actividad.getIdActividad());
+				asignarMonitorActividad(monitor.getDniMonitores(), actividad.getIdActividad());
 
-			    // Mostrar mensaje de éxito
-			    JOptionPane.showMessageDialog(this, 
-			        "Monitor " + monitor.getNombre() + " " + monitor.getApellido() + 
-			        " asignado a la actividad \"" + actividad.getNombre() + "\" correctamente."
-			    );
+				JOptionPane.showMessageDialog(this, "Monitor " + monitor.getNombre() + " " + monitor.getApellido()
+						+ " asignado a la actividad \"" + actividad.getNombre() + "\" correctamente.");
 
-			    cargarDatos(); // refrescar listas automáticamente
+				cargarDatos();
 			});
 		}
 		return btnAsignar;
@@ -190,58 +179,6 @@ public class VentanaAsignarMonitor extends JFrame {
 			listaMonitores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		}
 		return listaMonitores;
-	}
-
-	// -------------------------------------------------------------
-	// Ventana para mostrar conflictos
-	// -------------------------------------------------------------
-
-	private class VentanaConflictos extends JFrame {
-
-		private static final long serialVersionUID = 1L;
-
-		public VentanaConflictos(List<ConflictoHorario> conflictos) {
-
-			setTitle("Conflictos de horario");
-			setSize(400, 300);
-			setLocationRelativeTo(null);
-			setLayout(new BorderLayout(10, 10));
-
-			// Texto con los conflictos
-			StringBuilder sb = new StringBuilder();
-			sb.append("Conflictos detectados:\n\n");
-			for (ConflictoHorario c : conflictos) {
-				sb.append("Actividad: ").append(c.actividad).append("\n");
-				sb.append("Días: ").append(c.dias).append("\n");
-				sb.append("Horario: ").append(c.horaIni).append(" - ").append(c.horaFin).append("\n");
-				sb.append("------------------------\n");
-			}
-
-			JTextArea area = new JTextArea(sb.toString());
-			area.setEditable(false);
-			add(new JScrollPane(area), BorderLayout.CENTER);
-
-			// Panel con botón Volver
-			JPanel pnBoton = new JPanel();
-			JButton btnVolverConflictos = new JButton("Volver");
-			btnVolverConflictos.addActionListener(e -> dispose());
-			pnBoton.add(btnVolverConflictos);
-			add(pnBoton, BorderLayout.SOUTH);
-		}
-	}
-	
-	public static class ConflictoHorario {
-		public String actividad;
-		public String dias;
-		public Time horaIni;
-		public Time horaFin;
-
-		public ConflictoHorario(String actividad, String dias, Time ini, Time fin) {
-			this.actividad = actividad;
-			this.dias = dias;
-			this.horaIni = ini;
-			this.horaFin = fin;
-		}
 	}
 
 }

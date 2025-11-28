@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.GridLayout;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 
@@ -19,6 +20,7 @@ import javax.swing.SpinnerDateModel;
 import javax.swing.SwingUtilities;
 
 import giis.demo.tkrun.model.ReservasSalasDto;
+import giis.demo.tkrun.service.ConflictoHorario;
 import giis.demo.tkrun.service.ReservasSalasDao;
 
 public class VentanaHorarioAdministrador extends JFrame {
@@ -28,7 +30,7 @@ public class VentanaHorarioAdministrador extends JFrame {
 	private ReservasSalasDao dao = new ReservasSalasDao();
 
 	public VentanaHorarioAdministrador() {
-		setTitle("Cancelar Reservas - Calendario Semanal");
+		setTitle("Horario Administrador - Calendario Semanal");
 		setSize(1200, 700);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
@@ -136,8 +138,14 @@ public class VentanaHorarioAdministrador extends JFrame {
 							btn.setBackground(new Color(255, 240, 130)); // Amarillo pastel
 						}
 
-						// Acción cuando se pulsa este sub-botón
-						btn.addActionListener(e -> cancelarReserva(r, fechaActual));
+						// Tooltip con info rápida
+						String info = "<html>" + r.getNombreActividad() + "<br/>Sala: " + r.getNombreSala() + "<br/>"
+								+ r.getHoraInicio() + " - " + r.getHoraFin() + "<br/>Solicitante: "
+								+ r.getDniSolicitante() + "</html>";
+						btn.setToolTipText(info);
+
+						// Acción: mostrar opciones (Cancelar / Mover / Info)
+						btn.addActionListener(e -> mostrarOpcionesReserva(r, fechaActual));
 
 						cellPanel.add(btn);
 					}
@@ -155,27 +163,104 @@ public class VentanaHorarioAdministrador extends JFrame {
 		repaint();
 	}
 
-	private void cancelarReserva(ReservasSalasDto reserva, LocalDate fecha) {
+	// Muestra el diálogo con opciones para la reserva
+	private void mostrarOpcionesReserva(ReservasSalasDto reserva, LocalDate fecha) {
+		String[] opciones = { "Cancelar", "Mover", "Info", "Salir" };
+		int eleccion = JOptionPane.showOptionDialog(this,
+				"Reserva: " + reserva.getNombreActividad() + "\nFecha: " + fecha + "\nSala: " + reserva.getNombreSala(),
+				"Gestión de reserva", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opciones,
+				opciones[0]);
+
+		if (eleccion == 0) { // Cancelar
+			confirmarCancelar(reserva, fecha);
+		} else if (eleccion == 1) { // Mover
+			moverReserva(reserva, fecha);
+		} else if (eleccion == 2) { // Info
+			mostrarInfoReserva(reserva, fecha);
+		}
+		// 3 = Salir -> nada
+	}
+
+	private void mostrarInfoReserva(ReservasSalasDto reserva, LocalDate fecha) {
+		StringBuilder sb = new StringBuilder();
+		sb.append("Actividad: ").append(reserva.getNombreActividad()).append("\n");
+		sb.append("Sala: ").append(reserva.getNombreSala()).append("\n");
+		sb.append("Fecha (rango): ").append(reserva.getFechaIni()).append(" → ").append(reserva.getFechaFin())
+				.append("\n");
+		sb.append("Hora: ").append(reserva.getHoraInicio()).append(" - ").append(reserva.getHoraFin()).append("\n");
+		sb.append("Solicitante: ").append(reserva.getDniSolicitante()).append("\n");
+		JOptionPane.showMessageDialog(this, sb.toString(), "Información de la reserva",
+				JOptionPane.INFORMATION_MESSAGE);
+	}
+
+	private void confirmarCancelar(ReservasSalasDto reserva, LocalDate fecha) {
 		int confirmar = JOptionPane
 				.showConfirmDialog(this,
 						"¿Desea cancelar la reserva del día " + fecha + " de la actividad "
-								+ reserva.getNombreActividad() + "?",
+								+ reserva.getNombreActividad() + " ?",
 						"Confirmar cancelación", JOptionPane.YES_NO_OPTION);
 
 		if (confirmar == JOptionPane.YES_OPTION) {
 			try {
 				dao.cancelarReservaDelDia(reserva.getIdReservaSala(), fecha,
-						"Dia cancelado por movimiento de otra actividad");
-
+						"Dia cancelado por administrador (desde calendario)");
 				JOptionPane.showMessageDialog(this, "Reserva cancelada correctamente.", "Éxito",
 						JOptionPane.INFORMATION_MESSAGE);
-
 				loadSemana(fecha.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)));
-
 			} catch (Exception ex) {
 				JOptionPane.showMessageDialog(this, "Error al cancelar la reserva: " + ex.getMessage(), "Error",
 						JOptionPane.ERROR_MESSAGE);
 			}
+		}
+	}
+
+	private void moverReserva(ReservasSalasDto reserva, LocalDate fechaOriginal) {
+		String nuevaFechaStr = JOptionPane.showInputDialog(this, "Ingrese nueva fecha (formato: yyyy-MM-dd):",
+				fechaOriginal.toString());
+
+		if (nuevaFechaStr == null || nuevaFechaStr.isBlank())
+			return;
+
+		try {
+			LocalDate nuevaFecha = LocalDate.parse(nuevaFechaStr);
+
+			// comprobar que no sea la misma fecha
+			if (nuevaFecha.equals(fechaOriginal)) {
+				JOptionPane.showMessageDialog(this, "La nueva fecha es la misma que la original.", "Info",
+						JOptionPane.INFORMATION_MESSAGE);
+				return;
+			}
+
+			List<ConflictoHorario> conflictos = dao.obtenerConflictosSala(reserva.getIdSala(), nuevaFecha,
+					reserva.getHoraInicio(), reserva.getHoraFin());
+
+			if (!conflictos.isEmpty()) {
+				VentanaConflictos vc = new VentanaConflictos(conflictos);
+				vc.setVisible(true);
+				return;
+			}
+
+			// 2) No hay conflictos: cancelar solo el día original y crear nueva reserva
+			// puntual
+			dao.cancelarReservaDelDia(reserva.getIdReservaSala(), fechaOriginal,
+					"Dia movido por administrador (moverReserva) del dia:" + fechaOriginal + " al dia:" + nuevaFechaStr);
+
+			// Crear reserva puntual
+			dao.crearReservaPuntual(reserva.getIdSala(), nuevaFecha, reserva.getHoraInicio(), reserva.getHoraFin(),
+					reserva.getNombreActividad(), reserva.getIdActividad(), reserva.getDniSolicitante());
+
+			JOptionPane.showMessageDialog(this, "Reserva movida a " + nuevaFecha, "Éxito",
+					JOptionPane.INFORMATION_MESSAGE);
+
+			// recargar semana
+			loadSemana(nuevaFecha.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)));
+
+		} catch (DateTimeParseException dtpe) {
+			JOptionPane.showMessageDialog(this, "Formato de fecha inválido. Usa yyyy-MM-dd", "Error",
+					JOptionPane.ERROR_MESSAGE);
+		} catch (Exception ex) {
+			JOptionPane.showMessageDialog(this, "Error al mover reserva: " + ex.getMessage(), "Error",
+					JOptionPane.ERROR_MESSAGE);
 		}
 	}
 
