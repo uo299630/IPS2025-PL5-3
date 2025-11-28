@@ -1,11 +1,4 @@
 
--- Datos para carga inicial de la base de datos
-
--- Para giis.demo.tkrun:
--- =============================
--- RESET Y DATOS DE PRUEBA
--- =============================
-
 DELETE FROM Administradores;
 INSERT INTO Administradores (dniAdministradores, estado) VALUES
 ('11111111A', 'activo'),
@@ -113,17 +106,17 @@ INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto,
 -- SOLICITANTES
 -- =============================
 DELETE FROM Solicitantes;
-INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estado) VALUES
-('33333333C', 'Laura', 'Gómez', 1, 'activo'),
-('44444444D', 'Carlos', 'Pérez', 0, 'activo'),
-('55555555E', 'María', 'López', 1, 'activo'),
-('66666666F', 'Javier', 'Martínez', 0, 'activo'),
-('77777777I', 'Sofía', 'Hernández', 1, 'activo'),
-('88888888J', 'Diego', 'Ruiz', 0, 'activo'),
-('99999999K', 'Carmen', 'Torres', 1, 'activo'),
-('10101010L', 'Pablo', 'Castro', 0, 'activo'),
-('11111112M', 'Elena', 'Navarro', 1, 'activo'),
-('12121212N', 'Andrés', 'Domínguez', 0, 'activo');
+INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, esUniversitario, tieneTarjeta, estado, telefono) VALUES
+('33333333C', 'Laura', 'Gómez', 1, 1, 'activo', '600123456'),
+('44444444D', 'Carlos', 'Pérez', 1, 0, 'activo', '600234567'),
+('55555555E', 'María', 'López', 1, 1, 'activo', '600345678'),
+('66666666F', 'Javier', 'Martínez', 1, 0, 'activo', '600456789'),
+('77777777I', 'Sofía', 'Hernández', 1, 1, 'activo', '600567890'),
+('88888888J', 'Diego', 'Ruiz', 1, 0, 'activo', '(sin teléfono)'),
+('99999999K', 'Carmen', 'Torres', 1, 1, 'activo', '600678901'),
+('10101010L', 'Pablo', 'Castro', 1, 0, 'activo', '(sin teléfono)'),
+('11111112M', 'Elena', 'Navarro', 1, 1, 'activo', '600789012'),
+('12121212N', 'Andrés', 'Domínguez', 1, 0, 'activo', '(sin teléfono)');
 
 
 INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estado, esUniversitario) VALUES
