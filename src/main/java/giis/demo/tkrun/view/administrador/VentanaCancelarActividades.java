@@ -53,7 +53,7 @@ public class VentanaCancelarActividades extends JFrame {
 	contentPane.add(getLbTitulo(), BorderLayout.NORTH);
 	contentPane.add(getSPActividades(), BorderLayout.CENTER);
 
-	cargarActividades();
+	cargarActividades(); // Método que carga las actividades
     }
 
     private JLabel getLbTitulo() {
@@ -94,7 +94,9 @@ public class VentanaCancelarActividades extends JFrame {
 	return listaActividades;
     }
 
-    private void cargarActividades() {
+    // Este método es utilizado para cargar las actividades cancelables en la
+    // lista
+    public void cargarActividades() {
 	model.clear();
 	actividades = aDao.getActividadesCancelables();
 	for (ActividadDto a : actividades) {
