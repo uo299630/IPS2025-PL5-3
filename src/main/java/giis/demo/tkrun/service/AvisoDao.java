@@ -230,8 +230,7 @@ public class AvisoDao {
 	// 1. Obtener la actividad y el teléfono del solicitante
 	String telefono = null;
 	int idActividad = 0;
-	String mensaje = "Cancelación de actividad. Motivo: " + motivo
-	    + ". Matrícula ID: " + idMatricula;
+	String mensaje = " Motivo: " + motivo;
 
 	String sqlActividad = "SELECT a.idActividad, s.telefono FROM Actividades a "
 	    + "JOIN Matriculas m ON a.idActividad = m.idActividad "

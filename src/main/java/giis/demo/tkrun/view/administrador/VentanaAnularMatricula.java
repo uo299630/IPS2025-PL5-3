@@ -169,9 +169,19 @@ public class VentanaAnularMatricula extends JFrame {
 	    return;
 	}
 
+	// Obtener el nombre de la actividad asociada a la matrícula
+	String actividadNombre = mDao.obtenerActividadPorMatricula(
+	    sel.getIdMatricula());
+
+	// El motivo de la anulación incluirá el nombre de la actividad
 	String motivo = txtMotivo.getText()
-				 .isBlank() ? "Sin motivo especificado"
-				     : txtMotivo.getText();
+				 .isBlank()
+				     ? "Anulación de matrícula para la actividad: "
+					 + actividadNombre
+				     : "Anulación de matrícula para la actividad: "
+					 + actividadNombre
+					 + ". Motivo adicional: "
+					 + txtMotivo.getText();
 
 	try {
 	    mDao.darDeBaja(sel.getIdMatricula());
@@ -192,7 +202,7 @@ public class VentanaAnularMatricula extends JFrame {
 
 	JOptionPane.showMessageDialog(this,
 	    "La matrícula de " + sel.getDniSolicitante()
-		+ " fue anulada correctamente.",
+		+ " fue anulada correctamente. Actividad: " + actividadNombre,
 	    "Anulación exitosa", JOptionPane.INFORMATION_MESSAGE);
     }
 

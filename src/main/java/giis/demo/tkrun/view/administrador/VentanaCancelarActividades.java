@@ -138,7 +138,7 @@ public class VentanaCancelarActividades extends JFrame {
 	    for (MatriculaDto matricula : matriculados) {
 		// Crear el aviso para el matriculado
 		String mensaje = "La actividad '" + a.getNombre()
-		    + "' ha sido cancelada. Se ha realizado la devolución del importe.";
+		    + "' ha sido cancelada. Importe devuelto";
 		avisoDao.crearAvisoCancelacionActividad(
 		    matricula.getIdMatricula(), mensaje); // Llamada al método
 							  // de AvisoDao

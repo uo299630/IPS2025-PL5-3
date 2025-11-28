@@ -54,7 +54,7 @@ public class VentanaNotificacionCancelaciones extends JFrame {
     public VentanaNotificacionCancelaciones() {
 	setTitle("Notificar Cancelaciones");
 	setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-	setBounds(200, 200, 750, 450);
+	setBounds(200, 200, 1022, 600); // Aumentamos el tamaño de la ventana
 
 	contentPane = new JPanel();
 	contentPane.setBorder(new EmptyBorder(12, 12, 12, 12));
@@ -68,7 +68,7 @@ public class VentanaNotificacionCancelaciones extends JFrame {
 	// Título
 	JLabel lblTitulo = new JLabel("Notificar cancelaciones");
 	lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 18));
-	lblTitulo.setBounds(180, 10, 420, 30);
+	lblTitulo.setBounds(368, 11, 420, 30);
 	contentPane.add(lblTitulo);
 
 	// Buscar
@@ -98,9 +98,11 @@ public class VentanaNotificacionCancelaciones extends JFrame {
 		 });
 	contentPane.add(txtBuscar);
 
-	// Tabla (sin la columna "idAviso")
-	String[] columnas = { "Nombre", "Teléfono" }; // Eliminar la columna
-						      // "idAviso"
+	// Tabla con la nueva columna para el mensaje
+	String[] columnas = { "Nombre", "Teléfono", "Mensaje del Aviso" }; // Nueva
+									   // columna
+									   // para
+									   // mensaje
 	DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
 	    @Override
 	    public boolean isCellEditable(int row, int col) {
@@ -112,6 +114,8 @@ public class VentanaNotificacionCancelaciones extends JFrame {
 	    public Class<?> getColumnClass(int columnIndex) {
 		if (columnIndex == 1) { // "Teléfono"
 		    return String.class;
+		} else if (columnIndex == 2) { // "Mensaje del Aviso"
+		    return String.class;
 		}
 		return String.class;
 	    }
@@ -121,21 +125,28 @@ public class VentanaNotificacionCancelaciones extends JFrame {
 	tablaSolicitantes.setFont(new Font("Tahoma", Font.PLAIN, 13));
 	tablaSolicitantes.setRowHeight(22);
 
+	// Ajustar el tamaño de la columna "Mensaje del Aviso"
+	tablaSolicitantes.getColumnModel()
+			 .getColumn(2)
+			 .setPreferredWidth(350); // Aumentar el ancho de esta
+						  // columna
+
 	JScrollPane scroll = new JScrollPane(tablaSolicitantes);
-	scroll.setBounds(20, 140, 700, 200);
+	scroll.setBounds(20, 140, 949, 300); // Aumentar el tamaño del
+					     // JScrollPane
 	contentPane.add(scroll);
 
 	// Botón Simular
 	btnSimular = new JButton("Simular llamada");
 	btnSimular.setFont(new Font("Tahoma", Font.PLAIN, 14));
-	btnSimular.setBounds(20, 360, 180, 35);
+	btnSimular.setBounds(20, 487, 246, 63);
 	btnSimular.addActionListener(this::simularLlamada);
 	contentPane.add(btnSimular);
 
 	// Botón Cerrar
 	btnCerrar = new JButton("Cerrar");
 	btnCerrar.setFont(new Font("Tahoma", Font.PLAIN, 14));
-	btnCerrar.setBounds(540, 360, 180, 35);
+	btnCerrar.setBounds(735, 487, 234, 63);
 	btnCerrar.addActionListener(e -> dispose());
 	contentPane.add(btnCerrar);
 
@@ -159,8 +170,10 @@ public class VentanaNotificacionCancelaciones extends JFrame {
 		String nombre = solicitante != null
 		    ? solicitante.getNombre() + " " + solicitante.getApellido()
 		    : "Desconocido"; // Agregado el caso por defecto
-		// Solo se añaden Nombre y Teléfono, y guardamos el idAviso
-		model.addRow(new Object[] { nombre, aviso.telefono });
+		// Solo se añaden Nombre, Teléfono y Mensaje del Aviso, y
+		// guardamos el idAviso
+		model.addRow(
+		    new Object[] { nombre, aviso.telefono, aviso.mensaje });
 		// Almacenamos el idAviso en el mapa con la fila correspondiente
 		mapIdAviso.put(model.getRowCount() - 1, aviso.idAviso);
 	    }
@@ -186,8 +199,10 @@ public class VentanaNotificacionCancelaciones extends JFrame {
 		// Verificamos si el nombre contiene el texto de búsqueda
 		if (nombre.toLowerCase()
 			  .contains(searchTerm)) {
-		    // Solo se añaden Nombre y Teléfono, y guardamos el idAviso
-		    model.addRow(new Object[] { nombre, aviso.telefono });
+		    // Solo se añaden Nombre, Teléfono y Mensaje del Aviso, y
+		    // guardamos el idAviso
+		    model.addRow(
+			new Object[] { nombre, aviso.telefono, aviso.mensaje });
 		    // Almacenamos el idAviso en el mapa con la fila
 		    // correspondiente
 		    mapIdAviso.put(model.getRowCount() - 1, aviso.idAviso);
