@@ -29,7 +29,8 @@ CREATE TABLE Solicitantes (
     apellido TEXT NOT NULL,
     esUniversitario INTEGER CHECK (esUniversitario IN (0,1)) NOT NULL DEFAULT 1,
     tieneTarjeta INTEGER CHECK (tieneTarjeta IN (0,1)) NOT NULL DEFAULT 0,
-    estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo'
+    estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo',
+     telefono text
 );
 
 CREATE TABLE Monitores (
@@ -165,7 +166,7 @@ CREATE TABLE Avisos (
     idActividad INTEGER NOT NULL,
     fechaAviso DATETIME NOT NULL DEFAULT (datetime('now')),
      tipoAviso TEXT CHECK (tipoAviso IN 
-        ('CAMBIO_GLOBAL', 'CANCELACION_DIA', 'OTRO')
+        ('CAMBIO_GLOBAL', 'CANCELACION_DIA', 'CANCELACION_ACTIVIDAD','OTRO')
     ) NOT NULL,
     fechaAfectada DATE,   
     mensaje TEXT NOT NULL,
