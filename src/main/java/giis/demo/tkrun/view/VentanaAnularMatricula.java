@@ -19,6 +19,7 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.MatriculaDto;
+import giis.demo.tkrun.service.CorreoService;
 import giis.demo.tkrun.service.MatriculaDao;
 
 public class VentanaAnularMatricula extends JFrame {
@@ -29,6 +30,7 @@ public class VentanaAnularMatricula extends JFrame {
 
 	// DAOs
 	private final MatriculaDao mDao = new MatriculaDao();
+	private CorreoService cs = new CorreoService();
 
 	// UI
 	private JPanel contentPane;
@@ -158,7 +160,8 @@ public class VentanaAnularMatricula extends JFrame {
 		}
 
 		int idMatricula = sel.getIdMatricula();
-
+		boolean isMotivo = getChckbxCausaJustificada().isSelected();
+		cs.mandaCorreoCancelacionMatricula(idMatricula, isMotivo);
 		MatriculaDto m = cargarMatriculaSegura(idMatricula);
 		if (m == null) {
 			return; // ya mostró mensaje

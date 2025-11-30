@@ -163,32 +163,30 @@ public class ActividadDao {
 			String duracion = rs.getString("duracion");
 			String dias = rs.getString("dias");
 			String responsable = rs.getString("responsable");
-			
-			String horaIniStr = rs.getString("horaIni");
-	        String horaFinStr = rs.getString("horaFin");
-	        
-	        Time horaIni = null;
-	        Time horaFin = null;
-			
-	        if (horaIniStr != null && !horaIniStr.isBlank()) {
-	            if (horaIniStr.length() == 5) { // formato HH:mm
-	            	horaIniStr += ":00";
-	            	horaIni = Time.valueOf(horaIniStr);
-	            }
-	            else {
-	            	horaIni = new Time(Long.parseLong(horaIniStr));
-	            }
-	        }
 
-	        if (horaFinStr != null && !horaFinStr.isBlank()) {
-	            if (horaFinStr.length() == 5) { // formato HH:mm
-	            	horaFinStr += ":00";
-	            	horaFin = Time.valueOf(horaFinStr);
-	            }
-	            else {
-	            	horaFin = new Time(Long.parseLong(horaFinStr));
-	            }
-	        }
+			String horaIniStr = rs.getString("horaIni");
+			String horaFinStr = rs.getString("horaFin");
+
+			Time horaIni = null;
+			Time horaFin = null;
+
+			if (horaIniStr != null && !horaIniStr.isBlank()) {
+				if (horaIniStr.length() == 5) { // formato HH:mm
+					horaIniStr += ":00";
+					horaIni = Time.valueOf(horaIniStr);
+				} else {
+					horaIni = new Time(Long.parseLong(horaIniStr));
+				}
+			}
+
+			if (horaFinStr != null && !horaFinStr.isBlank()) {
+				if (horaFinStr.length() == 5) { // formato HH:mm
+					horaFinStr += ":00";
+					horaFin = Time.valueOf(horaFinStr);
+				} else {
+					horaFin = new Time(Long.parseLong(horaFinStr));
+				}
+			}
 
 			boolean anulada = rs.getInt("anulada") == 1;
 			String estado = rs.getString("estado");
@@ -389,32 +387,30 @@ public class ActividadDao {
 				a.setDias(rs.getString("dias"));
 				String horaIniStr = rs.getString("horaIni");
 				String horaFinStr = rs.getString("horaFin");
-		        
-		        Time horaIni = null;
-		        Time horaFin = null;
-				
-		        if (horaIniStr != null && !horaIniStr.isBlank()) {
-		            if (horaIniStr.length() == 5) { // formato HH:mm
-		            	horaIniStr += ":00";
-		            	horaIni = Time.valueOf(horaIniStr);
-		            }
-		            else {
-		            	horaIni = new Time(Long.parseLong(horaIniStr));
-		            }
-		            a.setHoraIni(horaIni);
-		        }
 
-		        if (horaFinStr != null && !horaFinStr.isBlank()) {
-		            if (horaFinStr.length() == 5) { // formato HH:mm
-		            	horaFinStr += ":00";
-		            	horaFin = Time.valueOf(horaFinStr);
-		            }
-		            else {
-		            	horaFin = new Time(Long.parseLong(horaFinStr));
-		            }
-		            a.setHoraFin(horaFin);
-		        }  
-		        
+				Time horaIni = null;
+				Time horaFin = null;
+
+				if (horaIniStr != null && !horaIniStr.isBlank()) {
+					if (horaIniStr.length() == 5) { // formato HH:mm
+						horaIniStr += ":00";
+						horaIni = Time.valueOf(horaIniStr);
+					} else {
+						horaIni = new Time(Long.parseLong(horaIniStr));
+					}
+					a.setHoraIni(horaIni);
+				}
+
+				if (horaFinStr != null && !horaFinStr.isBlank()) {
+					if (horaFinStr.length() == 5) { // formato HH:mm
+						horaFinStr += ":00";
+						horaFin = Time.valueOf(horaFinStr);
+					} else {
+						horaFin = new Time(Long.parseLong(horaFinStr));
+					}
+					a.setHoraFin(horaFin);
+				}
+
 				actividades.add(a);
 			}
 
@@ -442,29 +438,27 @@ public class ActividadDao {
 					String horaFinStr = rs.getString("horaFin");
 
 					Time horaIni = null;
-			        Time horaFin = null;
-					
-			        if (horaIniStr != null && !horaIniStr.isBlank()) {
-			            if (horaIniStr.length() == 5) { // formato HH:mm
-			            	horaIniStr += ":00";
-			            	horaIni = Time.valueOf(horaIniStr);
-			            }
-			            else {
-			            	horaIni = new Time(Long.parseLong(horaIniStr));
-			            }
-			            a.setHoraIni(horaIni);
-			        }
+					Time horaFin = null;
 
-			        if (horaFinStr != null && !horaFinStr.isBlank()) {
-			            if (horaFinStr.length() == 5) { // formato HH:mm
-			            	horaFinStr += ":00";
-			            	horaFin = Time.valueOf(horaFinStr);
-			            }
-			            else {
-			            	horaFin = new Time(Long.parseLong(horaFinStr));
-			            }
-			            a.setHoraFin(horaFin);
-			        }  
+					if (horaIniStr != null && !horaIniStr.isBlank()) {
+						if (horaIniStr.length() == 5) { // formato HH:mm
+							horaIniStr += ":00";
+							horaIni = Time.valueOf(horaIniStr);
+						} else {
+							horaIni = new Time(Long.parseLong(horaIniStr));
+						}
+						a.setHoraIni(horaIni);
+					}
+
+					if (horaFinStr != null && !horaFinStr.isBlank()) {
+						if (horaFinStr.length() == 5) { // formato HH:mm
+							horaFinStr += ":00";
+							horaFin = Time.valueOf(horaFinStr);
+						} else {
+							horaFin = new Time(Long.parseLong(horaFinStr));
+						}
+						a.setHoraFin(horaFin);
+					}
 					return a;
 				}
 			}
@@ -528,15 +522,14 @@ public class ActividadDao {
 		}
 		return out;
 	}
-	
+
 	public int getIdPorNombre(String nombreActividad) {
 		String sql = "SELECT idActividad FROM Actividades WHERE nombre = ?";
-		
-		try (Connection c = db.getConnection(); 
-				PreparedStatement ps = c.prepareStatement(sql)) {
+
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
 			ps.setString(1, nombreActividad);
-			try(ResultSet rs = ps.executeQuery()){
-				if(rs.next()) {
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next()) {
 					return rs.getInt("idActividad");
 				}
 			}
@@ -545,14 +538,13 @@ public class ActividadDao {
 		}
 		return -1;
 	}
-	
+
 	public void crearActividad(ActividadDto aD) {
-		String sql ="INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, " 
+		String sql = "INSERT INTO Actividades (nombre, plazasMin, plazasMax, fechaIni, fechaFin, tipo, dniMonitores, "
 				+ "duracion, dias, responsable, estado, idTrimestre, precio, horaIni, horaFin) "
 				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-		
-		try (Connection c = db.getConnection();
-				PreparedStatement ps = c.prepareStatement(sql)) {
+
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
 			ps.setString(1, aD.getNombre());
 			ps.setInt(2, aD.getPlazasMin());
 			ps.setInt(3, aD.getPlazasMax());
@@ -568,89 +560,89 @@ public class ActividadDao {
 			ps.setBigDecimal(13, aD.getPrecio());
 			ps.setTime(14, aD.getHoraIni());
 			ps.setTime(15, aD.getHoraFin());
-			
+
 			ps.executeUpdate();
 			try (ResultSet rs = ps.getGeneratedKeys()) {
-	            if (rs.next()) {
-	                int idActividad = rs.getInt(1);
-	                aD.setIdActividad(idActividad);
-	            }
-	        }
+				if (rs.next()) {
+					int idActividad = rs.getInt(1);
+					aD.setIdActividad(idActividad);
+				}
+			}
 		} catch (SQLException e) {
 			e.printStackTrace();
 			throw new RuntimeException("Error al insertar actividad " + e.getMessage());
 		}
 	}
-	
+
 	public List<ActividadDto> getActividadesCancelables() {
 		String sql = "SELECT * FROM Actividades WHERE estado='activo' AND anulada=0";
-        List<ActividadDto> actividades = new ArrayList<>();
+		List<ActividadDto> actividades = new ArrayList<>();
 
-        try (Connection cn = db.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+		try (Connection cn = db.getConnection();
+				PreparedStatement ps = cn.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery()) {
 
-            while (rs.next()) {
-                ActividadDto a = new ActividadDto();
-                a.setIdActividad(rs.getInt("idActividad"));
-                a.setNombre(rs.getString("nombre"));
-                a.setPlazasMin(rs.getInt("plazasMin"));
-                a.setPlazasMax(rs.getInt("plazasMax"));
-                a.setFechaIni(parseFecha(rs.getString("fechaIni")));
-                a.setFechaFin(parseFecha(rs.getString("fechaFin")));
-                a.setPrecio(rs.getBigDecimal("precio"));
-                a.setEstado(rs.getString("estado"));
-                a.setAnulada(false);
-                actividades.add(a);
-            }
+			while (rs.next()) {
+				ActividadDto a = new ActividadDto();
+				a.setIdActividad(rs.getInt("idActividad"));
+				a.setNombre(rs.getString("nombre"));
+				a.setPlazasMin(rs.getInt("plazasMin"));
+				a.setPlazasMax(rs.getInt("plazasMax"));
+				a.setFechaIni(parseFecha(rs.getString("fechaIni")));
+				a.setFechaFin(parseFecha(rs.getString("fechaFin")));
+				a.setPrecio(rs.getBigDecimal("precio"));
+				a.setEstado(rs.getString("estado"));
+				a.setAnulada(false);
+				actividades.add(a);
+			}
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return actividades;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return actividades;
 	}
-	
+
 	public void cancelarActividad(int idActividad) {
 		try (Connection c = db.getConnection()) {
 			c.setAutoCommit(false);
-			
+
 			// Anula la actividad
-			try(PreparedStatement ps = c.prepareStatement(
-					"UPDATE Actividades SET anulada=1, estado='borrado' WHERE idActividad=?")){
+			try (PreparedStatement ps = c
+					.prepareStatement("UPDATE Actividades SET anulada=1, estado='borrado' WHERE idActividad=?")) {
 				ps.setInt(1, idActividad);
 				ps.executeUpdate();
 			}
-			
+
 			// Anula las matriculas
-			try(PreparedStatement ps = c.prepareStatement(
-					"UPDATE Matriculas SET estado='borrado', estadoActSolicitante='anulada' WHERE idActividad=?")){
+			try (PreparedStatement ps = c.prepareStatement(
+					"UPDATE Matriculas SET estado='borrado', estadoActSolicitante='anulada' WHERE idActividad=?")) {
 				ps.setInt(1, idActividad);
 				ps.executeUpdate();
 			}
-			
+
 			// Libera la Instalacion
-			try (PreparedStatement ps = c.prepareStatement(
-                    "UPDATE Instalaciones SET estado='sin reservar' WHERE idActividad=?")) {
-                ps.setInt(1, idActividad);
-                ps.executeUpdate();
-            }
-			
+			try (PreparedStatement ps = c
+					.prepareStatement("UPDATE Instalaciones SET estado='sin reservar' WHERE idActividad=?")) {
+				ps.setInt(1, idActividad);
+				ps.executeUpdate();
+			}
+
 			// Libera la sala
-			try (PreparedStatement ps = c.prepareStatement(
-                    "UPDATE Salas SET estado='sin reservar' WHERE idActividad=?")) {
-                ps.setInt(1, idActividad);
-                ps.executeUpdate();
-            }
-			
+			try (PreparedStatement ps = c
+					.prepareStatement("UPDATE Salas SET estado='sin reservar' WHERE idActividad=?")) {
+				ps.setInt(1, idActividad);
+				ps.executeUpdate();
+			}
+
 			// Anula la reserva de la sala
-			try (PreparedStatement ps = c.prepareStatement(
-                    "UPDATE ReservasSalas SET estado='cancelado' WHERE idActividad=?")) {
-                ps.setInt(1, idActividad);
-                ps.executeUpdate();
-            }
-			
+			try (PreparedStatement ps = c
+					.prepareStatement("UPDATE ReservasSalas SET estado='cancelado' WHERE idActividad=?")) {
+				ps.setInt(1, idActividad);
+				ps.executeUpdate();
+			}
+
 			c.commit();
-			
+
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -658,10 +650,8 @@ public class ActividadDao {
 
 	public List<ActividadDto> getAllActividadesSinMonitor() {
 		List<ActividadDto> actividades = new ArrayList<>();
-		String sql = "SELECT idActividad, nombre, dias, horaIni, horaFin "
-	               + "FROM Actividades "
-	               + "WHERE (dniMonitores = '' OR dniMonitores IS NULL) "
-	               + "AND anulada = 0 AND estado = 'activo'";
+		String sql = "SELECT idActividad, nombre, dias, horaIni, horaFin " + "FROM Actividades "
+				+ "WHERE (dniMonitores = '' OR dniMonitores IS NULL) " + "AND anulada = 0 AND estado = 'activo'";
 
 		try (Connection conn = db.getConnection();
 				PreparedStatement pst = conn.prepareStatement(sql);
@@ -674,32 +664,30 @@ public class ActividadDao {
 				a.setDias(rs.getString("dias"));
 				String horaIniStr = rs.getString("horaIni");
 				String horaFinStr = rs.getString("horaFin");
-		        
-		        Time horaIni = null;
-		        Time horaFin = null;
-				
-		        if (horaIniStr != null && !horaIniStr.isBlank()) {
-		            if (horaIniStr.length() == 5) { // formato HH:mm
-		            	horaIniStr += ":00";
-		            	horaIni = Time.valueOf(horaIniStr);
-		            }
-		            else {
-		            	horaIni = new Time(Long.parseLong(horaIniStr));
-		            }
-		            a.setHoraIni(horaIni);
-		        }
 
-		        if (horaFinStr != null && !horaFinStr.isBlank()) {
-		            if (horaFinStr.length() == 5) { // formato HH:mm
-		            	horaFinStr += ":00";
-		            	horaFin = Time.valueOf(horaFinStr);
-		            }
-		            else {
-		            	horaFin = new Time(Long.parseLong(horaFinStr));
-		            }
-		            a.setHoraFin(horaFin);
-		        }  
-		        
+				Time horaIni = null;
+				Time horaFin = null;
+
+				if (horaIniStr != null && !horaIniStr.isBlank()) {
+					if (horaIniStr.length() == 5) { // formato HH:mm
+						horaIniStr += ":00";
+						horaIni = Time.valueOf(horaIniStr);
+					} else {
+						horaIni = new Time(Long.parseLong(horaIniStr));
+					}
+					a.setHoraIni(horaIni);
+				}
+
+				if (horaFinStr != null && !horaFinStr.isBlank()) {
+					if (horaFinStr.length() == 5) { // formato HH:mm
+						horaFinStr += ":00";
+						horaFin = Time.valueOf(horaFinStr);
+					} else {
+						horaFin = new Time(Long.parseLong(horaFinStr));
+					}
+					a.setHoraFin(horaFin);
+				}
+
 				actividades.add(a);
 			}
 
@@ -708,6 +696,25 @@ public class ActividadDao {
 		}
 
 		return actividades;
+	}
+
+	public ActividadDto findByIdCompleto(int idActividad) {
+		// Quitamos los filtros AND anulada=0 y AND estado='activo'
+		String sql = "SELECT a.idActividad, a.nombre, a.plazasMin, a.plazasMax, "
+				+ "       a.fechaIni, a.fechaFin, a.tipo, a.dniMonitores, a.duracion, a.dias, "
+				+ "       a.responsable, a.anulada, a.estado, a.idTrimestre, a.precio, a.horaIni, a.horaFin "
+				+ "FROM Actividades a " + "WHERE a.idActividad = ?";
+
+		try (Connection c = db.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+			ps.setInt(1, idActividad);
+			try (ResultSet rs = ps.executeQuery()) {
+				if (rs.next())
+					return mapActividad(rs);
+				return null;
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error buscando actividad (completa) " + idActividad, e);
+		}
 	}
 
 }

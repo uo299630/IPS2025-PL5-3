@@ -17,6 +17,7 @@ DROP TABLE IF EXISTS Salas;
 DROP TABLE IF EXISTS ReservasSalas;
 DROP TABLE IF EXISTS Tarjetas;
 DROP TABLE IF EXISTS Avisos;
+DROP TABLE IF EXISTS Correos;
 
 CREATE TABLE Administradores (
     dniAdministradores TEXT PRIMARY KEY,
@@ -172,5 +173,16 @@ CREATE TABLE Avisos (
     notificado BOOLEAN NOT NULL DEFAULT 0,
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes),
     FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
+);
+
+CREATE TABLE Correos (
+    idCorreo INTEGER PRIMARY KEY AUTOINCREMENT,
+    dniSolicitante TEXT NOT NULL,
+    asunto TEXT NOT NULL,
+    mensaje TEXT NOT NULL,
+    fechaEnvio DATETIME NOT NULL DEFAULT (datetime('now')),
+    leido INTEGER CHECK (leido IN (0,1)) NOT NULL DEFAULT 0,
+    estado TEXT CHECK (estado IN ('enviado','borrado')) NOT NULL DEFAULT 'enviado',
+    FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes)
 );
 
