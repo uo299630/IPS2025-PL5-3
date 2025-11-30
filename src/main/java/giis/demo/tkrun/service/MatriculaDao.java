@@ -225,6 +225,26 @@ public class MatriculaDao {
 	}
     }
 
+    public String obtenerActividadPorMatricula(int idMatricula) {
+	String sql = "SELECT a.nombre FROM Actividades a "
+	    + "JOIN Matriculas m ON a.idActividad = m.idActividad "
+	    + "WHERE m.idMatricula = ?";
+	try (Connection cn = db.getConnection();
+	    PreparedStatement ps = cn.prepareStatement(sql)) {
+	    ps.setInt(1, idMatricula);
+	    try (ResultSet rs = ps.executeQuery()) {
+		if (rs.next()) {
+		    return rs.getString("nombre"); // Retorna el nombre de la
+						   // actividad
+		}
+	    }
+	} catch (SQLException e) {
+	    throw new RuntimeException(
+		"Error obteniendo actividad de matrícula", e);
+	}
+	return null;
+    }
+
     // Precio de una matrícula concreta (para devolver o reciclar)
     public BigDecimal obtenerPrecioMatricula(int idMatricula) {
 	final String sql = "SELECT precio FROM Matriculas WHERE idMatricula=?";

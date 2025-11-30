@@ -1,11 +1,4 @@
 
--- Datos para carga inicial de la base de datos
-
--- Para giis.demo.tkrun:
--- =============================
--- RESET Y DATOS DE PRUEBA
--- =============================
-
 DELETE FROM Administradores;
 INSERT INTO Administradores (dniAdministradores, estado) VALUES
 ('11111111A', 'activo'),
@@ -113,17 +106,17 @@ INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto,
 -- SOLICITANTES
 -- =============================
 DELETE FROM Solicitantes;
-INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estado) VALUES
-('33333333C', 'Laura', 'Gómez', 1, 'activo'),
-('44444444D', 'Carlos', 'Pérez', 0, 'activo'),
-('55555555E', 'María', 'López', 1, 'activo'),
-('66666666F', 'Javier', 'Martínez', 0, 'activo'),
-('77777777I', 'Sofía', 'Hernández', 1, 'activo'),
-('88888888J', 'Diego', 'Ruiz', 0, 'activo'),
-('99999999K', 'Carmen', 'Torres', 1, 'activo'),
-('10101010L', 'Pablo', 'Castro', 0, 'activo'),
-('11111112M', 'Elena', 'Navarro', 1, 'activo'),
-('12121212N', 'Andrés', 'Domínguez', 0, 'activo');
+INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, esUniversitario, tieneTarjeta, estado, telefono) VALUES
+('33333333C', 'Laura', 'Gómez', 1, 1, 'activo', '600123456'),
+('44444444D', 'Carlos', 'Pérez', 1, 0, 'activo', '600234567'),
+('55555555E', 'María', 'López', 1, 1, 'activo', '600345678'),
+('66666666F', 'Javier', 'Martínez', 1, 0, 'activo', '600456789'),
+('77777777I', 'Sofía', 'Hernández', 1, 1, 'activo', '600567890'),
+('88888888J', 'Diego', 'Ruiz', 1, 0, 'activo', '(sin teléfono)'),
+('99999999K', 'Carmen', 'Torres', 1, 1, 'activo', '600678901'),
+('10101010L', 'Pablo', 'Castro', 1, 0, 'activo', '(sin teléfono)'),
+('11111112M', 'Elena', 'Navarro', 1, 1, 'activo', '600789012'),
+('12121212N', 'Andrés', 'Domínguez', 1, 0, 'activo', '(sin teléfono)');
 
 
 INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estado, esUniversitario) VALUES
@@ -155,13 +148,13 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('88888888J', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
 ('10101010L', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
 
--- Actividad 4: Baloncesto
+-- Actividad 4: Padel
 ('99999999K', 4, 65.00, '2025-04-10', '2025-06-25', 'activo'),
 ('11111112M', 4, 65.00, '2025-04-11', '2025-06-25', 'activo'),
 ('12121212N', 4, 65.00, '2025-04-12', '2025-06-25', 'activo'),
 ('33333333C', 4, 65.00, '2025-04-12', '2025-06-25', 'activo'),
 
--- Tenis
+-- Baloncesto
 ('12121212N', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 ('11111112M', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 
@@ -169,8 +162,8 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('11111112M', 7, 55.00, '2025-04-12', '2025-06-25', 'activo'),
 
 -- Futbol
-('12121212N', 8, 75.00, '2025-11-12', '2025-12-25', 'activo'),
-('99999999K', 8, 75.00, '2025-10-12', '2025-12-25', 'activo');
+('12121212N', 9, 75.00, '2025-11-12', '2025-12-25', 'activo'),
+('99999999K', 9, 75.00, '2025-10-12', '2025-12-25', 'activo');
 
 INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin, estado, estadoActSolicitante) VALUES
 
@@ -195,6 +188,30 @@ INSERT INTO Salas (nombre, idActividad, idInstalaciones, estado) VALUES
 
 DELETE FROM ReservasSalas;
 
+
+-- Caso 1: Reservas vinculadas a actividad 7 (MARTES)
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (2, 7, '2025-11-18', '2025-11-25', '10:00', '12:00', 'reservado', NULL);
+
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (2, 4, '2025-11-25', '2025-11-30', '09:00', '10:30', 'reservado', NULL);
+
+-- Caso 2: Reserva de actividad 7 pero OTRO martes
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (3, 5, '2025-12-02', '2025-12-12', '11:00', '12:00', 'reservado', NULL);
+
+-- Caso 3: Reserva personal (sin actividad)
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (4, NULL, '2025-11-18', '2025-11-25', '17:00', '18:00', 'reservado', '55555555E');
+
+-- Caso 4: Reserva de rango vinculada a actividad 7
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (5, 7, '2025-11-17', '2025-11-22', '10:00', '11:00', 'reservado', NULL);
+
+-- Caso 5: Reserva ya cancelada
+INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
+VALUES (6, 1, '2025-11-18', '2025-11-25', '15:00', '16:00', 'cancelado', NULL);
+
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
 VALUES 
 --Caso prueba una sala reservada en una hora no se podra reservar
@@ -203,10 +220,6 @@ VALUES
 (1, 4, '2025-11-12', '2025-11-12','11:00', '12:00', 'reservado', '11111112M'),
 
 (1, 4, '2025-03-10', '2025-06-10','16:00', '18:00', 'reservado', null);
-
--- Otra reserva el mismo día, diferente horario
-INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado)
-VALUES (1, NULL, '2025-03-12', '2025-06-12', '09:00', '12:00', 'reservado');
 
 DELETE FROM Instalaciones;
 
@@ -242,24 +255,6 @@ VALUES
 
 ('12121212N', '600333000', 2, 'CANCELACION_DIA', '2025-02-17',
  'La clase del día 17/02 ha sido cancelada por mantenimiento.', 0);
-
-
-
--- Actividad 4: Baloncesto (ACTIVA)
--- Avisos pendientes y uno ya notificado
-INSERT INTO Avisos 
-(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje, notificado)
-VALUES
-('99999999K', '600444000', 4, 'CAMBIO_GLOBAL', NULL,
- 'Se ha modificado el monitor de la actividad.', 0),
-
-('11111112M', '600555000', 4, 'CANCELACION_DIA', '2025-05-02',
- 'Entrenamiento del viernes 02/05 cancelado.', 0),
-
-('12121212N', '600666000', 4, 'CAMBIO_GLOBAL', NULL,
- 'Pequeños ajustes en la planificación.', 1);  -- YA NOTIFICADO → NO DEBE APARECER
-
-
 
 -- Actividad 8: Fútbol (ACTIVA)
 -- Un único aviso

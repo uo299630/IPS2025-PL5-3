@@ -50,10 +50,10 @@ public class InstalacionesDao {
 			if (horaFinStr.length() == 5)
 				horaFinStr += ":00";
 
-			LocalDate fechaInicio = LocalDate.parse(fechaInicioStr);
-			LocalDate fechaFin = LocalDate.parse(fechaFinStr);
-			Time horaIni = Time.valueOf(horaIniStr);
-			Time horaFin = Time.valueOf(horaFinStr);
+//			LocalDate fechaInicio = LocalDate.parse(fechaInicioStr);
+//			LocalDate fechaFin = LocalDate.parse(fechaFinStr);
+//			Time horaIni = Time.valueOf(horaIniStr);
+//			Time horaFin = Time.valueOf(horaFinStr);
 
 			PreparedStatement pst = con.prepareStatement(
 					"INSERT INTO reservassalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado) "
@@ -61,10 +61,10 @@ public class InstalacionesDao {
 
 			pst.setInt(1, idSala);
 			pst.setInt(2, idActividad);
-			pst.setDate(3, Date.valueOf(fechaInicio));
-			pst.setDate(4, Date.valueOf(fechaFin));
-			pst.setTime(5, horaIni);
-			pst.setTime(6, horaFin);
+			pst.setString(3, fechaInicioStr);
+			pst.setString(4, fechaFinStr);
+			pst.setString(5, horaIniStr);
+			pst.setString(6, horaFinStr);
 
 			pst.executeUpdate();
 
@@ -135,10 +135,10 @@ public class InstalacionesDao {
 					+ "((fechaIni <= ? AND fechaFin >= ?) " + "AND (horaInicio < ? AND horaFin > ?))");
 
 			pst.setInt(1, idSala);
-			pst.setDate(2, Date.valueOf(fechaFin));
-			pst.setDate(3, Date.valueOf(fechaInicio));
-			pst.setTime(4, horaFin);
-			pst.setTime(5, horaIni);
+			pst.setString(2, fechaFinStr);
+			pst.setString(3, fechaInicioStr);
+			pst.setString(4, horaFinStr);
+			pst.setString(5, horaIniStr);
 
 			ResultSet rs = pst.executeQuery();
 			rs.next();

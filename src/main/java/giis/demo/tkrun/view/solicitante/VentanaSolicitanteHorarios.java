@@ -19,6 +19,7 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 import giis.demo.tkrun.model.SolicitanteDto;
+import giis.demo.tkrun.service.ActividadDao;
 import giis.demo.tkrun.service.MatriculaDao;
 import giis.demo.tkrun.service.SolicitanteService;
 
@@ -42,6 +43,7 @@ public class VentanaSolicitanteHorarios extends JFrame {
 	private JTextField txtId;
 	private JButton btMatricular;
 	private MatriculaDao mD = new MatriculaDao();
+	private ActividadDao aD = new ActividadDao();
 	private SolicitanteDto solicitante;
 	private JLabel lbIDSolicitante;
 	private JLabel lbIDSolicitante2;
@@ -251,7 +253,7 @@ public class VentanaSolicitanteHorarios extends JFrame {
 						opciones[0]);
 
 				if (opcion == 0) {
-					VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante);
+					VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante, aD.obtenerPrecioPorActividad(idActividad));
 					vp.setVisible(true);
 					if (vp.getIsPagado()) {
 						ss.crearMatricula(idActividad);

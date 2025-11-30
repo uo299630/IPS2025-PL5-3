@@ -1,7 +1,6 @@
 package giis.demo.tkrun.view.administrador;
 
 import java.awt.Font;
-import java.awt.event.ActionEvent;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -17,6 +16,7 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.MatriculaDto;
+import giis.demo.tkrun.service.AvisoDao;
 import giis.demo.tkrun.service.CorreoService;
 import giis.demo.tkrun.service.MatriculaDao;
 import giis.demo.tkrun.service.TarjetaDao;
@@ -27,6 +27,8 @@ public class VentanaAnularMatricula extends JFrame {
 
 	// DAOs
 	private final MatriculaDao mDao = new MatriculaDao();
+	private final TarjetaDao tDao = new TarjetaDao();
+	private final AvisoDao avisoDao = new AvisoDao(); // DAO para avisos
 	private CorreoService cs = new CorreoService();
 
 	// UI
@@ -39,7 +41,6 @@ public class VentanaAnularMatricula extends JFrame {
 	private JTextField txtMotivo;
 	private JButton btnAnularMatricula;
 	private JButton btnVolver;
-	TarjetaDao tDao = new TarjetaDao();
 
 	public VentanaAnularMatricula() {
 		setTitle("Anular matrícula");
@@ -63,6 +64,7 @@ public class VentanaAnularMatricula extends JFrame {
 	}
 
 	// ---------- Componentes ----------
+
 	private JLabel getLblMatricula() {
 		if (lblMatricula == null) {
 			lblMatricula = new JLabel("Seleccione la matrícula a anular:");
@@ -119,7 +121,7 @@ public class VentanaAnularMatricula extends JFrame {
 			btnAnularMatricula = new JButton("Anular matrícula");
 			btnAnularMatricula.setFont(new Font("Tahoma", Font.PLAIN, 14));
 			btnAnularMatricula.setBounds(20, 250, 180, 40);
-			btnAnularMatricula.addActionListener((ActionEvent e) -> anularYReasignar());
+			btnAnularMatricula.addActionListener(e -> anularMatricula());
 		}
 		return btnAnularMatricula;
 	}
@@ -135,6 +137,7 @@ public class VentanaAnularMatricula extends JFrame {
 	}
 
 	// ---------- Lógica ----------
+
 	private void cargarMatriculasActivasEnLista() {
 		try {
 			List<MatriculaDto> lista = mDao.listarActivas();
@@ -150,115 +153,73 @@ public class VentanaAnularMatricula extends JFrame {
 		}
 	}
 
-	private void anularYReasignar() {
+	private void anularMatricula() {
 		MatriculaDto sel = getListMatriculas().getSelectedValue();
-		if (!validarSeleccion(sel)) {
+		if (sel == null) {
+			JOptionPane.showMessageDialog(this, "Seleccione una matrícula.", "Aviso", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 
-		// Confirmación antes de anular
 		int confirm = JOptionPane.showConfirmDialog(this, "¿Está seguro de que desea anular esta matrícula?",
 				"Confirmar anulación", JOptionPane.YES_NO_OPTION);
-
 		if (confirm != JOptionPane.YES_OPTION) {
 			return;
 		}
+		boolean isJustificada = chckbxCausaJustificada.isSelected();
+		cs.mandaCorreoCancelacionMatricula(sel.getIdMatricula(), isJustificada);
 
-		int idMatricula = sel.getIdMatricula();
-		boolean isMotivo = getChckbxCausaJustificada().isSelected();
-		cs.mandaCorreoCancelacionMatricula(idMatricula, isMotivo);
-		MatriculaDto m = cargarMatriculaSegura(idMatricula);
-		if (m == null) {
+		// Obtener el nombre de la actividad asociada a la matrícula
+		String actividadNombre = mDao.obtenerActividadPorMatricula(sel.getIdMatricula());
+
+		// El motivo de la anulación incluirá el nombre de la actividad
+		String motivo = txtMotivo.getText().isBlank() ? "Anulación de matrícula para la actividad: " + actividadNombre
+				: "Anulación de matrícula para la actividad: " + actividadNombre + ". Motivo adicional: "
+						+ txtMotivo.getText();
+
+		try {
+			mDao.darDeBaja(sel.getIdMatricula());
+			mDao.registrarMotivoAnulacion(sel.getIdMatricula(), motivo);
+		} catch (Exception ex) {
+			JOptionPane.showMessageDialog(this, "Error al anular la matrícula:\n" + ex.getMessage(), "Error",
+					JOptionPane.ERROR_MESSAGE);
 			return;
 		}
 
-		if (!darDeBajaSegura(idMatricula)) {
-			return;
-		}
+		// Crear un nuevo aviso de cancelación de actividad
+		avisoDao.crearAvisoCancelacionActividad(sel.getIdMatricula(), motivo);
 
-		// Registrar motivo (nuevo)
-		String motivo = getTxtMotivo().getText();
-		if (motivo == null || motivo.isBlank()) {
-			motivo = "Sin motivo especificado";
-		}
+		procesarDevolucion(sel, motivo);
 
-		mDao.registrarMotivoAnulacion(idMatricula, motivo);
-
-		procesarDevolucionSiJustificada(m, idMatricula, motivo);
 		cargarMatriculasActivasEnLista();
 
-		JOptionPane.showMessageDialog(this, "La matrícula de " + m.getDniSolicitante() + " fue anulada correctamente.",
-				"Anulación exitosa", JOptionPane.INFORMATION_MESSAGE);
+		JOptionPane.showMessageDialog(this, "La matrícula de " + sel.getDniSolicitante()
+				+ " fue anulada correctamente. Actividad: " + actividadNombre, "Anulación exitosa",
+				JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	private boolean validarSeleccion(MatriculaDto sel) {
-		if (sel == null) {
-			JOptionPane.showMessageDialog(this, "Seleccione una matrícula.", "Aviso", JOptionPane.WARNING_MESSAGE);
-			return false;
-		}
-		return true;
-	}
-
-	private MatriculaDto cargarMatriculaSegura(int idMatricula) {
-		try {
-			MatriculaDto m = mDao.findById(idMatricula);
-			if (m == null) {
-				JOptionPane.showMessageDialog(this, "La matrícula " + idMatricula + " ya no existe.", "Aviso",
-						JOptionPane.WARNING_MESSAGE);
-			}
-			return m;
-		} catch (RuntimeException ex) {
-			JOptionPane.showMessageDialog(this, "Error leyendo matrícula id=" + idMatricula + ": " + ex.getMessage(),
-					"Error", JOptionPane.ERROR_MESSAGE);
-			return null;
-		}
-	}
-
-	private boolean darDeBajaSegura(int idMatricula) {
-		try {
-			mDao.darDeBaja(idMatricula);
-			return true;
-		} catch (RuntimeException ex) {
-			JOptionPane.showMessageDialog(this,
-					"Error al dar de baja la matrícula " + idMatricula + ":\n" + ex.getMessage(), "Error",
-					JOptionPane.ERROR_MESSAGE);
-			return false;
-		}
-	}
-
-	private void procesarDevolucionSiJustificada(MatriculaDto m, int idMatricula, String motivo) {
-		if (!getChckbxCausaJustificada().isSelected()) {
+	private void procesarDevolucion(MatriculaDto m, String motivo) {
+		if (!chckbxCausaJustificada.isSelected()) {
 			return;
 		}
 
 		BigDecimal importe = m.getPrecio();
 		if (importe == null) {
-			try {
-				importe = mDao.obtenerPrecioMatricula(idMatricula);
-			} catch (RuntimeException ignore) {
-			}
-		}
-		if (importe == null) {
 			importe = BigDecimal.ZERO;
 		}
 
-		// Buscar la tarjeta del solicitante
 		String tarjeta = tDao.obtenerTarjetaPorSolicitante(m.getDniSolicitante());
 
 		if (tarjeta != null) {
-			// Simulación de la devolución
 			tDao.simularDevolucion(tarjeta, importe.doubleValue());
 
 			JOptionPane.showMessageDialog(this,
-					"Devolución procesada con éxito.\nImporte: " + importe + " €\n" + "Motivo: " + motivo + "\n"
-							+ "Tarjeta terminada en ****" + tarjeta.substring(tarjeta.length() - 4),
+					"Devolución procesada con éxito.\nImporte: " + importe + " €\nMotivo: " + motivo
+							+ "\nTarjeta terminada en ****" + tarjeta.substring(tarjeta.length() - 4),
 					"Devolución realizada", JOptionPane.INFORMATION_MESSAGE);
 		} else {
-			JOptionPane
-					.showMessageDialog(this,
-							"No se encontró una tarjeta registrada para el solicitante " + m.getDniSolicitante()
-									+ ".\nDebe realizar la devolución manualmente.",
-							"Aviso", JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(this,
+					"El solicitante no tiene tarjeta registrada.\nDebe realizar la devolución manualmente.", "Aviso",
+					JOptionPane.WARNING_MESSAGE);
 		}
 	}
 }

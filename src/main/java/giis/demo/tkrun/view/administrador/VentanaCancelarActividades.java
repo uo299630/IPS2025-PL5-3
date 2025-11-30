@@ -21,6 +21,7 @@ import javax.swing.border.EmptyBorder;
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.MatriculaDto;
 import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.AvisoDao;
 import giis.demo.tkrun.service.CorreoService;
 import giis.demo.tkrun.service.MatriculaDao;
 
@@ -35,6 +36,7 @@ public class VentanaCancelarActividades extends JFrame {
 	private List<ActividadDto> actividades;
 	private ActividadDao aDao = new ActividadDao();
 	private MatriculaDao mDao = new MatriculaDao();
+	private AvisoDao avisoDao = new AvisoDao();
 	private CorreoService cs = new CorreoService();
 
 	/**
@@ -53,12 +55,12 @@ public class VentanaCancelarActividades extends JFrame {
 		contentPane.add(getLbTitulo(), BorderLayout.NORTH);
 		contentPane.add(getSPActividades(), BorderLayout.CENTER);
 
-		cargarActividades();
+		cargarActividades(); // Método que carga las actividades
 	}
 
 	private JLabel getLbTitulo() {
 		if (lbTitulo == null) {
-			lbTitulo = new JLabel("Actividades con posibilidad de cancelacion");
+			lbTitulo = new JLabel("Actividades con posibilidad de cancelación");
 			lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 			lbTitulo.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		}
@@ -94,7 +96,9 @@ public class VentanaCancelarActividades extends JFrame {
 		return listaActividades;
 	}
 
-	private void cargarActividades() {
+	// Este método es utilizado para cargar las actividades cancelables en la
+	// lista
+	public void cargarActividades() {
 		model.clear();
 		actividades = aDao.getActividadesCancelables();
 		for (ActividadDto a : actividades) {
@@ -126,10 +130,17 @@ public class VentanaCancelarActividades extends JFrame {
 			cs.mandaCorreoCancelacionActividad(a.getIdActividad());
 			aDao.cancelarActividad(a.getIdActividad());
 
+			// Nuevo, para gestionar avisos
+			for (MatriculaDto matricula : matriculados) {
+				// Crear el aviso para el matriculado
+				String mensaje = "La actividad '" + a.getNombre() + "' ha sido cancelada. Importe devuelto";
+				avisoDao.crearAvisoCancelacionActividad(matricula.getIdMatricula(), mensaje); // Llamada al método
+				// de AvisoDao
+			}
+
 			JOptionPane.showMessageDialog(this,
 					"La actividad '" + a.getNombre() + "' ha sido cancelada.\n"
-							+ "Se han devuelto los importes a los matriculados.\n "
-							+ "Se ha notificado por correo a los solicitantes",
+							+ "Se han devuelto los importes a los matriculados.",
 					"Actividad cancelada", JOptionPane.INFORMATION_MESSAGE);
 			cargarActividades();
 		}

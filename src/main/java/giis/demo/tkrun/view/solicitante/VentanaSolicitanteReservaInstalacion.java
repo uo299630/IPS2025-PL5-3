@@ -3,6 +3,7 @@ package giis.demo.tkrun.view.solicitante;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.math.BigDecimal;
 import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
@@ -224,7 +225,8 @@ public class VentanaSolicitanteReservaInstalacion extends JFrame {
 					opciones[0]);
 
 			if (opcion == 0) {
-				VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante);
+				
+				VentanaPagoMatricula vp = new VentanaPagoMatricula(solicitante, new BigDecimal(getTxtPrecio().getText()));
 				vp.setVisible(true);
 				if (vp.getIsPagado()) {
 					ss.crearReserva(solicitante.getDniSolicitantes(), instalacion, fecha, hora);

@@ -22,12 +22,33 @@ import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.AvisoDto;
 import giis.demo.tkrun.model.SolicitanteDto;
 import giis.demo.tkrun.service.AvisoDao;
-import giis.demo.tkrun.service.CorreoService;
+import giis.demo.tkrun.service.CorreoService; // <--- Importante (Tu rama)
 import giis.demo.tkrun.service.SolicitanteDao;
 
 public class VentanaNotificacionActividades extends JFrame {
 
-	/** * Launch the application. */
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+
+	private JComboBox<String> comboActividades;
+
+	private JTable tablaSolicitantes;
+	private DefaultTableModel modeloTabla;
+
+	private JCheckBox chkSoloNoAvisados;
+
+	private JButton btnAvisarSeleccion;
+	private JButton btnVolver;
+	private JButton btMandarCorreo; // <--- Tu botón
+
+	// DAOs
+	private AvisoDao avisoDao = new AvisoDao();
+	private SolicitanteDao solicitanteDao = new SolicitanteDao();
+	private CorreoService cs = new CorreoService(); // <--- Tu servicio
+
+	/**
+	 * Launch the application.
+	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			@Override
@@ -41,24 +62,6 @@ public class VentanaNotificacionActividades extends JFrame {
 			}
 		});
 	}
-
-	private static final long serialVersionUID = 1L;
-	private JPanel contentPane;
-
-	private JComboBox<String> comboActividades;
-
-	private JTable tablaSolicitantes;
-	private DefaultTableModel modeloTabla;
-
-	private JCheckBox chkSoloNoAvisados;
-	private JButton btnAvisarSeleccion;
-	private JButton btnVolver;
-
-	// DAOs
-	private AvisoDao avisoDao = new AvisoDao();
-	private SolicitanteDao solicitanteDao = new SolicitanteDao();
-	private CorreoService cs = new CorreoService();
-	private JButton btMandarCorreo;
 
 	public VentanaNotificacionActividades() {
 
@@ -89,7 +92,14 @@ public class VentanaNotificacionActividades extends JFrame {
 		contentPane.add(lblSolicitantes);
 
 		modeloTabla = new DefaultTableModel(new Object[][] {},
-				new String[] { "Nombre", "Teléfono", "Estado", "idAviso" });
+				new String[] { "Nombre", "Teléfono", "Estado", "idAviso" }) {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false;
+			}
+		};
 
 		tablaSolicitantes = new JTable(modeloTabla);
 		tablaSolicitantes.setRowHeight(22);
@@ -111,10 +121,12 @@ public class VentanaNotificacionActividades extends JFrame {
 		btnAvisarSeleccion.setBounds(20, 600, 160, 40);
 		contentPane.add(btnAvisarSeleccion);
 
+		// Añadimos tu botón de correo
+		contentPane.add(getBtMandarCorreo());
+
 		btnVolver = new JButton("Volver");
 		btnVolver.setBounds(470, 600, 130, 40);
 		contentPane.add(btnVolver);
-		contentPane.add(getBtMandarCorreo());
 
 		// Inicio funcionalidad
 		cargarActividadesConAvisos();
@@ -122,17 +134,16 @@ public class VentanaNotificacionActividades extends JFrame {
 	}
 
 	// CARGAR ACTIVIDADES CON AVISOS PENDIENTES
-
 	private void cargarActividadesConAvisos() {
 
 		comboActividades.removeAllItems();
-
 		List<ActividadDto> actividades = avisoDao.getActividadesConAvisoPendiente();
 
 		for (ActividadDto a : actividades) {
 			comboActividades.addItem(a.getIdActividad() + " - " + a.getNombre());
 		}
 
+		// Lógica inteligente de tu rama HEAD: Si hay items, selecciona el primero
 		if (comboActividades.getItemCount() > 0) {
 			comboActividades.setSelectedIndex(0);
 			cargarSolicitantes();
@@ -152,40 +163,33 @@ public class VentanaNotificacionActividades extends JFrame {
 		}
 
 		int idActividad = obtenerIdActividad();
-
 		List<AvisoDto> avisos = avisoDao.getPendientesByActividad(idActividad);
 
 		for (AvisoDto av : avisos) {
-
 			// SI EL CHECKBOX ESTÁ ACTIVO → SOLO MOSTRAR NO NOTIFICADOS
 			if (chkSoloNoAvisados.isSelected() && av.notificado) {
 				continue;
 			}
 
 			SolicitanteDto s = solicitanteDao.findByDni(av.dniSolicitante);
-
 			if (s != null) {
 				modeloTabla.addRow(new Object[] { s.getNombre() + " " + s.getApellido(), av.telefono,
 						av.notificado ? "Notificado" : "Pendiente", av.idAviso });
 			}
 		}
-
 		actualizarEstadoBotones();
 	}
 
 	private void listeners() {
-
 		comboActividades.addActionListener(e -> cargarSolicitantes());
-
 		chkSoloNoAvisados.addActionListener(e -> cargarSolicitantes());
-
-		btnAvisarSeleccion.addActionListener(e -> avisarSeleccion());
-
+		btnAvisarSeleccion.addActionListener(e -> avisarSeleccion()); // Avisar manual
 		btnVolver.addActionListener(e -> dispose());
 	}
 
-	private void avisarSeleccion() {
+	// --- FUNCIONALIDADES ---
 
+	private void avisarSeleccion() {
 		int fila = tablaSolicitantes.getSelectedRow();
 		if (fila == -1) {
 			JOptionPane.showMessageDialog(this, "Seleccione un solicitante.", "Aviso", JOptionPane.WARNING_MESSAGE);
@@ -199,58 +203,35 @@ public class VentanaNotificacionActividades extends JFrame {
 			return;
 		}
 
-		JOptionPane.showMessageDialog(this, "Avisando a: " + av.telefono + "\n\n" + av.mensaje, "Aviso enviado",
-				JOptionPane.INFORMATION_MESSAGE);
+		JOptionPane.showMessageDialog(this, "Avisando manualmente a: " + av.telefono + "\n\n" + av.mensaje,
+				"Aviso enviado", JOptionPane.INFORMATION_MESSAGE);
 
 		avisoDao.marcarNotificado(idAviso);
 		cargarSolicitantes();
 		cargarActividadesConAvisos();
 	}
 
-	private void avisarTodos() {
-
-		int idActividad = obtenerIdActividad();
-		List<AvisoDto> avisos = avisoDao.getPendientesByActividad(idActividad);
-
-		for (AvisoDto av : avisos) {
-			JOptionPane.showMessageDialog(this, "Avisando a: " + av.telefono + "\n\n" + av.mensaje, "Aviso enviado",
-					JOptionPane.INFORMATION_MESSAGE);
-
-			avisoDao.marcarNotificado(av.idAviso);
-		}
-
-		cargarSolicitantes();
-		cargarActividadesConAvisos();
-	}
-
 	private AvisoDto buscarAvisoPorId(int idAviso) {
-
 		int idActividad = obtenerIdActividad();
 		List<AvisoDto> avisos = avisoDao.getPendientesByActividad(idActividad);
-
 		for (AvisoDto av : avisos) {
 			if (av.idAviso == idAviso) {
 				return av;
 			}
 		}
-
 		return null;
 	}
 
-	// OBTENER ID DE ACTIVIDAD SELECCIONADA
-
 	private int obtenerIdActividad() {
-
 		String seleccion = comboActividades.getSelectedItem().toString();
 		return Integer.parseInt(seleccion.split(" - ")[0]);
 	}
 
-	// HABILITAR / DESHABILITAR BOTONES
-
 	private void actualizarEstadoBotones() {
-
 		boolean hayFilas = tablaSolicitantes.getRowCount() > 0;
 		btnAvisarSeleccion.setEnabled(hayFilas);
+		if (btMandarCorreo != null)
+			btMandarCorreo.setEnabled(hayFilas);
 	}
 
 	private JButton getBtMandarCorreo() {
@@ -261,8 +242,7 @@ public class VentanaNotificacionActividades extends JFrame {
 					mandarCorreoSolicitante();
 				}
 			});
-			btMandarCorreo.setEnabled(true);
-			btMandarCorreo.setBounds(217, 601, 160, 40);
+			btMandarCorreo.setBounds(200, 600, 160, 40); // Posición ajustada
 		}
 		return btMandarCorreo;
 	}
@@ -275,7 +255,7 @@ public class VentanaNotificacionActividades extends JFrame {
 			return;
 		}
 
-		// 2. Obtener el DTO del Aviso (usando el ID oculto en la columna 3)
+		// Obtener el DTO del Aviso
 		int idAviso = (int) modeloTabla.getValueAt(fila, 3);
 		AvisoDto aviso = buscarAvisoPorId(idAviso);
 
@@ -285,38 +265,32 @@ public class VentanaNotificacionActividades extends JFrame {
 			return;
 		}
 
-		// 3. Lógica de decisión según el TIPO DE AVISO
+		// Lógica de decisión según el TIPO DE AVISO
 		try {
-			// Comparamos el String tipoAviso
 			if ("CANCELACION_DIA".equals(aviso.tipoAviso)) {
-				// Caso Cancelación: Pasamos la fecha afectada
-				cs.mandarCorreoCancelacionDia(aviso.dniSolicitante, aviso.idActividad, aviso.fechaAfectada // Es
-																											// LocalDate,
-																											// encaja
-																											// perfecto
-				);
-
+				// Caso Cancelación
+				cs.mandarCorreoCancelacionDia(aviso.dniSolicitante, aviso.idActividad, aviso.fechaAfectada);
 			} else {
-				// Caso CAMBIO_GLOBAL u OTRO: Pasamos el mensaje de texto
+				// Caso Modificación u otro
 				cs.mandarCorreoModificacion(aviso.dniSolicitante, aviso.idActividad, aviso.mensaje);
 			}
 
-			// 4. Actualizar estado en BD y en la Tabla visual
-			avisoDao.marcarNotificado(idAviso); // Marca notificado = 1 en BD
+			// Actualizar estado
+			avisoDao.marcarNotificado(idAviso);
 
 			JOptionPane.showMessageDialog(this, "Correo enviado correctamente.", "Éxito",
 					JOptionPane.INFORMATION_MESSAGE);
 
-			// Recargamos las tablas para que la fila desaparezca (o cambie de estado)
 			cargarSolicitantes();
 			cargarActividadesConAvisos();
 
 		} catch (Exception e) {
-			e.printStackTrace(); // Para ver error en consola
+			e.printStackTrace();
 			JOptionPane.showMessageDialog(this, "Error enviando el correo: " + e.getMessage(), "Error",
 					JOptionPane.ERROR_MESSAGE);
 		}
 
+		// Debug
 		cs.mostrarCorreos();
 	}
 }
