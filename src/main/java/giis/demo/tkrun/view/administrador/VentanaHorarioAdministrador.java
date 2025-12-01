@@ -240,9 +240,8 @@ public class VentanaHorarioAdministrador extends JFrame {
 				return;
 			}
 
-			// 2) No hay conflictos: cancelar solo el día original y crear nueva reserva
-			// puntual
-			dao.cancelarReservaDelDia(reserva.getIdReservaSala(), fechaOriginal,
+			// 2) No hay conflictos: registrar movimiento y crear nueva reserva puntual
+			dao.cancelarReservaDelDiaPorMovimiento(reserva.getIdReservaSala(), fechaOriginal, nuevaFecha,
 					"Dia movido por administrador (moverReserva) del dia:" + fechaOriginal + " al dia:" + nuevaFechaStr);
 
 			// Crear reserva puntual

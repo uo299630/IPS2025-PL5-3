@@ -237,6 +237,69 @@ public class ReservasSalasDao {
 		}
 	}
 
+	public void cancelarReservaDelDiaPorMovimiento(int idReserva, LocalDate fechaOriginal, LocalDate nuevaFecha,
+			String motivoExtra) {
+		String sqlIdAct = "SELECT idActividad, idSolicitante FROM ReservasSalas WHERE idReservaSala = ?";
+		try (Connection conn = db.getConnection()) {
+			int idActividad;
+			String dniSolicitante;
+
+			try (PreparedStatement pst = conn.prepareStatement(sqlIdAct)) {
+				pst.setInt(1, idReserva);
+				ResultSet rs = pst.executeQuery();
+				if (!rs.next())
+					throw new RuntimeException("No existe la reserva con ese ID.");
+				idActividad = rs.getInt("idActividad");
+				dniSolicitante = rs.getString("idSolicitante");
+			}
+
+			String sqlCancel = "INSERT INTO CancelacionesActividad (idActividad, fecha, motivo) VALUES (?, ?, ?)";
+			try (PreparedStatement pst = conn.prepareStatement(sqlCancel)) {
+				pst.setInt(1, idActividad);
+				pst.setString(2, fechaOriginal.toString());
+				pst.setString(3, motivoExtra != null ? motivoExtra : "Dia movido por administrador");
+				pst.executeUpdate();
+			}
+
+			SolicitanteDao solicitanteDao = new SolicitanteDao();
+			List<SolicitanteDto> matriculados = new ArrayList<>();
+
+			if (dniSolicitante != null && !"ADMIN".equals(dniSolicitante)) {
+				SolicitanteDto s = solicitanteDao.findByDni(dniSolicitante);
+				if (s != null)
+					matriculados.add(s);
+			} else {
+				String sqlMat = "SELECT s.* FROM Solicitantes s "
+						+ "JOIN Matriculas m ON m.dniSolicitante = s.dniSolicitantes "
+						+ "WHERE m.idActividad = ? AND m.estado='activo'";
+				try (PreparedStatement pst = conn.prepareStatement(sqlMat)) {
+					pst.setInt(1, idActividad);
+					ResultSet rs = pst.executeQuery();
+					while (rs.next())
+						matriculados.add(solicitanteDao.mapSolicitante(rs));
+				}
+			}
+
+			String mensaje = "Se ha movido la actividad del día " + fechaOriginal + " al día " + nuevaFecha + ".";
+			String sqlAviso = "INSERT INTO Avisos "
+					+ "(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje) "
+					+ "VALUES (?, ?, ?, 'OTRO', ?, ?)";
+			for (SolicitanteDto s : matriculados) {
+				String telefono = s.getTelefono() != null ? s.getTelefono() : "";
+				try (PreparedStatement pst = conn.prepareStatement(sqlAviso)) {
+					pst.setString(1, s.getDniSolicitantes());
+					pst.setString(2, telefono);
+					pst.setInt(3, idActividad);
+					pst.setString(4, nuevaFecha.toString());
+					pst.setString(5, mensaje);
+					pst.executeUpdate();
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al registrar movimiento de día: " + e.getMessage(), e);
+		}
+	}
+
 	public List<ReservasSalasDto> obtenerReservasPorFecha(LocalDate fecha) {
 		List<ReservasSalasDto> lista = new ArrayList<>();
 		String sql = "SELECT r.idReservaSala, r.idSala, s.nombre AS nombreSala, r.idActividad, "

@@ -78,6 +78,8 @@ public class VentanaAdministrador extends JFrame {
 		// Panel de Acciones Administrativas
 		JPanel panelAcciones = createPanel("Acciones Administrativas", new Color(245, 245, 245));
 		panelAcciones.setLayout(new GridLayout(1, 1, 10, 10));
+		addButtonToPanel(panelAcciones, "Horario", new Color(0, 122, 204),
+				e -> new VentanaHorarioAdministrador().setVisible(true));
 		addButtonToPanel(panelAcciones, "Cerrar sesión", new Color(255, 69, 0), e -> dispose());
 
 		// Panel de Contenido (agregar todos los paneles)
