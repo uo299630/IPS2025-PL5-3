@@ -67,7 +67,6 @@ public class VentanaAdministrador extends JFrame {
 		panelMonitores.setLayout(new GridLayout(1, 1, 10, 10));
 		addButtonToPanel(panelMonitores, "Asignar Monitor", new Color(0, 122, 204),
 				e -> new VentanaAsignarMonitor().setVisible(true));
-
 		// Panel de Notificaciones
 		JPanel panelNotificaciones = createPanel("Notificaciones", new Color(245, 245, 245));
 		panelNotificaciones.setLayout(new GridLayout(2, 1, 10, 10));

@@ -32,7 +32,9 @@ CREATE TABLE Solicitantes (
     esUniversitario INTEGER CHECK (esUniversitario IN (0,1)) NOT NULL DEFAULT 1,
     tieneTarjeta INTEGER CHECK (tieneTarjeta IN (0,1)) NOT NULL DEFAULT 0,
     estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo',
-    telefono text
+    telefono text,
+    correo text,
+    contraseña text
 );
 
 CREATE TABLE Monitores (

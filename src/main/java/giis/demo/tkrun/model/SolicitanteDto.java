@@ -9,6 +9,8 @@ public class SolicitanteDto {
 	private boolean esUniversitario;
 	private String estado;
 	private String telefono;
+	private String correo;
+	private String contraseña;
 
 	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado) {
 		super();
@@ -19,7 +21,9 @@ public class SolicitanteDto {
 		this.estado = estado;
 		this.esUniversitario = true;
 	}
-	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado,String telefono) {
+
+	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado,
+			String telefono) {
 		super();
 		this.dniSolicitantes = dniSolicitantes;
 		this.nombre = nombre;
@@ -34,6 +38,13 @@ public class SolicitanteDto {
 			boolean esUniversitario) {
 		this(dniSolicitantes, nombre, apellido, tieneTarjeta, estado);
 		this.esUniversitario = esUniversitario;
+	}
+
+	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado,
+			String correo, String contraseña) {
+		this(dniSolicitantes, nombre, apellido, tieneTarjeta, estado);
+		this.correo = correo;
+		this.contraseña = contraseña;
 	}
 
 	public String getDniSolicitantes() {
@@ -90,5 +101,21 @@ public class SolicitanteDto {
 
 	public String getTelefono() {
 		return telefono;
+	}
+
+	public String getCorreo() {
+		return correo;
+	}
+
+	public void setCorreo(String correo) {
+		this.correo = correo;
+	}
+
+	public String getContrasena() {
+		return contraseña;
+	}
+
+	public void setContrasena(String contrasena) {
+		this.contraseña = contrasena;
 	}
 }

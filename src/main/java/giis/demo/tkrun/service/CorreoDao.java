@@ -57,4 +57,52 @@ public class CorreoDao {
 
 		return lista;
 	}
+
+	public void marcarLeido(int idCorreo) {
+		String sql = "UPDATE Correos SET leido = 1 WHERE idCorreo = ?";
+
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idCorreo);
+			pst.executeUpdate();
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al marcar como leído el correo " + idCorreo + ": " + e.getMessage(), e);
+		}
+	}
+
+	public void eliminarCorreo(int idCorreo) {
+		String sql = "UPDATE Correos SET estado = 'borrado' WHERE idCorreo = ?";
+
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idCorreo);
+			pst.executeUpdate();
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al eliminar el correo " + idCorreo + ": " + e.getMessage(), e);
+		}
+	}
+
+	public CorreoDto getCorreoById(int idCorreo) {
+		String sql = "SELECT idCorreo, dniSolicitante, asunto, mensaje, fechaEnvio, leido, estado "
+				+ "FROM Correos WHERE idCorreo = ? ORDER BY fechaEnvio DESC";
+
+		try (Connection conn = db.getConnection(); PreparedStatement pst = conn.prepareStatement(sql)) {
+			pst.setInt(1, idCorreo);
+			try (ResultSet rs = pst.executeQuery()) {
+
+				if (rs.next()) {
+					boolean isLeido = rs.getInt("leido") == 1;
+					String estadoStr = rs.getString("estado");
+					CorreoEstado estadoEnum = CorreoEstado.valueOf(estadoStr.toUpperCase());
+					CorreoDto correo = new CorreoDto(rs.getInt("idCorreo"), rs.getString("dniSolicitante"),
+							rs.getString("asunto"), rs.getString("mensaje"), rs.getString("fechaEnvio"), isLeido,
+							estadoEnum);
+					return correo;
+
+				}
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al leer los correos: " + e.getMessage(), e);
+		}
+
+		return null;
+	}
 }

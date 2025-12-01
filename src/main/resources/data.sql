@@ -106,24 +106,25 @@ INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto,
 -- SOLICITANTES
 -- =============================
 DELETE FROM Solicitantes;
-INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, esUniversitario, tieneTarjeta, estado, telefono) VALUES
-('33333333C', 'Laura', 'Gómez', 1, 1, 'activo', '600123456'),
-('44444444D', 'Carlos', 'Pérez', 1, 0, 'activo', '600234567'),
-('55555555E', 'María', 'López', 1, 1, 'activo', '600345678'),
-('66666666F', 'Javier', 'Martínez', 1, 0, 'activo', '600456789'),
-('77777777I', 'Sofía', 'Hernández', 1, 1, 'activo', '600567890'),
-('88888888J', 'Diego', 'Ruiz', 1, 0, 'activo', '(sin teléfono)'),
-('99999999K', 'Carmen', 'Torres', 1, 1, 'activo', '600678901'),
-('10101010L', 'Pablo', 'Castro', 1, 0, 'activo', '(sin teléfono)'),
-('11111112M', 'Elena', 'Navarro', 1, 1, 'activo', '600789012'),
-('12121212N', 'Andrés', 'Domínguez', 1, 0, 'activo', '(sin teléfono)');
+INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, esUniversitario, tieneTarjeta, estado, telefono, correo, contraseña) VALUES
+('33333333C', 'Laura', 'Gómez', 1, 1, 'activo', '600123456', '33333333C@gmail.com', '1234'),
+('44444444D', 'Carlos', 'Pérez', 1, 0, 'activo', '600234567', '44444444D@gmail.com', '1234'),
+('55555555E', 'María', 'López', 1, 1, 'activo', '600345678', '55555555E@gmail.com', '1234'),
+('66666666F', 'Javier', 'Martínez', 1, 0, 'activo', '600456789', '66666666F@gmail.com', '1234'),
+('77777777I', 'Sofía', 'Hernández', 1, 1, 'activo', '600567890', '77777777I@gmail.com', '1234'),
+('88888888J', 'Diego', 'Ruiz', 1, 0, 'activo', '(sin teléfono)', '88888888J@gmail.com', '1234'),
+('99999999K', 'Carmen', 'Torres', 1, 1, 'activo', '600678901', '99999999K@gmail.com', '1234'),
+('10101010L', 'Pablo', 'Castro', 1, 0, 'activo', '(sin teléfono)', '10101010L@gmail.com', '1234'),
+('11111112M', 'Elena', 'Navarro', 1, 1, 'activo', '600789012', '11111112M@gmail.com', '1234'),
+('12121212N', 'Andrés', 'Domínguez', 1, 0, 'activo', '(sin teléfono)', '12121212N@gmail.com', '1234');
 
-
-INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estado, esUniversitario) VALUES
---Caso no uni si tarjeta:
-('14141414A', 'Pedro', 'Domínguez', 1, 'activo', 0),
---Caso no uni no tarjeta
-('13131313A', 'Pablo', 'Domínguez', 0, 'activo', 0);
+-- Insertamos los casos especiales (No universitarios)
+-- Añadimos correo y contrasena al final. El teléfono se quedará NULL al no especificarlo.
+INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, tieneTarjeta, estado, esUniversitario, correo, contraseña) VALUES
+-- Caso no uni si tarjeta:
+('14141414A', 'Pedro', 'Domínguez', 1, 'activo', 0, '14141414A@gmail.com', '1234'),
+-- Caso no uni no tarjeta
+('13131313A', 'Pablo', 'Domínguez', 0, 'activo', 0, '13131313A@gmail.com', '1234');
 -- =============================
 -- MATRICULAS
 -- =============================
@@ -241,6 +242,7 @@ INSERT INTO Instalaciones (idActividad, fechaIniReserva, fechaFinReserva, precio
 
 
 DELETE FROM Avisos;
+DELETE FROM Correos;
 
 -- Actividad 2: Caminata por montaña (ACTIVA)
 -- Varios avisos, para varios solicitantes
@@ -288,3 +290,25 @@ VALUES
 
 ('77777777I', ' ', 7, 'CAMBIO_GLOBAL', NULL,
  'Horario ajustado para noviembre.', 0);
+ 
+
+INSERT INTO Correos (dniSolicitante, asunto, mensaje, fechaEnvio, leido, estado) VALUES
+-- 1. Correo antiguo, ya leído (Bienvenida)
+('33333333C', 'Bienvenida al Centro Deportivo', 
+ 'Hola Laura,\nGracias por registrarte en nuestra aplicación. Ya puedes acceder a todas las funcionalidades, reservar pistas y matricularte en actividades.\nAtentamente,\nAdministración.', 
+ '2025-01-10 09:00:00', 1, 'enviado'),
+
+-- 2. Confirmación de matrícula (Leído)
+('33333333C', 'Confirmación Matrícula: Padel', 
+ 'Estimado/a usuario/a,\nSu matrícula en la actividad "Padel" ha sido procesada correctamente.\nEl curso comienza el 05/04/2025.\nUn saludo.', 
+ '2025-04-12 10:30:00', 1, 'enviado'),
+
+-- 3. Aviso reciente (Sin leer)
+('33333333C', 'Cambio de normativa en reservas', 
+ 'Informamos a todos los usuarios que a partir del próximo mes, las reservas de instalaciones deberán abonarse con 24h de antelación.\nDisculpe las molestias.', 
+ '2025-10-01 08:15:00', 0, 'enviado'),
+
+-- 4. Aviso muy reciente (Sin leer) - Aviso de una reserva que hizo
+('33333333C', 'Confirmación de Reserva de Sala', 
+ 'Su reserva para la "Sala Multiusos 1" el día 12/11/2025 ha sido confirmada.\nRecuerde traer su tarjeta de acceso.', 
+ datetime('now', '-2 hours'), 0, 'enviado');

@@ -1,10 +1,12 @@
 package giis.demo.tkrun.service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.CorreoDto;
+import giis.demo.tkrun.model.CorreoDto.CorreoEstado;
 import giis.demo.tkrun.model.MatriculaDto;
 
 public class CorreoService {
@@ -105,6 +107,33 @@ public class CorreoService {
 
 		dao.createCorreo(dni, asunto, mensaje);
 		mostrarCorreos();
+	}
+
+	public CorreoDto getCorreoPorId(int idCorreo) {
+		return dao.getCorreoById(idCorreo);
+	}
+
+	public void marcarCorreoLeido(int idCorreo) {
+		dao.marcarLeido(idCorreo);
+	}
+
+	public void eliminarCorreo(int idCorreo) {
+		dao.eliminarCorreo(idCorreo);
+	}
+
+	public List<CorreoDto> getCorreosPorSolicitante(String dniSolicitantes) {
+		List<CorreoDto> correos = new ArrayList<>();
+		for (CorreoDto cs : dao.getCorreos()) {
+			if (cs.getDniSolicitante().equals(dniSolicitantes) && !cs.getEstado().equals(CorreoEstado.BORRADO)) {
+				correos.add(cs);
+			}
+		}
+		return correos;
+	}
+
+	public boolean checkUserPassword(String correo, String pass, String dni) {
+		SolicitanteDao s = new SolicitanteDao();
+		return s.validarCredencialesCompletas(dni, correo, pass);
 	}
 
 }
