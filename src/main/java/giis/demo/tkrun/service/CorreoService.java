@@ -86,8 +86,6 @@ public class CorreoService {
 			dao.createCorreo(m.getDniSolicitante(), asunto, mensaje);
 		}
 
-		mostrarCorreos();
-
 	}
 
 	public void mandaCorreoCancelacionMatricula(int idMatricula, boolean conDevolucion) {
@@ -106,7 +104,7 @@ public class CorreoService {
 		mensaje += "\nDisculpe las molestias ocasionadas.\n" + "Atentamente,\nAdministración.";
 
 		dao.createCorreo(dni, asunto, mensaje);
-		mostrarCorreos();
+
 	}
 
 	public CorreoDto getCorreoPorId(int idCorreo) {
