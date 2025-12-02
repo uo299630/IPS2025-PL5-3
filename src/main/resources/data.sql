@@ -148,6 +148,7 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('77777777I', 3, 70.00, '2025-04-06', '2025-06-20', 'activo'),
 ('88888888J', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
 ('10101010L', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
+('12121212N', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
 
 -- Actividad 4: Padel
 ('99999999K', 4, 65.00, '2025-04-10', '2025-06-25', 'activo'),
@@ -318,3 +319,40 @@ INSERT INTO Correos (dniSolicitante, asunto, mensaje, fechaEnvio, leido, estado)
  (2, '55555555E', '2025-01-28', 1),
  (4, '12121212N', '2025-04-09', 1),
  (5, '12121212N', '2025-04-11', 1);
+ 
+ -- =============================
+-- ASISTENCIAS AÑADIDAS PARA 12121212N
+-- =============================
+
+-- ===== TRIMESTRE 1 =====
+-- Actividad 2: Caminata por montaña (20/01/2025 – 25/03/2025)
+INSERT INTO Asistencias (idActividad, dniSolicitante, fecha, presente) VALUES
+(2, '12121212N', '2025-01-22', 1),
+(2, '12121212N', '2025-02-05', 1),
+(2, '12121212N', '2025-03-10', 1);
+
+-- ===== TRIMESTRE 2 =====
+-- Actividad 3: Natación (05/04/2025 – 20/06/2025)
+INSERT INTO Asistencias (idActividad, dniSolicitante, fecha, presente) VALUES
+(3, '12121212N', '2025-04-10', 1),
+(3, '12121212N', '2025-05-15', 1),
+(3, '12121212N', '2025-06-12', 1);
+
+-- Actividad 4: Padel (10/04/2025 – 25/06/2025)
+INSERT INTO Asistencias (idActividad, dniSolicitante, fecha, presente) VALUES
+(4, '12121212N', '2025-04-18', 1),
+(4, '12121212N', '2025-05-09', 1),
+(4, '12121212N', '2025-06-20', 1);
+
+-- Actividad 5: Baloncesto (10/04/2025 – 25/06/2025)
+INSERT INTO Asistencias (idActividad, dniSolicitante, fecha, presente) VALUES
+(5, '12121212N', '2025-04-19', 1),
+(5, '12121212N', '2025-05-17', 1),
+(5, '12121212N', '2025-06-21', 1);
+
+-- ===== TRIMESTRE 3 =====
+-- Actividad 9: Fútbol (10/10/2025 – 25/12/2025)
+INSERT INTO Asistencias (idActividad, dniSolicitante, fecha, presente) VALUES
+(9, '12121212N', '2025-10-15', 1),
+(9, '12121212N', '2025-11-12', 1),
+(9, '12121212N', '2025-12-19', 1);
