@@ -4,7 +4,6 @@ package giis.demo.tkrun.view;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.math.BigDecimal;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import javax.swing.JButton;
@@ -25,8 +24,6 @@ import giis.demo.tkrun.service.MatriculaDao;
 public class VentanaAnularMatricula extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-
-	private final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
 	// DAOs
 	private final MatriculaDao mDao = new MatriculaDao();

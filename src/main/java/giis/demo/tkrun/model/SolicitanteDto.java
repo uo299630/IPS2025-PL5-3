@@ -11,6 +11,7 @@ public class SolicitanteDto {
 	private String telefono;
 	private String correo;
 	private String contraseña;
+	private boolean esEntidad;
 
 	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado) {
 		super();
@@ -56,6 +57,22 @@ public class SolicitanteDto {
 		this.estado = estado;
 		this.esUniversitario = true;
 		this.telefono = telefono;
+	}
+	
+	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta,
+			boolean esUniversitario, String estado, String telefono, String correo, String contraseña,
+			boolean esEntidad) {
+		super();
+		this.dniSolicitantes = dniSolicitantes;
+		this.nombre = nombre;
+		this.apellido = apellido;
+		this.tieneTarjeta = tieneTarjeta;
+		this.esUniversitario = esUniversitario;
+		this.estado = estado;
+		this.telefono = telefono;
+		this.correo = correo;
+		this.contraseña = contraseña;
+		this.esEntidad = esEntidad;
 	}
 
 	public String getDniSolicitantes() {
@@ -128,5 +145,13 @@ public class SolicitanteDto {
 
 	public void setContrasena(String contrasena) {
 		this.contraseña = contrasena;
+	}
+
+	public boolean getEsEntidad() {
+		return esEntidad;
+	}
+
+	public void setEsEntidad(boolean esEntidad) {
+		this.esEntidad = esEntidad;
 	}
 }

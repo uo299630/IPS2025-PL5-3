@@ -106,17 +106,18 @@ INSERT INTO ListaEspera (dniSolicitante, idActividad, fechaInicioEspera, puesto,
 -- SOLICITANTES
 -- =============================
 DELETE FROM Solicitantes;
-INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, esUniversitario, tieneTarjeta, estado, telefono, correo, contraseña) VALUES
-('33333333C', 'Laura', 'Gómez', 1, 1, 'activo', '600123456', '33333333C@gmail.com', '1234'),
-('44444444D', 'Carlos', 'Pérez', 1, 0, 'activo', '600234567', '44444444D@gmail.com', '1234'),
-('55555555E', 'María', 'López', 1, 1, 'activo', '600345678', '55555555E@gmail.com', '1234'),
-('66666666F', 'Javier', 'Martínez', 1, 0, 'activo', '600456789', '66666666F@gmail.com', '1234'),
-('77777777I', 'Sofía', 'Hernández', 1, 1, 'activo', '600567890', '77777777I@gmail.com', '1234'),
-('88888888J', 'Diego', 'Ruiz', 1, 0, 'activo', '(sin teléfono)', '88888888J@gmail.com', '1234'),
-('99999999K', 'Carmen', 'Torres', 1, 1, 'activo', '600678901', '99999999K@gmail.com', '1234'),
-('10101010L', 'Pablo', 'Castro', 1, 0, 'activo', '(sin teléfono)', '10101010L@gmail.com', '1234'),
-('11111112M', 'Elena', 'Navarro', 1, 1, 'activo', '600789012', '11111112M@gmail.com', '1234'),
-('12121212N', 'Andrés', 'Domínguez', 1, 0, 'activo', '(sin teléfono)', '12121212N@gmail.com', '1234');
+INSERT INTO Solicitantes (dniSolicitantes, nombre, apellido, esUniversitario, tieneTarjeta, estado, telefono, correo, contraseña, esEntidad) VALUES
+('33333333C', 'Laura', 'Gómez', 1, 1, 'activo', '600123456', '33333333C@gmail.com', '1234', 0),
+('44444444D', 'Carlos', 'Pérez', 1, 0, 'activo', '600234567', '44444444D@gmail.com', '1234', 0),
+('55555555E', 'María', 'López', 1, 1, 'activo', '600345678', '55555555E@gmail.com', '1234', 0),
+('66666666F', 'Javier', 'Martínez', 1, 0, 'activo', '600456789', '66666666F@gmail.com', '1234', 0),
+('77777777I', 'Sofía', 'Hernández', 1, 1, 'activo', '600567890', '77777777I@gmail.com', '1234', 0),
+('88888888J', 'Diego', 'Ruiz', 1, 0, 'activo', '(sin teléfono)', '88888888J@gmail.com', '1234', 0),
+('99999999K', 'Carmen', 'Torres', 1, 1, 'activo', '600678901', '99999999K@gmail.com', '1234', 0),
+('10101010L', 'Pablo', 'Castro', 1, 0, 'activo', '(sin teléfono)', '10101010L@gmail.com', '1234', 0),
+('11111112M', 'Elena', 'Navarro', 1, 1, 'activo', '600789012', '11111112M@gmail.com', '1234', 0),
+('12121212N', 'Andrés', 'Domínguez', 1, 0, 'activo', '(sin teléfono)', '12121212N@gmail.com', '1234', 0),
+('22222222F', 'Cumpleaños Ramon', 'S.L', 0, 0, 'activo', '641234123', 'cRamon@gmail.com', '1234', 1);
 
 -- Insertamos los casos especiales (No universitarios)
 -- Añadimos correo y contrasena al final. El teléfono se quedará NULL al no especificarlo.
