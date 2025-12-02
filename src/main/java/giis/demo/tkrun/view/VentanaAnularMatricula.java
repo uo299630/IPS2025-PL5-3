@@ -161,7 +161,7 @@ public class VentanaAnularMatricula extends JFrame {
 
 		int idMatricula = sel.getIdMatricula();
 		boolean isMotivo = getChckbxCausaJustificada().isSelected();
-		cs.mandaCorreoCancelacionMatricula(idMatricula, isMotivo);
+		cs.mandaCorreoCancelacionMatricula(idMatricula, isMotivo, true);
 		MatriculaDto m = cargarMatriculaSegura(idMatricula);
 		if (m == null) {
 			return; // ya mostró mensaje

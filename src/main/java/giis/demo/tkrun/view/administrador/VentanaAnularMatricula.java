@@ -166,7 +166,9 @@ public class VentanaAnularMatricula extends JFrame {
 			return;
 		}
 		boolean isJustificada = chckbxCausaJustificada.isSelected();
-		cs.mandaCorreoCancelacionMatricula(sel.getIdMatricula(), isJustificada);
+		String tarjeta = tDao.obtenerTarjetaPorSolicitante(sel.getDniSolicitante());
+		Boolean isTarjeta = tarjeta != null;
+		cs.mandaCorreoCancelacionMatricula(sel.getIdMatricula(), isJustificada, isTarjeta);
 
 		// Obtener el nombre de la actividad asociada a la matrícula
 		String actividadNombre = mDao.obtenerActividadPorMatricula(sel.getIdMatricula());

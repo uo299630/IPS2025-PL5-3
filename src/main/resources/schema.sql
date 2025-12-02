@@ -183,7 +183,7 @@ CREATE TABLE Correos (
     dniSolicitante TEXT NOT NULL,
     asunto TEXT NOT NULL,
     mensaje TEXT NOT NULL,
-    fechaEnvio DATETIME NOT NULL DEFAULT (datetime('now')),
+    fechaEnvio DATETIME NOT NULL DEFAULT (datetime('now', 'localtime')),
     leido INTEGER CHECK (leido IN (0,1)) NOT NULL DEFAULT 0,
     estado TEXT CHECK (estado IN ('enviado','borrado')) NOT NULL DEFAULT 'enviado',
     FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes)

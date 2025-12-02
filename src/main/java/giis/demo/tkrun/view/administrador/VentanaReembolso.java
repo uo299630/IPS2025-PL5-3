@@ -1,30 +1,32 @@
 package giis.demo.tkrun.view.administrador;
 
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.List;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.MatriculaDto;
 import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.AvisoDao;
+import giis.demo.tkrun.service.CorreoService;
 import giis.demo.tkrun.service.MatriculaDao;
 import giis.demo.tkrun.service.TarjetaDao;
 
-import java.awt.BorderLayout;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.SwingConstants;
-import java.awt.Font;
-import javax.swing.JScrollPane;
-import javax.swing.JButton;
-import javax.swing.JTextArea;
-import java.awt.event.ActionListener;
-import java.util.List;
-import java.awt.event.ActionEvent;
-
 public class VentanaReembolso extends JFrame {
 	private static final long serialVersionUID = 1L;
-	
+
 	private JPanel contentPane;
 	private JLabel lbTitulo;
 	private JScrollPane spMatriculados;
@@ -33,17 +35,20 @@ public class VentanaReembolso extends JFrame {
 	private JButton btReembolsar;
 	private ActividadDto a;
 	private VentanaCancelarActividades vCA;
-	
+
 	private MatriculaDao mDao = new MatriculaDao();
-    private ActividadDao aDao = new ActividadDao();
-    private TarjetaDao tDao = new TarjetaDao();
+	private ActividadDao aDao = new ActividadDao();
+	private AvisoDao avisoDao = new AvisoDao();
+	private TarjetaDao tDao = new TarjetaDao();
+	private CorreoService cs = new CorreoService();
+
 	/**
 	 * Create the frame.
 	 */
 	public VentanaReembolso(ActividadDto a, VentanaCancelarActividades vCA) {
 		this.a = a;
 		this.vCA = vCA;
-		
+
 		setTitle("Reembolso de matriculas");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 451, 391);
@@ -66,6 +71,7 @@ public class VentanaReembolso extends JFrame {
 		}
 		return lbTitulo;
 	}
+
 	private JScrollPane getSpMatriculados() {
 		if (spMatriculados == null) {
 			spMatriculados = new JScrollPane();
@@ -73,6 +79,7 @@ public class VentanaReembolso extends JFrame {
 		}
 		return spMatriculados;
 	}
+
 	private JPanel getPnBoton() {
 		if (pnBoton == null) {
 			pnBoton = new JPanel();
@@ -80,6 +87,7 @@ public class VentanaReembolso extends JFrame {
 		}
 		return pnBoton;
 	}
+
 	private JTextArea getTaMatriculados() {
 		if (taMatriculados == null) {
 			taMatriculados = new JTextArea();
@@ -89,6 +97,7 @@ public class VentanaReembolso extends JFrame {
 		}
 		return taMatriculados;
 	}
+
 	private JButton getBtReembolsar() {
 		if (btReembolsar == null) {
 			btReembolsar = new JButton("Devolver importes");
@@ -101,43 +110,49 @@ public class VentanaReembolso extends JFrame {
 		}
 		return btReembolsar;
 	}
-	
+
 	private void cargarLista() {
 		StringBuilder sb = new StringBuilder();
 		List<MatriculaDto> matriculados = mDao.listarPorActividadActivas(a.getIdActividad());
 
-        if (matriculados.isEmpty()) {
-            sb.append("No hay matriculados.");
-        } else {
-            for (MatriculaDto m : matriculados) {
-                sb.append("DNI: ").append(m.getDniSolicitante())
-                  .append(" | Importe: ").append(m.getPrecio()).append(" €\n");
-            }
-        }
-        taMatriculados.setText(sb.toString());
+		if (matriculados.isEmpty()) {
+			sb.append("No hay matriculados.");
+		} else {
+			for (MatriculaDto m : matriculados) {
+				sb.append("DNI: ").append(m.getDniSolicitante()).append(" | Importe: ").append(m.getPrecio())
+						.append(" €\n");
+			}
+		}
+		taMatriculados.setText(sb.toString());
 	}
-	
+
 	private void realizarReembolsos() {
-		int opcion = JOptionPane.showConfirmDialog(this,
-                "¿Desea cancelar esta actividad y devolver los importes?",
-                "Confirmar cancelación", JOptionPane.YES_NO_OPTION);
-		if(opcion==JOptionPane.YES_OPTION) {
+		int opcion = JOptionPane.showConfirmDialog(this, "¿Desea cancelar esta actividad y devolver los importes?",
+				"Confirmar cancelación", JOptionPane.YES_NO_OPTION);
+		if (opcion == JOptionPane.YES_OPTION) {
 			List<MatriculaDto> matriculados = mDao.listarPorActividadActivas(a.getIdActividad());
-			for(MatriculaDto m : matriculados) {
+			for (MatriculaDto m : matriculados) {
 				String numeroTarjeta = tDao.obtenerTarjetaPorSolicitante(m.getDniSolicitante());
-				
+				boolean tieneTarjeta = (numeroTarjeta != null);
+				cs.mandarCorreoCancelacionActividadIndividual(m.getDniSolicitante(), a.getNombre(), m.getPrecio(),
+						tieneTarjeta);
+
 				if (numeroTarjeta != null) {
-	                // Simular la devolución
-	                tDao.simularDevolucion(numeroTarjeta, m.getPrecio().doubleValue());
-	            } else {
-	                System.out.println("El solicitante " + m.getDniSolicitante() + " no tiene tarjeta registrada.");
-	            }
+
+					// Simular la devolución
+					tDao.simularDevolucion(numeroTarjeta, m.getPrecio().doubleValue());
+				} else {
+
+					System.out.println("El solicitante " + m.getDniSolicitante() + " no tiene tarjeta registrada.");
+				}
+				String mensaje = "La actividad '" + a.getNombre() + "' ha sido cancelada. Importe devuelto";
+				avisoDao.crearAvisoCancelacionActividad(m.getIdMatricula(), mensaje);
 			}
 			aDao.cancelarActividad(a.getIdActividad());
 			JOptionPane.showMessageDialog(this,
-                    "La actividad '" + a.getNombre() + "' ha sido cancelada.\n" +
-                    "Se han devuelto los importes a los matriculados.",
-                    "Actividad cancelada", JOptionPane.INFORMATION_MESSAGE);
+					"La actividad '" + a.getNombre() + "' ha sido cancelada.\n"
+							+ "Se han devuelto los importes a los matriculados.",
+					"Actividad cancelada", JOptionPane.INFORMATION_MESSAGE);
 			vCA.cargarActividades();
 			dispose();
 		}

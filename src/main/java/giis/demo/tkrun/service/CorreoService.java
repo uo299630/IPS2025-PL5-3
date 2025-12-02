@@ -1,5 +1,6 @@
 package giis.demo.tkrun.service;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -59,36 +60,37 @@ public class CorreoService {
 	}
 
 	public void mostrarCorreos() {
-		List<CorreoDto> correos = dao.getCorreos();
+//		List<CorreoDto> correos = dao.getCorreos();
+//
+//		if (correos.isEmpty()) {
+//		} else {
+//			for (CorreoDto correo : correos) {
+//				System.out.println(correo.toString());
+//				System.out.println("\t" + correo.getMensaje());
+//			}
+//		}
+	}
 
-		if (correos.isEmpty()) {
+	public void mandarCorreoCancelacionActividadIndividual(String dniSolicitante, String nombreActividad,
+			BigDecimal precio, boolean tarjeta) {
+		String asunto = "Cancelación Actividad: " + nombreActividad;
+
+		String mensaje = "Estimado/a usuario/a,\n\n" + "Lamentamos comunicarle que la actividad '" + nombreActividad
+				+ "' ha sido CANCELADA definitivamente.\n";
+
+		if (tarjeta) {
+			mensaje += "Se ha procedido a tramitar la devolución del importe de su matrícula (" + precio + " €).\n";
 		} else {
-			for (CorreoDto correo : correos) {
-				System.out.println(correo.toString());
-				System.out.println("\t" + correo.getMensaje());
-			}
-		}
-	}
-
-	public void mandaCorreoCancelacionActividad(int idActividad) {
-
-		ActividadDto actividad = adao.findById(idActividad);
-		String nombreActividad = actividad.getNombre();
-		List<MatriculaDto> matriculas = mdao.listarPorActividadActivas(idActividad);
-		for (MatriculaDto m : matriculas) {
-			String asunto = "Cancelacion Actividad: " + nombreActividad;
-
-			String mensaje = "Estimado/a usuario/a,\n\n" + "Lamentamos comunicarle que la actividad '" + nombreActividad
-					+ "' ha sido CANCELADA definitivamente.\n"
-					+ "Se ha procedido a tramitar la devolución del importe de su matrícula (" + m.getPrecio()
-					+ " €).\n\n" + "Disculpe las molestias ocasionadas.\n" + "Atentamente,\nAdministración.";
-
-			dao.createCorreo(m.getDniSolicitante(), asunto, mensaje);
+			mensaje += "Se procederá con la devolución del importe abonado de manera personal en secretaría (" + precio
+					+ " €).\n";
 		}
 
+		mensaje += "\nDisculpe las molestias ocasionadas.\n" + "Atentamente,\nAdministración.";
+
+		dao.createCorreo(dniSolicitante, asunto, mensaje);
 	}
 
-	public void mandaCorreoCancelacionMatricula(int idMatricula, boolean conDevolucion) {
+	public void mandaCorreoCancelacionMatricula(int idMatricula, boolean conDevolucion, boolean isTarjeta) {
 		MatriculaDto dto = mdao.findById(idMatricula);
 		String dni = dto.getDniSolicitante();
 		ActividadDto actividad = adao.findByIdCompleto(dto.getIdActividad());
@@ -98,8 +100,12 @@ public class CorreoService {
 				+ "Se ha realizado con éxito la anulación de su matrícula en la actividad: '" + nombreActividad
 				+ "'.\n";
 
-		if (conDevolucion) {
+		if (conDevolucion && isTarjeta) {
 			mensaje += "Se ha procedido a tramitar la devolución del importe abonado (" + dto.getPrecio() + " €).\n";
+		}
+		if (conDevolucion && !isTarjeta) {
+			mensaje += "Se ha procedera con la devolución del importe abonado de manera personal: (" + dto.getPrecio()
+					+ " €).\n";
 		}
 		mensaje += "\nDisculpe las molestias ocasionadas.\n" + "Atentamente,\nAdministración.";
 
