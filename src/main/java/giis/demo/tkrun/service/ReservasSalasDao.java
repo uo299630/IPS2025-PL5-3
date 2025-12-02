@@ -302,7 +302,9 @@ public class ReservasSalasDao {
 	public List<ReservasSalasDto> obtenerReservasPorFecha(LocalDate fecha) {
 		List<ReservasSalasDto> lista = new ArrayList<>();
 		String sql = "SELECT r.idReservaSala, r.idSala, s.nombre AS nombreSala, r.idActividad, "
-				+ "COALESCE(a.nombre, 'Reserva personal') AS nombreActividad, "
+				+ "CASE WHEN r.idActividad IS NULL THEN 'Reserva personal' "
+				+ "     WHEN r.idActividad = 0 THEN 'Reserva entidad' "
+				+ "     ELSE COALESCE(a.nombre, 'Reserva personal') END AS nombreActividad, "
 				+ "r.fechaIni, r.fechaFin, r.horaInicio, r.horaFin, r.idSolicitante AS dniSolicitante, r.estado "
 				+ "FROM ReservasSalas r " + "JOIN Salas s ON r.idSala = s.idSala "
 				+ "LEFT JOIN Actividades a ON r.idActividad = a.idActividad " + "WHERE r.estado != 'cancelado' "
@@ -335,7 +337,9 @@ public class ReservasSalasDao {
 	public List<ReservasSalasDto> obtenerReservasEntreFechas(LocalDate inicio, LocalDate fin) {
 		List<ReservasSalasDto> lista = new ArrayList<>();
 		String sql = "SELECT r.idReservaSala, r.idSala, s.nombre AS nombreSala, r.idActividad, "
-				+ "COALESCE(a.nombre, 'Reserva personal') AS nombreActividad, "
+				+ "CASE WHEN r.idActividad IS NULL THEN 'Reserva personal' "
+				+ "     WHEN r.idActividad = 0 THEN 'Reserva entidad' "
+				+ "     ELSE COALESCE(a.nombre, 'Reserva personal') END AS nombreActividad, "
 				+ "r.fechaIni, r.fechaFin, r.horaInicio, r.horaFin, r.idSolicitante AS dniSolicitante, r.estado, a.dias "
 				+ "FROM ReservasSalas r " + "JOIN Salas s ON r.idSala = s.idSala "
 				+ "LEFT JOIN Actividades a ON r.idActividad = a.idActividad " + "WHERE r.estado != 'cancelado' "
@@ -404,7 +408,7 @@ public class ReservasSalasDao {
 		String diaSemana = fecha.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("es", "ES")).toLowerCase()
 				.replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u");
 
-		String sql = "SELECT r.idActividad, r.horaInicio, r.horaFin "
+		String sql = "SELECT r.idActividad, r.idSolicitante, r.horaInicio, r.horaFin "
 				+ "FROM ReservasSalas r "
 				+ "LEFT JOIN Actividades a ON r.idActividad = a.idActividad "
 				+ "WHERE r.idSala = ? AND r.estado = 'reservado' "
@@ -425,14 +429,19 @@ public class ReservasSalasDao {
 
 			try (ResultSet rs = pst.executeQuery()) {
 				while (rs.next()) {
-					int idAct = rs.getInt("idActividad");
-					String label = idAct == 0 ? "Reserva personal" : actividadDao.findById(idAct).getNombre();
+					Object idActObj = rs.getObject("idActividad");
+					String label;
+					if (idActObj == null) {
+						label = "Reserva personal";
+					} else {
+						int idAct = rs.getInt("idActividad");
+						label = (idAct == 0) ? "Reserva entidad" : actividadDao.findById(idAct).getNombre();
+					}
 					String hi = rs.getString("horaInicio");
 					String hf = rs.getString("horaFin");
 
 					LocalTime ini = normalizarHora(hi);
 					LocalTime fin = normalizarHora(hf);
-					
 					lista.add(new ConflictoHorario(label, fecha.toString(), ini, fin));
 				}
 			}
