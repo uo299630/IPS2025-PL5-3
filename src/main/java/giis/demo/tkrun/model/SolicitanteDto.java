@@ -48,7 +48,6 @@ public class SolicitanteDto {
 		this.contraseña = contraseña;
 	}
 
-<<<<<<< HEAD
 	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado,
 			boolean esUniversitario2, String telefono) {
 		this.dniSolicitantes = dniSolicitantes;
@@ -58,7 +57,8 @@ public class SolicitanteDto {
 		this.estado = estado;
 		this.esUniversitario = true;
 		this.telefono = telefono;
-=======
+	}
+	
 	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta,
 			boolean esUniversitario, String estado, String telefono, String correo, String contraseña,
 			boolean esEntidad) {
@@ -73,7 +73,6 @@ public class SolicitanteDto {
 		this.correo = correo;
 		this.contraseña = contraseña;
 		this.esEntidad = esEntidad;
->>>>>>> refs/heads/32351
 	}
 
 	public String getDniSolicitantes() {
