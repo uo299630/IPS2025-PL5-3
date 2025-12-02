@@ -195,7 +195,7 @@ INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, 
 VALUES (2, 7, '2025-11-18', '2025-11-25', '10:00', '12:00', 'reservado', NULL);
 
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
-VALUES (2, 4, '2025-11-25', '2025-11-30', '09:00', '10:30', 'reservado', NULL);
+VALUES (2, 4, '2025-12-03', '2025-12-09', '09:00', '10:30', 'reservado', NULL);
 
 -- Caso 2: Reserva de actividad 7 pero OTRO martes
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
@@ -203,15 +203,15 @@ VALUES (3, 5, '2025-12-02', '2025-12-12', '11:00', '12:00', 'reservado', NULL);
 
 -- Caso 3: Reserva personal (sin actividad)
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
-VALUES (4, NULL, '2025-11-18', '2025-11-25', '17:00', '18:00', 'reservado', '55555555E');
+VALUES (4, NULL, '2025-12-01', '2025-12-02', '17:00', '18:00', 'reservado', '55555555E');
 
 -- Caso 4: Reserva de rango vinculada a actividad 7
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
-VALUES (5, 7, '2025-11-17', '2025-11-22', '10:00', '11:00', 'reservado', NULL);
+VALUES (5, 7, '2025-12-04', '2025-12-06', '10:00', '11:00', 'reservado', NULL);
 
 -- Caso 5: Reserva ya cancelada
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
-VALUES (6, 1, '2025-11-18', '2025-11-25', '15:00', '16:00', 'cancelado', NULL);
+VALUES (6, 1, '2025-11-25', '2025-11-25', '15:00', '16:00', 'cancelado', NULL);
 
 INSERT INTO ReservasSalas (idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, estado, idSolicitante)
 VALUES 

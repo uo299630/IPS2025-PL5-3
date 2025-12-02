@@ -221,7 +221,7 @@ public class ReservasSalasDao {
 					+ "(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje) "
 					+ "VALUES (?, ?, ?, 'CANCELACION_DIA', ?, ?)";
 			for (SolicitanteDto s : matriculados) {
-				String telefono = s.getTelefono() != null ? s.getTelefono() : "";
+				String telefono = s.getTelefono() != null ? s.getTelefono() : "SIN TELEFONO";
 				try (PreparedStatement pst = conn.prepareStatement(sqlAviso)) {
 					pst.setString(1, s.getDniSolicitantes());
 					pst.setString(2, telefono);
@@ -284,7 +284,7 @@ public class ReservasSalasDao {
 					+ "(dniSolicitante, telefono, idActividad, tipoAviso, fechaAfectada, mensaje) "
 					+ "VALUES (?, ?, ?, 'OTRO', ?, ?)";
 			for (SolicitanteDto s : matriculados) {
-				String telefono = s.getTelefono() != null ? s.getTelefono() : "";
+				String telefono = s.getTelefono() != null ? s.getTelefono() : "SIN TELEFONO";
 				try (PreparedStatement pst = conn.prepareStatement(sqlAviso)) {
 					pst.setString(1, s.getDniSolicitantes());
 					pst.setString(2, telefono);
