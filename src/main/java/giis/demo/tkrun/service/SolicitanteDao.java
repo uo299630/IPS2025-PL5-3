@@ -84,7 +84,7 @@ public class SolicitanteDao {
 		boolean tieneTarjeta = rs.getInt("tieneTarjeta") == 1;
 		boolean esUniversitario = rs.getInt("esUniversitario") == 1;
 		return new SolicitanteDto(rs.getString("dniSolicitantes"), rs.getString("nombre"), rs.getString("apellido"),
-				tieneTarjeta, rs.getString("estado"), esUniversitario);
+				tieneTarjeta, rs.getString("estado"), esUniversitario, rs.getString("telefono"));
 	}
 
 	public boolean validarCredencialesCompletas(String idSolicitante, String correo, String password) {

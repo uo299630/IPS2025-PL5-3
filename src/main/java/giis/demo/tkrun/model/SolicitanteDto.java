@@ -47,6 +47,17 @@ public class SolicitanteDto {
 		this.contraseña = contraseña;
 	}
 
+	public SolicitanteDto(String dniSolicitantes, String nombre, String apellido, boolean tieneTarjeta, String estado,
+			boolean esUniversitario2, String telefono) {
+		this.dniSolicitantes = dniSolicitantes;
+		this.nombre = nombre;
+		this.apellido = apellido;
+		this.tieneTarjeta = tieneTarjeta;
+		this.estado = estado;
+		this.esUniversitario = true;
+		this.telefono = telefono;
+	}
+
 	public String getDniSolicitantes() {
 		return dniSolicitantes;
 	}
