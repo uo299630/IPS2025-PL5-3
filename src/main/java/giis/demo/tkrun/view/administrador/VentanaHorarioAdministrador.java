@@ -45,7 +45,7 @@ public class VentanaHorarioAdministrador extends JFrame {
 		topPanel.add(new JLabel("Seleccionar lunes de la semana:"));
 		weekSpinner = new JSpinner(new SpinnerDateModel());
 		weekSpinner.setEditor(new JSpinner.DateEditor(weekSpinner, "yyyy-MM-dd"));
-		topPanel.add(weekSpinner);
+		//topPanel.add(weekSpinner);
 
 		JButton btnCargar = new JButton("Cargar semana");
 		btnCargar.addActionListener(e -> {

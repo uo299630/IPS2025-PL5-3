@@ -88,4 +88,31 @@ public class AsistenciaDao {
 		}
 		return 0;
 	}
+	
+	public int tiempoAsistidoTrimestre(String dniSolicitante, int idTrimestre) {
+	    String sql = 
+	        "SELECT SUM(a.duracion) AS totalMinutos " +
+	        "FROM Asistencias asi " +
+	        "JOIN Actividades a ON asi.idActividad = a.idActividad " +
+	        "JOIN Trimestre t ON a.idTrimestre = t.idTrimestre " +
+	        "WHERE asi.dniSolicitante = ? " +
+	        "AND asi.presente = 1 " +
+	        "AND t.idTrimestre = ?";
+
+	    try (Connection c = db.getConnection();
+	         PreparedStatement ps = c.prepareStatement(sql)) {
+
+	        ps.setString(1, dniSolicitante);
+	        ps.setInt(2, idTrimestre);
+
+	        ResultSet rs = ps.executeQuery();
+	        if (rs.next()) {
+	            return rs.getInt("totalMinutos");
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return 0;
+	}
+
 }

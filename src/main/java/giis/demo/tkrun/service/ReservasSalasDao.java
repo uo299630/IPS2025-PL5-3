@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Time;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -419,17 +418,21 @@ public class ReservasSalasDao {
 			pst.setInt(1, idSala);
 			pst.setString(2, fecha.toString());
 			pst.setString(3, fecha.toString());
-			pst.setString(4, normalizarHora(horaIni));
-			pst.setString(5, normalizarHora(horaFin));
+			pst.setString(4, horaIni.toString());
+			pst.setString(5, horaFin.toString());
 			pst.setString(6, diaSemana);
 			pst.setString(7, fecha.toString());
 
 			try (ResultSet rs = pst.executeQuery()) {
 				while (rs.next()) {
 					int idAct = rs.getInt("idActividad");
-					String label = idAct == 0 ? "Reserva personal" : "Actividad " + idAct;
-					Time ini = Time.valueOf(rs.getString("horaInicio") + ":00");
-					Time fin = Time.valueOf(rs.getString("horaFin") + ":00");
+					String label = idAct == 0 ? "Reserva personal" : actividadDao.findById(idAct).getNombre();
+					String hi = rs.getString("horaInicio");
+					String hf = rs.getString("horaFin");
+
+					LocalTime ini = normalizarHora(hi);
+					LocalTime fin = normalizarHora(hf);
+					
 					lista.add(new ConflictoHorario(label, fecha.toString(), ini, fin));
 				}
 			}
@@ -438,6 +441,18 @@ public class ReservasSalasDao {
 		}
 
 		return lista;
+	}
+
+	private LocalTime normalizarHora(String h) {
+		// Si ya tiene segundos, se devuelve directamente
+	    if (h.matches("\\d{2}:\\d{2}:\\d{2}")) {
+	        return LocalTime.parse(h);
+	    }
+	    // Si solo tiene HH:MM → añadir segundos
+	    if (h.matches("\\d{2}:\\d{2}")) {
+	        return LocalTime.parse(h + ":00");
+	    }
+	    throw new IllegalArgumentException("Hora no válida: " + h);
 	}
 
 }

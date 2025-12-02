@@ -77,7 +77,7 @@ public class VentanaAsignarMonitor extends JFrame {
 			if (compartenDia(d.getDias(), dias)) {
 				boolean solapan = horaIni.before(d.getHoraFin()) && horaFin.after(d.getHoraIni());
 				if (solapan) {
-					conflictos.add(new ConflictoHorario(d.getNombre(), d.getDias(), d.getHoraIni(), d.getHoraFin()));
+					conflictos.add(new ConflictoHorario(d.getNombre(), d.getDias(), d.getHoraIni().toLocalTime(), d.getHoraFin().toLocalTime()));
 				}
 			}
 		}

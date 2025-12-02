@@ -1,14 +1,15 @@
 package giis.demo.tkrun.service;
 
 import java.sql.Time;
+import java.time.LocalTime;
 
 public class ConflictoHorario {
 	public String actividad;
 	public String dias;
-	public Time horaIni;
-	public Time horaFin;
+	public LocalTime horaIni;
+	public LocalTime horaFin;
 
-	public ConflictoHorario(String actividad, String dias, Time ini, Time fin) {
+	public ConflictoHorario(String actividad, String dias, LocalTime ini, LocalTime fin) {
 		this.actividad = actividad;
 		this.dias = dias;
 		this.horaIni = ini;
@@ -23,11 +24,11 @@ public class ConflictoHorario {
 		return dias;
 	}
 
-	public Time getHoraIni() {
+	public LocalTime getHoraIni() {
 		return horaIni;
 	}
 
-	public Time getHoraFin() {
+	public LocalTime getHoraFin() {
 		return horaFin;
 	}
 }

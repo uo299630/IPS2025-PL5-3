@@ -47,7 +47,7 @@ public class VentanaAdministrador extends JFrame {
 				e -> new VentanaPublicarActividadesTrimestre().setVisible(true));
 		addButtonToPanel(panelActividades, "Planificar trimestre", new Color(0, 122, 204),
 				e -> new VentanaPlanificarTrimestre().setVisible(true));
-		addButtonToPanel(panelActividades, "Planificar Quincenales", new Color(0, 122, 204),
+		addButtonToPanel(panelActividades, "Planificar Actividad", new Color(0, 122, 204),
 				e -> new VentanaPlanificarActividad().setVisible(true));
 		addButtonToPanel(panelActividades, "Cancelar Actividades", new Color(0, 122, 204),
 				e -> new VentanaCancelarActividades().setVisible(true));

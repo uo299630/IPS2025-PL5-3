@@ -312,3 +312,9 @@ INSERT INTO Correos (dniSolicitante, asunto, mensaje, fechaEnvio, leido, estado)
 ('33333333C', 'Confirmación de Reserva de Sala', 
  'Su reserva para la "Sala Multiusos 1" el día 12/11/2025 ha sido confirmada.\nRecuerde traer su tarjeta de acceso.', 
  datetime('now', '-2 hours'), 0, 'enviado');
+ 
+ INSERT INTO Asistencias (idActividad, dniSolicitante, fecha, presente) VALUES
+ (2, '55555555E', '2025-01-21', 1),
+ (2, '55555555E', '2025-01-28', 1),
+ (4, '12121212N', '2025-04-09', 1),
+ (5, '12121212N', '2025-04-11', 1);

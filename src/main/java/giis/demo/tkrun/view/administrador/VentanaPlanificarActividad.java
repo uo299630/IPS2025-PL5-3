@@ -11,7 +11,9 @@ import javax.swing.event.ChangeListener;
 
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.service.ActividadDao;
+import giis.demo.tkrun.service.ConflictoHorario;
 import giis.demo.tkrun.service.InstalacionesDao;
+import giis.demo.tkrun.service.ReservasSalasDao;
 import giis.demo.tkrun.service.SalasDao;
 import giis.demo.tkrun.service.TrimestreDao;
 
@@ -63,6 +65,7 @@ public class VentanaPlanificarActividad extends JFrame {
 	private JButton btCrear;
 	private JCheckBox[] chbDias;
 	private SalasDao sDao = new SalasDao();
+	private ReservasSalasDao rsDao = new ReservasSalasDao();
     private ActividadDao aDao = new ActividadDao();
     private TrimestreDao tDao = new TrimestreDao();
     private InstalacionesDao iDao = new InstalacionesDao();
@@ -320,10 +323,17 @@ public class VentanaPlanificarActividad extends JFrame {
 	            return;
 			}
 			
-			String duracion = getTxDuracion().getText().toString();
-			if(duracion.isBlank()) {
-				JOptionPane.showMessageDialog(this, "La duración no puede ser negativa");
-	            return;
+			String duracion = getTxDuracion().getText().trim();
+			if(duracion.isEmpty()) {
+			    JOptionPane.showMessageDialog(this, "Debe indicar una duración.");
+			    return;
+			}
+
+			try {
+			    Integer.parseInt(duracion);
+			} catch (NumberFormatException e) {
+			    JOptionPane.showMessageDialog(this, "La duración debe ser un número entero.");
+			    return;
 			}
 			
 			String diasSel = obtenerDiasSeleccionados();
@@ -349,8 +359,6 @@ public class VentanaPlanificarActividad extends JFrame {
 			
 			List<String> listaDiasSeleccionados = Arrays.stream(diasSel.split(",")).map(String::trim).collect(Collectors.toList());
 			
-			List<String> diasOcupados = new ArrayList<>();
-			
 			LocalDate fechaIni = ((Date)getSpFechaIni().getValue()).toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 			LocalDate fechaFin;
 			if(getChQuincenal().isSelected()) {
@@ -369,22 +377,20 @@ public class VentanaPlanificarActividad extends JFrame {
 		        return;
 	        }
 	        
+	        List<ConflictoHorario> conflictosTotales = new ArrayList<>();
 	        for(LocalDate fecha = fechaIni; !fecha.isAfter(fechaFin); fecha=fecha.plusDays(1)) {
 	        	String diaSemana = fecha.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("es", "ES"));
 	        	 diaSemana = diaSemana.substring(0, 1).toUpperCase() + diaSemana.substring(1);
 	        	 
 	        	 if(listaDiasSeleccionados.contains(diaSemana)) {
-	        		 ArrayList<Integer> disponibles = sDao.getSalasDisponibles(fecha.toString(), horaIni.toString(), horaFin.toString());
-	        		 if(!disponibles.contains(idSala)) {
-	        			 diasOcupados.add(diaSemana + " - " + fecha);
-	        		 }
+	        		 List<ConflictoHorario> conflictos = rsDao.obtenerConflictosSala(idSala, fecha, horaIni, horaFin);
+	        		 conflictosTotales.addAll(conflictos);
 	        	 }
 	        }
 	        
-	        if (!diasOcupados.isEmpty()) {
-	            JOptionPane.showMessageDialog(this,
-	                "Para la hora seleccionada, la sala " + salaSeleccionada + " está ocupada los siguientes días:\n" + String.join(", ", diasOcupados),
-	                "Conflicto de horario", JOptionPane.WARNING_MESSAGE);
+	        if (!conflictosTotales.isEmpty()) {
+	            VentanaConflictos ventana = new VentanaConflictos(conflictosTotales);
+	            ventana.setVisible(true);
 	            return;
 	        }
 	        
@@ -433,7 +439,7 @@ public class VentanaPlanificarActividad extends JFrame {
 	        JOptionPane.showMessageDialog(this, "Actividad y reserva creadas correctamente.");
 	        
 		} catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "El precio debe ser numérico.");
+			JOptionPane.showMessageDialog(this, "Formato numérico incorrecto en algún campo: " + ex.getMessage());
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al crear la actividad: " + e.getMessage());
         }

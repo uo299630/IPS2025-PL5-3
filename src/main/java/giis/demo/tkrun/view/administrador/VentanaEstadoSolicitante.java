@@ -20,6 +20,7 @@ import javax.swing.border.EmptyBorder;
 import giis.demo.tkrun.model.ActividadDto;
 import giis.demo.tkrun.model.SolicitanteDto;
 import giis.demo.tkrun.model.TrimestreDTO;
+import giis.demo.tkrun.service.AsistenciaDao;
 import giis.demo.tkrun.service.MatriculaDao;
 import giis.demo.tkrun.service.SolicitanteDao;
 import giis.demo.tkrun.service.TrimestreDao;
@@ -40,6 +41,7 @@ public class VentanaEstadoSolicitante extends JFrame {
 	private final TrimestreDao trimestreDao = new TrimestreDao();
 	private final SolicitanteDao solicitanteDao = new SolicitanteDao();
 	private final MatriculaDao matricula = new MatriculaDao();
+	private final AsistenciaDao aDao = new AsistenciaDao();
 
 	private boolean cargando = false;
 	private JButton btnVolver;
@@ -234,8 +236,14 @@ public class VentanaEstadoSolicitante extends JFrame {
 			} else {
 				sb.append("Actividades:\n");
 				for (ActividadDto a : actividades) {
-					sb.append("• ").append(a.toString()).append("\n");
+					int asistencias = aDao.contarAsistencias(s.getDniSolicitantes(), a.getIdActividad());
+					double horasAsistidas = asistencias*(Integer.parseInt(a.getDuracion())/60.0);
+					sb.append("• ").append(a.getNombre() + ". " + a.getDias() + ", "+ a.getFechaIni() + " - " + a.getFechaFin())
+					.append( ". " + "Horas asistidas: " + horasAsistidas).append("\n");
 				}
+				int minutos = aDao.tiempoAsistidoTrimestre(s.getDniSolicitantes(), t.getId());
+				double horas = minutos / 60.0;
+				sb.append("\nHoras totales asistidas: " + horas);
 			}
 
 			textAreaEstadoActividades.setText(sb.toString());
