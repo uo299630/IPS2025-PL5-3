@@ -22,6 +22,7 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.awt.event.ActionEvent;
 import java.awt.FlowLayout;
 import javax.swing.JComboBox;
@@ -139,7 +140,7 @@ public class VentanaPasarLista extends JFrame {
         
         LocalDate fecha = fechaIni;
         while (!fecha.isAfter(fechaFin)) {
-            String diaSemana = fecha.getDayOfWeek().getDisplayName(java.time.format.TextStyle.FULL, new java.util.Locale("es", "ES")).toLowerCase();
+            String diaSemana = fecha.getDayOfWeek().getDisplayName(java.time.format.TextStyle.FULL, Locale.of("es", "ES")).toLowerCase();
             
             if (diasActividad.stream().anyMatch(d -> diaSemana.startsWith(d))) {
                 getCbFechas().addItem(fecha);

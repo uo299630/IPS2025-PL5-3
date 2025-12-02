@@ -128,9 +128,6 @@ public class AvisoDao {
     public List<ActividadDto> getActividadesConAvisoPendiente() {
 
 	List<ActividadDto> lista = new ArrayList<>();
-	ActividadDao actividadDao = new ActividadDao(); // necesario para
-							// mapActividad
-
 	String sql = "SELECT DISTINCT a.* " + "FROM Actividades a "
 	    + "JOIN Avisos v ON a.idActividad = v.idActividad "
 	    + "WHERE v.notificado = 0";

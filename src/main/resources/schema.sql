@@ -18,7 +18,8 @@ DROP TABLE IF EXISTS ReservasSalas;
 DROP TABLE IF EXISTS Tarjetas;
 DROP TABLE IF EXISTS Avisos;
 DROP TABLE IF EXISTS Correos;          
-DROP TABLE IF EXISTS CancelacionesActividad; 
+DROP TABLE IF EXISTS CancelacionesActividad;
+DROP TABLE IF EXISTS SolicitudesReserva;
 
 CREATE TABLE Administradores (
     dniAdministradores TEXT PRIMARY KEY,
@@ -34,7 +35,8 @@ CREATE TABLE Solicitantes (
     estado TEXT CHECK (estado IN ('activo','borrado')) NOT NULL DEFAULT 'activo',
     telefono text,
     correo text,
-    contraseña text
+    contraseña text,
+    esEntidad INTEGER CHECK (esEntidad IN (0,1)) NOT NULL DEFAULT 0
 );
 
 CREATE TABLE Monitores (
@@ -195,4 +197,17 @@ CREATE TABLE CancelacionesActividad (
     fecha DATE NOT NULL,
     motivo TEXT,
     FOREIGN KEY (idActividad) REFERENCES Actividades(idActividad)
+);
+
+CREATE TABLE SolicitudesReserva (
+	idSolicitud INTEGER PRIMARY KEY AUTOINCREMENT,
+	dniSolicitante TEXT NOT NULL,
+	idSala INTEGER NOT NULL,
+    fechaIni DATE NOT NULL,
+    fechaFin DATE NOT NULL,
+    horaInicio TIME NOT NULL,
+    horaFin TIME NOT NULL,
+    estado TEXT CHECK (estado IN ('pendiente','aceptada','rechazada')) NOT NULL DEFAULT 'pendiente',
+    FOREIGN KEY (dniSolicitante) REFERENCES Solicitantes(dniSolicitantes),
+    FOREIGN KEY (idSala) REFERENCES Salas(idSala)
 );

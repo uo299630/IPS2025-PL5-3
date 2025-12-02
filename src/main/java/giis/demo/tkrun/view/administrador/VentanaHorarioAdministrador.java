@@ -17,17 +17,18 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
-import javax.swing.SwingUtilities;
-
 import giis.demo.tkrun.model.ReservasSalasDto;
+import giis.demo.tkrun.model.SolicitanteDto;
 import giis.demo.tkrun.service.ConflictoHorario;
 import giis.demo.tkrun.service.ReservasSalasDao;
+import giis.demo.tkrun.service.SolicitanteDao;
 
 public class VentanaHorarioAdministrador extends JFrame {
 	private static final long serialVersionUID = 1L;
 
 	private JSpinner weekSpinner;
 	private ReservasSalasDao dao = new ReservasSalasDao();
+	private SolicitanteDao sDao = new SolicitanteDao();
 
 	public VentanaHorarioAdministrador() {
 		setTitle("Horario Administrador - Calendario Semanal");
@@ -128,13 +129,15 @@ public class VentanaHorarioAdministrador extends JFrame {
 					for (ReservasSalasDto r : reservasHora) {
 
 						JButton btn = new JButton(r.getNombreActividad());
+						String dniSolicitante = r.getDniSolicitante();
+						SolicitanteDto sol = sDao.findByDni(dniSolicitante);
 
 						// COLOR SEGÚN TIPO DE RESERVA
 						if (r.getIdActividad() != 0) {
 							btn.setBackground(new Color(186, 145, 255)); // Morado suave
-						} else if (r.getDniSolicitante() != null && !r.getDniSolicitante().equals("-")) {
+						} else if (dniSolicitante != null && !dniSolicitante.equals("-") && !sol.getEsEntidad()) {
 							btn.setBackground(new Color(120, 230, 180)); // Verde menta
-						} else {
+						} else if(sol.getEsEntidad()){
 							btn.setBackground(new Color(255, 240, 130)); // Amarillo pastel
 						}
 
@@ -245,7 +248,7 @@ public class VentanaHorarioAdministrador extends JFrame {
 					"Dia movido por administrador (moverReserva) del dia:" + fechaOriginal + " al dia:" + nuevaFechaStr);
 
 			// Crear reserva puntual
-			dao.crearReservaPuntual(reserva.getIdSala(), nuevaFecha, reserva.getHoraInicio(), reserva.getHoraFin(),
+			dao.crearReservaPuntual(reserva.getIdSala(), nuevaFecha, nuevaFecha, reserva.getHoraInicio(), reserva.getHoraFin(),
 					reserva.getNombreActividad(), reserva.getIdActividad(), reserva.getDniSolicitante());
 
 			JOptionPane.showMessageDialog(this, "Reserva movida a " + nuevaFecha, "Éxito",
@@ -263,7 +266,5 @@ public class VentanaHorarioAdministrador extends JFrame {
 		}
 	}
 
-	public static void main(String[] args) {
-		SwingUtilities.invokeLater(() -> new VentanaHorarioAdministrador().setVisible(true));
-	}
+	
 }

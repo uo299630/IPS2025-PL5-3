@@ -83,8 +83,10 @@ public class SolicitanteDao {
 	public SolicitanteDto mapSolicitante(ResultSet rs) throws SQLException {
 		boolean tieneTarjeta = rs.getInt("tieneTarjeta") == 1;
 		boolean esUniversitario = rs.getInt("esUniversitario") == 1;
-		return new SolicitanteDto(rs.getString("dniSolicitantes"), rs.getString("nombre"), rs.getString("apellido"),
-				tieneTarjeta, rs.getString("estado"), esUniversitario);
+		boolean esEntidad = rs.getInt("esEntidad") == 1;
+		return new SolicitanteDto(rs.getString("dniSolicitantes"), rs.getString("nombre"), rs.getString("apellido")
+				, tieneTarjeta, esUniversitario, rs.getString("estado"), rs.getString("telefono"), rs.getString("correo")
+				, rs.getString("contraseña"), esEntidad);
 	}
 
 	public boolean validarCredencialesCompletas(String idSolicitante, String correo, String password) {
