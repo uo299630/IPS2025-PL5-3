@@ -343,8 +343,7 @@ public class MatriculaDao {
 		    String nombre = rs.getString("nombreActividad");
 		    int id = rs.getInt("idActividad");
 
-		    LocalDate fechaIni = LocalDate.parse(
-			rs.getString("fechaIni"));
+		    
 		    LocalDate fechaFin = LocalDate.parse(
 			rs.getString("fechaFin"));
 

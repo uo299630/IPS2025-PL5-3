@@ -53,7 +53,7 @@ public class ReservasSalasDao {
 		}
 	}
 
-	public void crearReservaPuntual(int idSala, LocalDate fecha, LocalTime horaIni, LocalTime horaFin,
+	public void crearReservaPuntual(int idSala, LocalDate fechaIni, LocalDate fechaFin, LocalTime horaIni, LocalTime horaFin,
 			String nombreActividad, int idActividad, String dniSolicitante) {
 		String sql = "INSERT INTO ReservasSalas "
 				+ "(idSala, idActividad, fechaIni, fechaFin, horaInicio, horaFin, idSolicitante, estado) "
@@ -62,8 +62,8 @@ public class ReservasSalasDao {
 		try (Connection conn = db.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 			ps.setInt(1, idSala);
 			ps.setInt(2, idActividad);
-			ps.setString(3, fecha.toString());
-			ps.setString(4, fecha.toString());
+			ps.setString(3, fechaIni.toString());
+			ps.setString(4, fechaFin.toString());
 			ps.setString(5, normalizarHora(horaIni));
 			ps.setString(6, normalizarHora(horaFin));
 			ps.setString(7, dniSolicitante);

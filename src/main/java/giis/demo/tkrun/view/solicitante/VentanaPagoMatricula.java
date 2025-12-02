@@ -208,14 +208,8 @@ public class VentanaPagoMatricula extends JDialog {
 		int cvv = Integer.parseInt(cvvStr);
 
 		tD.guardarTarjeta(solicitante.getDniSolicitantes(), numero, fecha, cvv, titular);
-//		if (caso.equals("nueva")) {
-//			ss.crearMatricula(idActividad);
-//			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "admitida");
-//		} else {
-//			ss.registrarMatricula(idActividad, solicitante.getDniSolicitantes());
-//		}
 
-		JOptionPane.showMessageDialog(this, "Pago realizado correctamente.\nLa matrícula ha sido confirmada.", "Éxito",
+		JOptionPane.showMessageDialog(this, "Pago realizado correctamente.", "Éxito",
 				JOptionPane.INFORMATION_MESSAGE);
 
 		pagoRealizado = true;
@@ -223,10 +217,6 @@ public class VentanaPagoMatricula extends JDialog {
 	}
 
 	private void cerrarSinPagar() {
-//		if (!pagoRealizado) {
-//			ss.crearMatricula(idActividad);
-//			mD.actualizarEstadoMatricula(solicitante.getDniSolicitantes(), idActividad, "anulada");
-//		}
 		dispose();
 	}
 

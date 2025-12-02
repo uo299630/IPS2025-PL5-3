@@ -69,11 +69,13 @@ public class VentanaAdministrador extends JFrame {
 				e -> new VentanaAsignarMonitor().setVisible(true));
 		// Panel de Notificaciones
 		JPanel panelNotificaciones = createPanel("Notificaciones", new Color(245, 245, 245));
-		panelNotificaciones.setLayout(new GridLayout(2, 1, 10, 10));
+		panelNotificaciones.setLayout(new GridLayout(3, 1, 10, 10));
 		addButtonToPanel(panelNotificaciones, "Notificar Actividades", new Color(0, 122, 204),
 				e -> new VentanaNotificacionActividades().setVisible(true));
 		addButtonToPanel(panelNotificaciones, "Notificar Cancelaciones", new Color(0, 122, 204),
 				e -> new VentanaNotificacionCancelaciones().setVisible(true));
+		addButtonToPanel(panelNotificaciones, "Solicitudes Reserva", new Color(0, 122, 204),
+				e -> new VentanaSolicitudesReserva().setVisible(true));
 
 		// Panel de Acciones Administrativas
 		JPanel panelAcciones = createPanel("Acciones Administrativas", new Color(245, 245, 245));

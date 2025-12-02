@@ -1,6 +1,5 @@
 package giis.demo.tkrun.service;
 
-import java.sql.Time;
 import java.time.LocalTime;
 
 public class ConflictoHorario {

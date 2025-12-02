@@ -1,12 +1,9 @@
 package giis.demo.tkrun.service;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Time;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -126,11 +123,7 @@ public class InstalacionesDao {
 			String horaFinStr) {
 		try (Connection con = db.getConnection()) {
 
-			LocalDate fechaInicio = LocalDate.parse(fechaInicioStr);
-			LocalDate fechaFin = LocalDate.parse(fechaFinStr);
-			Time horaIni = Time.valueOf(horaIniStr);
-			Time horaFin = Time.valueOf(horaFinStr);
-
+			
 			PreparedStatement pst = con.prepareStatement("SELECT COUNT(*) FROM reservassalas WHERE idSala = ? AND "
 					+ "((fechaIni <= ? AND fechaFin >= ?) " + "AND (horaInicio < ? AND horaFin > ?))");
 
