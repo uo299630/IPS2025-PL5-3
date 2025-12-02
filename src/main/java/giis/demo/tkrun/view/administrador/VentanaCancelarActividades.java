@@ -12,17 +12,13 @@ import javax.swing.DefaultListModel;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import giis.demo.tkrun.model.ActividadDto;
-import giis.demo.tkrun.model.MatriculaDto;
 import giis.demo.tkrun.service.ActividadDao;
-import giis.demo.tkrun.service.AvisoDao;
-import giis.demo.tkrun.service.CorreoService;
 import giis.demo.tkrun.service.MatriculaDao;
 
 public class VentanaCancelarActividades extends JFrame {
@@ -36,9 +32,6 @@ public class VentanaCancelarActividades extends JFrame {
 	private List<ActividadDto> actividades;
 	private ActividadDao aDao = new ActividadDao();
 	private MatriculaDao mDao = new MatriculaDao();
-	private AvisoDao avisoDao = new AvisoDao();
-	private CorreoService cs = new CorreoService();
-
 	/**
 	 * Create the frame.
 	 */
@@ -110,40 +103,7 @@ public class VentanaCancelarActividades extends JFrame {
 
 	private void mostrarMatriculados(int index) {
 		ActividadDto a = actividades.get(index);
-		List<MatriculaDto> matriculados = mDao.listarPorActividadActivas(a.getIdActividad());
-
-		StringBuilder sb = new StringBuilder("Matriculados en " + a.getNombre() + ":\n\n");
-		if (matriculados.isEmpty()) {
-			sb.append("No hay matriculados.\n");
-		} else {
-			for (MatriculaDto m : matriculados) {
-				sb.append("DNI: ").append(m.getDniSolicitante()).append(" - Importe: ").append(m.getPrecio())
-						.append(" €\n");
-			}
-		}
-
-		int opcion = JOptionPane.showConfirmDialog(this,
-				sb + "\n¿Desea cancelar esta actividad y devolver los importes?", "Confirmar cancelación",
-				JOptionPane.YES_NO_OPTION);
-
-		if (opcion == JOptionPane.YES_OPTION) {
-			cs.mandaCorreoCancelacionActividad(a.getIdActividad());
-			aDao.cancelarActividad(a.getIdActividad());
-
-			// Nuevo, para gestionar avisos
-			for (MatriculaDto matricula : matriculados) {
-				// Crear el aviso para el matriculado
-				String mensaje = "La actividad '" + a.getNombre() + "' ha sido cancelada. Importe devuelto";
-				avisoDao.crearAvisoCancelacionActividad(matricula.getIdMatricula(), mensaje); // Llamada al método
-				// de AvisoDao
-			}
-
-			JOptionPane.showMessageDialog(this,
-					"La actividad '" + a.getNombre() + "' ha sido cancelada.\n"
-							+ "Se han devuelto los importes a los matriculados.",
-					"Actividad cancelada", JOptionPane.INFORMATION_MESSAGE);
-			cargarActividades();
-		}
+		new VentanaReembolso(a, this).setVisible(true);
 	}
 
 	private class CustomListCellRenderer extends DefaultListCellRenderer {

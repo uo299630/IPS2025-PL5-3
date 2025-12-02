@@ -73,6 +73,13 @@
           <tags>persp.newWizSC:org.eclipse.jdt.junit.wizards.NewTestCaseCreationWizard</tags>
           <tags>persp.actionSet:org.eclipse.jdt.junit.JUnitActionSet</tags>
           <tags>persp.viewSC:org.eclipse.ant.ui.views.AntView</tags>
+          <tags>persp.actionSet:org.eclipse.mylyn.tasks.ui.navigation</tags>
+          <tags>persp.editorOnboardingImageUri:platform:/plugin/org.eclipse.jdt.ui/$nl$/icons/full/onboarding_jperspective.png</tags>
+          <tags>persp.editorOnboardingText:Open a file or drop files here to open them.</tags>
+          <tags>persp.editorOnboardingCommand:Find Actions$$$Ctrl+3</tags>
+          <tags>persp.editorOnboardingCommand:Show Key Assist$$$Ctrl+Shift+L</tags>
+          <tags>persp.editorOnboardingCommand:New$$$Ctrl+N</tags>
+          <tags>persp.editorOnboardingCommand:Open Type$$$Ctrl+Shift+T</tags>
           <children xsi:type="basic:PartSashContainer" xmi:id="_xSslw7mvEfCz36a_HfRF4g" selectedElement="_xSslxLmvEfCz36a_HfRF4g" horizontal="true">
             <children xsi:type="basic:PartSashContainer" xmi:id="_xSslxLmvEfCz36a_HfRF4g" containerData="2500" selectedElement="_xSslxbmvEfCz36a_HfRF4g">
               <children xsi:type="basic:PartStack" xmi:id="_xSslxbmvEfCz36a_HfRF4g" elementId="left" containerData="6000" selectedElement="_xSslxrmvEfCz36a_HfRF4g">
@@ -220,7 +227,7 @@
     <sharedElements xsi:type="basic:Part" xmi:id="_xScuILmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.PackageExplorer" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Package Explorer" iconURI="platform:/plugin/org.eclipse.jdt.ui/icons/full/eview16/package.png" tooltip="" closeable="true">
       <persistedState key="originalCompatibilityViewClass" value="org.eclipse.jdt.internal.ui.packageview.PackageExplorerPart"/>
       <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.jdt.ui"/>
-      <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view group_libraries=&quot;1&quot; layout=&quot;2&quot; linkWithEditor=&quot;0&quot; rootMode=&quot;1&quot; workingSetName=&quot;Aggregate for window 1762282504055&quot;>&#xD;&#xA;&lt;customFilters userDefinedPatternsEnabled=&quot;false&quot;>&#xD;&#xA;&lt;xmlDefinedFilters>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.StaticsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.buildship.ui.packageexplorer.filter.gradle.buildfolder&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.NonJavaProjectsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer_patternFilterId_.*&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.NonSharedProjectsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.SyntheticMembersFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.ContainedLibraryFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.internal.ui.PackageExplorer.HideInnerClassFilesFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.internal.ui.PackageExplorer.EmptyInnerPackageFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.buildship.ui.packageexplorer.filter.gradle.subProject&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.ClosedProjectsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.DeprecatedMembersFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.EmptyLibraryContainerFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.PackageDeclarationFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.ImportDeclarationFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.NonJavaElementFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.LibraryFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.pde.ui.BinaryProjectFilter1&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.CuAndClassFileFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.internal.ui.PackageExplorer.EmptyPackageFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.NonPublicFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.LocalTypesFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.pde.ui.ExternalPluginLibrariesFilter1&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.FieldsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;/xmlDefinedFilters>&#xD;&#xA;&lt;/customFilters>&#xD;&#xA;&lt;/view>"/>
+      <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view group_libraries=&quot;1&quot; layout=&quot;2&quot; linkWithEditor=&quot;0&quot; rootMode=&quot;1&quot; workingSetName=&quot;Aggregate for window 1762282504055&quot;>&#xD;&#xA;&lt;customFilters userDefinedPatternsEnabled=&quot;false&quot;>&#xD;&#xA;&lt;xmlDefinedFilters>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.StaticsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.buildship.ui.packageexplorer.filter.gradle.buildfolder&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.mylyn.java.ui.MembersFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.NonJavaProjectsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer_patternFilterId_.*&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.NonSharedProjectsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.SyntheticMembersFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.ContainedLibraryFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.internal.ui.PackageExplorer.HideInnerClassFilesFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.internal.ui.PackageExplorer.EmptyInnerPackageFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.m2e.MavenModuleFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.buildship.ui.packageexplorer.filter.gradle.subProject&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.ClosedProjectsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.DeprecatedMembersFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.EmptyLibraryContainerFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.PackageDeclarationFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.ImportDeclarationFilter&quot; isEnabled=&quot;true&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.NonJavaElementFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.LibraryFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.CuAndClassFileFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.internal.ui.PackageExplorer.EmptyPackageFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.NonPublicFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.LocalTypesFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;child filterId=&quot;org.eclipse.jdt.ui.PackageExplorer.FieldsFilter&quot; isEnabled=&quot;false&quot;/>&#xD;&#xA;&lt;/xmlDefinedFilters>&#xD;&#xA;&lt;/customFilters>&#xD;&#xA;&lt;/view>"/>
       <tags>View</tags>
       <tags>categoryTag:Java</tags>
       <tags>active</tags>
@@ -356,7 +363,7 @@
         <tags>toolbarSeparator</tags>
         <children xsi:type="menu:ToolBarSeparator" xmi:id="_w-NjgbmvEfCz36a_HfRF4g" elementId="group.file" toBeRendered="false"/>
       </children>
-      <children xsi:type="menu:ToolBar" xmi:id="_w-PYsLmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.workbench.file">
+      <children xsi:type="menu:ToolBar" xmi:id="_w-PYsLmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.workbench.file" visible="false">
         <tags>Draggable</tags>
         <children xsi:type="menu:HandledToolItem" xmi:id="_JIjnoLmwEfCPtZXCc_ojxA" elementId="print" visible="false" iconURI="platform:/plugin/org.eclipse.ui/icons/full/etool16/print_edit.png" tooltip="Print" command="_dddgw7mvEfCz36a_HfRF4g"/>
       </children>
@@ -374,7 +381,7 @@
       <children xsi:type="menu:ToolBar" xmi:id="_xXSx4LmvEfCz36a_HfRF4g" elementId="org.eclipse.debug.ui.launchActionSet">
         <tags>Draggable</tags>
       </children>
-      <children xsi:type="menu:ToolBar" xmi:id="_xTpoALmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.JavaElementCreationActionSet">
+      <children xsi:type="menu:ToolBar" xmi:id="_xTpoALmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.JavaElementCreationActionSet" visible="false">
         <tags>Draggable</tags>
       </children>
       <children xsi:type="menu:ToolBar" xmi:id="_xW9asLmvEfCz36a_HfRF4g" elementId="org.eclipse.search.searchActionSet">
@@ -456,11 +463,8 @@
     <bindings xmi:id="_deATRbmvEfCz36a_HfRF4g" keySequence="CTRL+INSERT" command="_ddZ2VbmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deATUrmvEfCz36a_HfRF4g" keySequence="CTRL+PAGE_UP" command="_dddg4bmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deATU7mvEfCz36a_HfRF4g" keySequence="CTRL+PAGE_DOWN" command="_ddc5p7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deATVbmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+F1" command="_ddbrh7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deATVrmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+F2" command="_ddbEhbmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deATV7mvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+F3" command="_dddg0LmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deA6UbmvEfCz36a_HfRF4g" keySequence="SHIFT+DEL" command="_ddc6DbmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deA6XLmvEfCz36a_HfRF4g" keySequence="ALT+CTRL+SHIFT+F9" command="_dddhQ7mvEfCz36a_HfRF4g"/>
   </bindingTables>
   <bindingTables xmi:id="_ddyQ0LmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.textEditorScope" bindingContext="_ddkOYrmvEfCz36a_HfRF4g">
     <bindings xmi:id="_dd1UILmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+CR" command="_dddgzrmvEfCz36a_HfRF4g"/>
@@ -486,7 +490,6 @@
     <bindings xmi:id="_dd93CrmvEfCz36a_HfRF4g" keySequence="ALT+ARROW_DOWN" command="_ddcSo7mvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd-eErmvEfCz36a_HfRF4g" keySequence="SHIFT+END" command="_dddhJLmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd-eGrmvEfCz36a_HfRF4g" keySequence="SHIFT+HOME" command="_dddg_bmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd_FIrmvEfCz36a_HfRF4g" keySequence="F12" command="_ddZPS7mvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_FI7mvEfCz36a_HfRF4g" keySequence="END" command="_dddg8LmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_FJLmvEfCz36a_HfRF4g" keySequence="INSERT" command="_ddadabmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_FKrmvEfCz36a_HfRF4g" keySequence="F2" command="_ddc5qbmvEfCz36a_HfRF4g"/>
@@ -511,12 +514,14 @@
     <bindings xmi:id="_deA6W7mvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+NUMPAD_DIVIDE" command="_ddadbLmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deBhZ7mvEfCz36a_HfRF4g" keySequence="ALT+/" command="_dddhLrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deBha7mvEfCz36a_HfRF4g" keySequence="SHIFT+CR" command="_dddhJ7mvEfCz36a_HfRF4g"/>
+    <bindings xmi:id="_dy_LYM8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+C" command="_dyeOAM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dy_ycs8REfCndoGZjwssiw" keySequence="CTRL+T" command="_dye1Qc8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dy_ydM8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+/" command="_dyeOHs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzBnoM8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+\" command="_dye1Gc8REfCndoGZjwssiw"/>
   </bindingTables>
   <bindingTables xmi:id="_dd17MLmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.contexts.window" bindingContext="_b1SB_LmvEfCz36a_HfRF4g">
-    <bindings xmi:id="_dd17MbmvEfCz36a_HfRF4g" keySequence="ALT+CTRL+SHIFT+A" command="_ddcSqLmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd17M7mvEfCz36a_HfRF4g" keySequence="ALT+CTRL+SHIFT+T" command="_ddadeLmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd17NLmvEfCz36a_HfRF4g" keySequence="ALT+CTRL+SHIFT+L" command="_ddZ2sbmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd17NbmvEfCz36a_HfRF4g" keySequence="ALT+CTRL+SHIFT+M" command="_dddhRbmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd3JULmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+Q O" command="_ddbrj7mvEfCz36a_HfRF4g">
       <parameters xmi:id="_dd3JUbmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.ui.views.ContentOutline"/>
     </bindings>
@@ -558,7 +563,6 @@
     <bindings xmi:id="_dd4Xe7mvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+N" command="_ddZ2crmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd4XfLmvEfCz36a_HfRF4g" keySequence="CTRL+." command="_ddeH6rmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd4Xf7mvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+O" command="_dddhS7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd4-gbmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+A" command="_ddbrormvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd4-hLmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+B" command="_ddbrgbmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd4-hbmvEfCz36a_HfRF4g" keySequence="CTRL+#" command="_ddadermvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd4-i7mvEfCz36a_HfRF4g" keySequence="ALT+CTRL+T" command="_ddZPWLmvEfCz36a_HfRF4g"/>
@@ -586,7 +590,6 @@
     <bindings xmi:id="_dd7awLmvEfCz36a_HfRF4g" keySequence="CTRL+M" command="_ddc51bmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd7aw7mvEfCz36a_HfRF4g" keySequence="CTRL+N" command="_ddeu0LmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd7a0bmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+R" command="_ddeIBLmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd7a0rmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+R" command="_ddZ2ormvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd7a07mvEfCz36a_HfRF4g" keySequence="CTRL+B" command="_ddZ2prmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd8B0LmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+Q B" command="_ddbrj7mvEfCz36a_HfRF4g">
       <parameters xmi:id="_dd8B0bmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.debug.ui.BreakpointView"/>
@@ -636,7 +639,6 @@
     <bindings xmi:id="_dd_sNLmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+F6" command="_ddadsrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_sOLmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+X J" command="_ddcSl7mvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_sOrmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+X A" command="_ddZ2m7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd_sO7mvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+X E" command="_ddbEfrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_sPLmvEfCz36a_HfRF4g" keySequence="CTRL+F7" command="_ddZ2VrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_sPbmvEfCz36a_HfRF4g" keySequence="CTRL+F8" command="_ddcS7rmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deATQLmvEfCz36a_HfRF4g" keySequence="CTRL+F11" command="_dddg9rmvEfCz36a_HfRF4g"/>
@@ -644,8 +646,6 @@
     <bindings xmi:id="_deATSrmvEfCz36a_HfRF4g" keySequence="CTRL+F6" command="_ddbEdrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deATS7mvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+F7" command="_ddcSrbmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deATTLmvEfCz36a_HfRF4g" keySequence="ALT+CTRL+X G" command="_dddhNrmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deA6UrmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+X O" command="_ddadkLmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deA6VbmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+X P" command="_ddeH1LmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deA6VrmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+NUMPAD_MULTIPLY" command="_ddadobmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deA6WLmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+X Q" command="_ddcSubmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deA6WbmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+X T" command="_dddhSbmvEfCz36a_HfRF4g"/>
@@ -662,13 +662,27 @@
     <bindings xmi:id="_deBhcLmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+E P" command="_ddZPTrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deBhc7mvEfCz36a_HfRF4g" keySequence="ALT+CR" command="_ddc5u7mvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deCIcLmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+E R" command="_ddcSzbmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deCIcbmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+D E" command="_ddeu57mvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deCIcrmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+D A" command="_ddc5-rmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deCIc7mvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+D T" command="_ddZ2XrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deCIdLmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+D J" command="_ddcS5bmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deCIdbmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+D O" command="_ddZ2XLmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deCIdrmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+D P" command="_dddgubmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deCId7mvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+D Q" command="_ddeH6bmvEfCz36a_HfRF4g"/>
+    <bindings xmi:id="_dy99QM8REfCndoGZjwssiw" keySequence="ALT+SHIFT+Q K" command="_ddbrj7mvEfCz36a_HfRF4g">
+      <parameters xmi:id="_dy99Qc8REfCndoGZjwssiw" elementId="org.eclipse.ui.views.showView.viewId" name="org.eclipse.ui.views.showView.viewId" value="org.eclipse.mylyn.tasks.ui.views.tasks"/>
+    </bindings>
+    <bindings xmi:id="_dy-kVM8REfCndoGZjwssiw" keySequence="ALT+CTRL+P" command="_dyeOCs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dy_ydc8REfCndoGZjwssiw" keySequence="ALT+SHIFT+P" command="_dye1Ic8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzBAkM8REfCndoGZjwssiw" keySequence="ALT+SHIFT+H" command="_dyeOHM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzBAk88REfCndoGZjwssiw" keySequence="ALT+SHIFT+K" command="_dyeOKs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzCOs88REfCndoGZjwssiw" keySequence="ALT+F5" command="_dyeOLs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzC1ws8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+F9" command="_dyeOLc8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzDc0M8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+F12" command="_dyeOA88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzDc0c8REfCndoGZjwssiw" keySequence="ALT+SHIFT+X M" command="_dyeOL88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzED4s8REfCndoGZjwssiw" keySequence="CTRL+F9" command="_dyeODs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzED488REfCndoGZjwssiw" keySequence="CTRL+F12" command="_dyeODM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzEq8M8REfCndoGZjwssiw" keySequence="ALT+CTRL+SHIFT+ARROW_UP" command="_dye1Hs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzEq8c8REfCndoGZjwssiw" keySequence="ALT+CTRL+SHIFT+ARROW_DOWN" command="_dye1Ss8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzEq8s8REfCndoGZjwssiw" keySequence="ALT+CTRL+SHIFT+ARROW_RIGHT" command="_dye1Gs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzFSAM8REfCndoGZjwssiw" keySequence="ALT+CTRL+SHIFT+F12" command="_dye1Pc8REfCndoGZjwssiw"/>
   </bindingTables>
   <bindingTables xmi:id="_dd3JUrmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.javaEditorScope" bindingContext="_ddkOc7mvEfCz36a_HfRF4g">
     <bindings xmi:id="_dd3JU7mvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+P" command="_ddcSrLmvEfCz36a_HfRF4g"/>
@@ -698,29 +712,14 @@
     <bindings xmi:id="_deBhY7mvEfCz36a_HfRF4g" keySequence="CTRL+2 T" command="_ddZ2dLmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deBhZLmvEfCz36a_HfRF4g" keySequence="CTRL+2 L" command="_ddadhrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_deBhZbmvEfCz36a_HfRF4g" keySequence="CTRL+2 M" command="_dddg9LmvEfCz36a_HfRF4g"/>
+    <bindings xmi:id="_dy5r0M8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+T" command="_ddc6DLmvEfCz36a_HfRF4g"/>
+    <bindings xmi:id="_dzAZgM8REfCndoGZjwssiw" keySequence="ALT+SHIFT+R" command="_ddeIBLmvEfCz36a_HfRF4g"/>
   </bindingTables>
-  <bindingTables xmi:id="_dd3JVLmvEfCz36a_HfRF4g" elementId="org.eclipse.wst.sse.ui.structuredTextEditorScope" bindingContext="_ddkOd7mvEfCz36a_HfRF4g">
-    <bindings xmi:id="_dd3JVbmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+P" command="_ddZ2hrmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd4-g7mvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+A" command="_ddevAbmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd4-ibmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+C" command="_dddhILmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd4-k7mvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+F" command="_ddeIAbmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd6Ms7mvEfCz36a_HfRF4g" keySequence="CTRL+I" command="_dddgx7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd7ay7mvEfCz36a_HfRF4g" keySequence="CTRL+O" command="_ddZ2pLmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd7azbmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+/" command="_ddZ2b7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd93BrmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+\" command="_ddbEhLmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd_FLrmvEfCz36a_HfRF4g" keySequence="F3" command="_ddZ2f7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd_sP7mvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+ARROW_UP" command="_ddcSm7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd_sQbmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+ARROW_DOWN" command="_ddcSwbmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd_sRbmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+ARROW_LEFT" command="_ddadZ7mvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_deATQrmvEfCz36a_HfRF4g" keySequence="ALT+SHIFT+ARROW_RIGHT" command="_ddadkrmvEfCz36a_HfRF4g"/>
-  </bindingTables>
+  <bindingTables xmi:id="_dd3JVLmvEfCz36a_HfRF4g" elementId="org.eclipse.wst.sse.ui.structuredTextEditorScope" bindingContext="_ddkOd7mvEfCz36a_HfRF4g"/>
   <bindingTables xmi:id="_dd3JWbmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.classFileEditorScope" bindingContext="_ddkObrmvEfCz36a_HfRF4g">
     <bindings xmi:id="_dd3JWrmvEfCz36a_HfRF4g" keySequence="CTRL+1" command="_ddeH-7mvEfCz36a_HfRF4g"/>
   </bindingTables>
-  <bindingTables xmi:id="_dd3JXLmvEfCz36a_HfRF4g" elementId="org.eclipse.wb.core.java.editorScope" bindingContext="_ddkOZLmvEfCz36a_HfRF4g">
-    <bindings xmi:id="_dd3JXbmvEfCz36a_HfRF4g" keySequence="ALT+CTRL+A" command="_ddeH4rmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd4-grmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+A" command="_ddeH4rmvEfCz36a_HfRF4g"/>
-  </bindingTables>
+  <bindingTables xmi:id="_dd3JXLmvEfCz36a_HfRF4g" elementId="org.eclipse.wb.core.java.editorScope" bindingContext="_ddkOZLmvEfCz36a_HfRF4g"/>
   <bindingTables xmi:id="_dd3wabmvEfCz36a_HfRF4g" elementId="org.eclipse.tm.terminal.EditContext" bindingContext="_ddkOYLmvEfCz36a_HfRF4g">
     <bindings xmi:id="_dd3warmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+V" command="_dddhBrmvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd4-iLmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+C" command="_ddc5rrmvEfCz36a_HfRF4g"/>
@@ -741,13 +740,16 @@
     <bindings xmi:id="_dd-eFbmvEfCz36a_HfRF4g" keySequence="SHIFT+F2" command="_ddZ2q7mvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_FK7mvEfCz36a_HfRF4g" keySequence="F3" command="_ddZ2YbmvEfCz36a_HfRF4g"/>
   </bindingTables>
-  <bindingTables xmi:id="_dd4-kbmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.ui.pdeEditorContext" bindingContext="_ddkOaLmvEfCz36a_HfRF4g">
-    <bindings xmi:id="_dd4-krmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+F" command="_ddadjbmvEfCz36a_HfRF4g"/>
-    <bindings xmi:id="_dd7ayrmvEfCz36a_HfRF4g" keySequence="CTRL+O" command="_ddbEcLmvEfCz36a_HfRF4g"/>
-  </bindingTables>
+  <bindingTables xmi:id="_dd4-kbmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.ui.pdeEditorContext" bindingContext="_ddkOaLmvEfCz36a_HfRF4g"/>
   <bindingTables xmi:id="_dd5lkbmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.genericeditor.genericEditorContext" bindingContext="_ddkObbmvEfCz36a_HfRF4g">
     <bindings xmi:id="_dd5lkrmvEfCz36a_HfRF4g" keySequence="CTRL+SHIFT+G" command="_dddg77mvEfCz36a_HfRF4g"/>
     <bindings xmi:id="_dd_FLbmvEfCz36a_HfRF4g" keySequence="F3" command="_dddg2bmvEfCz36a_HfRF4g"/>
+    <bindings xmi:id="_dy5Exc8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+P" command="_dyeOJs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dy_LYs8REfCndoGZjwssiw" keySequence="ALT+CTRL+H" command="_dye1NM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzAZgc8REfCndoGZjwssiw" keySequence="ALT+SHIFT+R" command="_ddZ2ormvEfCz36a_HfRF4g"/>
+    <bindings xmi:id="_dzC1wM8REfCndoGZjwssiw" keySequence="F4" command="_dydm8c8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzDc0s8REfCndoGZjwssiw" keySequence="ALT+SHIFT+ARROW_UP" command="_dye1Fs8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzED4M8REfCndoGZjwssiw" keySequence="ALT+SHIFT+ARROW_DOWN" command="_dye1F88REfCndoGZjwssiw"/>
   </bindingTables>
   <bindingTables xmi:id="_dd5lm7mvEfCz36a_HfRF4g" elementId="org.eclipse.debug.ui.memoryview" bindingContext="_ddkObLmvEfCz36a_HfRF4g">
     <bindings xmi:id="_dd5lnLmvEfCz36a_HfRF4g" keySequence="ALT+CTRL+M" command="_dddhR7mvEfCz36a_HfRF4g"/>
@@ -855,6 +857,44 @@
   <bindingTables xmi:id="_xSaR5bmvEfCz36a_HfRF4g" bindingContext="_xSaR5LmvEfCz36a_HfRF4g"/>
   <bindingTables xmi:id="_xSaR57mvEfCz36a_HfRF4g" bindingContext="_xSaR5rmvEfCz36a_HfRF4g"/>
   <bindingTables xmi:id="_xSa48bmvEfCz36a_HfRF4g" bindingContext="_xSa48LmvEfCz36a_HfRF4g"/>
+  <bindingTables xmi:id="_dy5EwM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.views.tasks" bindingContext="_dyn_AM8REfCndoGZjwssiw">
+    <bindings xmi:id="_dy5Ewc8REfCndoGZjwssiw" keySequence="CTRL+CR" command="_dyeOG88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dy_ycM8REfCndoGZjwssiw" keySequence="ALT+SHIFT+C" command="_dye1EM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzAZgs8REfCndoGZjwssiw" keySequence="ALT+SHIFT+R" command="_dyeOLM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzAZhc8REfCndoGZjwssiw" keySequence="ALT+SHIFT+U" command="_dye1K88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzBAkc8REfCndoGZjwssiw" keySequence="ALT+SHIFT+I" command="_dyeOKc8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzCOsM8REfCndoGZjwssiw" keySequence="ALT+ARROW_UP" command="_dye1Is8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzCOsc8REfCndoGZjwssiw" keySequence="ALT+ARROW_DOWN" command="_dyeOHc8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzCOss8REfCndoGZjwssiw" keySequence="SHIFT+INSERT" command="_dyeOC88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzCOtM8REfCndoGZjwssiw" keySequence="INSERT" command="_dyeOJ88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzC1wc8REfCndoGZjwssiw" keySequence="F4" command="_dyeOB88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzDc088REfCndoGZjwssiw" keySequence="ALT+SHIFT+ARROW_UP" command="_dye1Mc8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzED4c8REfCndoGZjwssiw" keySequence="ALT+SHIFT+ARROW_DOWN" command="_dyeOK88REfCndoGZjwssiw"/>
+  </bindingTables>
+  <bindingTables xmi:id="_dy5Ew88REfCndoGZjwssiw" elementId="org.eclipse.core.runtime.xml" bindingContext="_dy5Ews8REfCndoGZjwssiw">
+    <bindings xmi:id="_dy5ExM8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+P" command="_dye1M88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dy_LYc8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+D" command="_dyeOM88REfCndoGZjwssiw"/>
+  </bindingTables>
+  <bindingTables xmi:id="_dy-kUM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.editors.task" bindingContext="_dyn_Ac8REfCndoGZjwssiw">
+    <bindings xmi:id="_dy-kUc8REfCndoGZjwssiw" keySequence="CTRL+SHIFT+M" command="_dyeOBM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dy_ycc8REfCndoGZjwssiw" keySequence="ALT+SHIFT+C" command="_dye1EM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dy_yc88REfCndoGZjwssiw" keySequence="CTRL+O" command="_dye1P88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzAZg88REfCndoGZjwssiw" keySequence="ALT+SHIFT+R" command="_dyeOLM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzAZhM8REfCndoGZjwssiw" keySequence="ALT+SHIFT+S" command="_dyeOIM8REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzAZhs8REfCndoGZjwssiw" keySequence="ALT+SHIFT+U" command="_dye1K88REfCndoGZjwssiw"/>
+    <bindings xmi:id="_dzBAks8REfCndoGZjwssiw" keySequence="ALT+SHIFT+I" command="_dyeOKc8REfCndoGZjwssiw"/>
+  </bindingTables>
+  <bindingTables xmi:id="_dy-kUs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.wikitext.tasks.ui.markupSourceContext" bindingContext="_dyn_As8REfCndoGZjwssiw">
+    <bindings xmi:id="_dy-kU88REfCndoGZjwssiw" keySequence="CTRL+SHIFT+O" command="_ddZ2jrmvEfCz36a_HfRF4g"/>
+  </bindingTables>
+  <bindingTables xmi:id="_dzED5M8REfCndoGZjwssiw" elementId="org.eclipse.ui.console.ConsoleView" bindingContext="_ddkOa7mvEfCz36a_HfRF4g">
+    <bindings xmi:id="_dzED5c8REfCndoGZjwssiw" keySequence="CTRL+INSERT" command="_dye1H88REfCndoGZjwssiw"/>
+  </bindingTables>
+  <bindingTables xmi:id="_eCkfgc8REfCndoGZjwssiw" bindingContext="_eCkfgM8REfCndoGZjwssiw"/>
+  <bindingTables xmi:id="_eClGkc8REfCndoGZjwssiw" bindingContext="_eClGkM8REfCndoGZjwssiw"/>
+  <bindingTables xmi:id="_eClGk88REfCndoGZjwssiw" bindingContext="_eClGks8REfCndoGZjwssiw"/>
+  <bindingTables xmi:id="_eCltoc8REfCndoGZjwssiw" bindingContext="_eCltoM8REfCndoGZjwssiw"/>
+  <bindingTables xmi:id="_eClto88REfCndoGZjwssiw" bindingContext="_eCltos8REfCndoGZjwssiw"/>
   <rootContext xmi:id="_b1SB-7mvEfCz36a_HfRF4g" elementId="org.eclipse.ui.contexts.dialogAndWindow" contributorURI="platform:/plugin/org.eclipse.platform" name="In Dialogs and Windows" description="Either a dialog or a window is open">
     <children xmi:id="_b1SB_LmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.contexts.window" contributorURI="platform:/plugin/org.eclipse.platform" name="In Windows" description="A window is open">
       <children xmi:id="_b1SB_bmvEfCz36a_HfRF4g" elementId="org.eclipse.e4.ui.contexts.views" contributorURI="platform:/plugin/org.eclipse.platform" name="%bindingcontext.name.bindingView"/>
@@ -869,6 +909,7 @@
         <children xmi:id="_ddkOc7mvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.javaEditorScope" name="Editing Java Source" description="Editing Java Source Context"/>
         <children xmi:id="_ddkOdbmvEfCz36a_HfRF4g" elementId="org.eclipse.mylyn.internal.wikitext.ui.editor.basicMarkupSourceContext" name="WikiText Markup Source Context" description="WikiText markup editing context">
           <children xmi:id="_ddkOdrmvEfCz36a_HfRF4g" elementId="org.eclipse.mylyn.wikitext.ui.editor.markupSourceContext" name="WikiText Markup Source Context" description="WikiText markup editing context"/>
+          <children xmi:id="_dyn_As8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.wikitext.tasks.ui.markupSourceContext" name="Task Markup Editor Source Context"/>
         </children>
         <children xmi:id="_ddkOd7mvEfCz36a_HfRF4g" elementId="org.eclipse.wst.sse.ui.structuredTextEditorScope" name="Editing in Structured Text Editors" description="Editing in Structured Text Editors">
           <children xmi:id="_ddkOeLmvEfCz36a_HfRF4g" elementId="org.eclipse.wst.sse.comments" name="Source Comments in Structured Text Editors" description="Source Comments in Structured Text Editors"/>
@@ -876,6 +917,7 @@
         </children>
         <children xmi:id="_ddkOermvEfCz36a_HfRF4g" elementId="org.eclipse.ant.ui.AntEditorScope" name="Editing Ant Buildfiles" description="Editing Ant Buildfiles Context"/>
         <children xmi:id="_ddkOfbmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.propertiesEditorScope" name="Editing Properties Files" description="Editing Properties Files Context"/>
+        <children xmi:id="_dyn_Ac8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.editors.task" name="In Tasks Editor"/>
       </children>
       <children xmi:id="_ddkOZrmvEfCz36a_HfRF4g" elementId="org.eclipse.debug.ui.console" name="In I/O Console" description="In I/O console"/>
       <children xmi:id="_ddkOZ7mvEfCz36a_HfRF4g" elementId="org.eclipse.tm.terminal.view.ui.TerminalsView" name="In Terminal View" description="Show modified keyboard shortcuts in context menu"/>
@@ -892,6 +934,7 @@
       <children xmi:id="_ddkOfrmvEfCz36a_HfRF4g" elementId="org.eclipse.egit.ui.RepositoriesView" name="In Git Repositories View">
         <children xmi:id="_ddkOf7mvEfCz36a_HfRF4g" elementId="org.eclipse.egit.ui.RepositoriesView.SingleRepository" name="In Git Repositories View"/>
       </children>
+      <children xmi:id="_dyn_AM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.views.tasks" name="In Tasks View"/>
     </children>
     <children xmi:id="_b1SB_rmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.contexts.dialog" contributorURI="platform:/plugin/org.eclipse.platform" name="In Dialogs" description="A dialog is open"/>
   </rootContext>
@@ -931,59 +974,12 @@
   <rootContext xmi:id="_xSaR5LmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.actionSet.openFiles" name="Auto::org.eclipse.ui.actionSet.openFiles"/>
   <rootContext xmi:id="_xSaR5rmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.edit.text.actionSet.presentation" name="Auto::org.eclipse.ui.edit.text.actionSet.presentation"/>
   <rootContext xmi:id="_xSa48LmvEfCz36a_HfRF4g" elementId="org.eclipse.wb.core.ui.actionset" name="Auto::org.eclipse.wb.core.ui.actionset"/>
-  <descriptors xmi:id="_I3tvQLmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.parts.PreferenceSpyPart" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences" label="Preference Spy" iconURI="platform:/plugin/org.eclipse.pde.spy.preferences/$nl$/icons/preference_spy.png" category="Eclipse Runtime Spies" closeable="true" contributionURI="bundleclass://org.eclipse.pde.spy.preferences/org.eclipse.pde.spy.preferences.parts.PreferenceSpyPart" description="Spy to display preferences">
-    <persistedState key="perstistState" value="false"/>
-    <tags>View</tags>
-    <tags>Spy</tags>
-    <tags>categoryTag:Eclipse Runtime Spies</tags>
-    <toolbar xmi:id="_I3tvRrmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.toolbar" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences">
-      <children xsi:type="menu:ToolControl" xmi:id="_I3tvR7mwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.toolcontrol.layout" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences" contributionURI="bundleclass://org.eclipse.pde.spy.preferences/org.eclipse.pde.spy.preferences.handler.ToggleLayoutControl"/>
-      <children xsi:type="menu:ToolBarSeparator" xmi:id="_I3tvSLmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.toolbarseparator.0" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences"/>
-      <children xsi:type="menu:HandledToolItem" xmi:id="_I3tvSbmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.handledtoolitem.showall" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences" iconURI="platform:/plugin/org.eclipse.pde.spy.preferences/icons/show_all_preferences.png">
-        <command href="platform:/plugin/org.eclipse.pde.spy.preferences/fragment.e4xmi#_ufxRsHY2EeSuTdKDH5hMwg"/>
-      </children>
-      <children xsi:type="menu:ToolControl" xmi:id="_I3tvSrmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.toolcontrol.trace" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences" contributionURI="bundleclass://org.eclipse.pde.spy.preferences/org.eclipse.pde.spy.preferences.handler.TogglePreferenceTraceControl"/>
-      <children xsi:type="menu:ToolBarSeparator" xmi:id="_I3tvS7mwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.toolbarseparator.1" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences"/>
-      <children xsi:type="menu:HandledToolItem" xmi:id="_I3tvTLmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.handledtoolitem.expandall" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences" iconURI="platform:/plugin/org.eclipse.pde.spy.preferences/icons/expandall.png">
-        <command href="platform:/plugin/org.eclipse.pde.spy.preferences/fragment.e4xmi#_4NM_IH_gEeSk-4v3KnNHPw"/>
-      </children>
-      <children xsi:type="menu:HandledToolItem" xmi:id="_I3tvTbmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.handledtoolitem.collapseall" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences" iconURI="platform:/plugin/org.eclipse.pde.spy.preferences/icons/collapseall.png">
-        <command href="platform:/plugin/org.eclipse.pde.spy.preferences/fragment.e4xmi#_68UQwH_gEeSk-4v3KnNHPw"/>
-      </children>
-      <children xsi:type="menu:ToolBarSeparator" xmi:id="_I3tvTrmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.toolbarseparator.2" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences"/>
-      <children xsi:type="menu:HandledToolItem" xmi:id="_I3tvT7mwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.handledtoolitem.removeentry" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences" iconURI="platform:/plugin/org.eclipse.pde.spy.preferences/icons/remove_co.png">
-        <command href="platform:/plugin/org.eclipse.pde.spy.preferences/fragment.e4xmi#_iGEkYGxiEeSQ7v0akw7aRA"/>
-      </children>
-      <children xsi:type="menu:HandledToolItem" xmi:id="_I3tvULmwEfCPtZXCc_ojxA" elementId="org.eclipse.pde.spy.preferences.handledtoolitem.removeall" contributorURI="platform:/plugin/org.eclipse.pde.spy.preferences" iconURI="platform:/plugin/org.eclipse.pde.spy.preferences/icons/removeall_co.png">
-        <command href="platform:/plugin/org.eclipse.pde.spy.preferences/fragment.e4xmi#_eBGTEGxiEeSQ7v0akw7aRA"/>
-      </children>
-    </toolbar>
-  </descriptors>
-  <descriptors xmi:id="_vwt1oLmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.spy.bundle.BundleSpyPart" contributorURI="platform:/plugin/org.eclipse.pde.spy.bundle" label="Bundle Spy" iconURI="platform:/plugin/org.eclipse.pde.spy.bundle/$nl$/icons/osgi.png" category="Eclipse Runtime Spies" closeable="true" contributionURI="bundleclass://org.eclipse.pde.spy.bundle/org.eclipse.pde.spy.bundle.BundleSpyPart" description="Bundle Spy to display all bundles and their states">
-    <tags>View</tags>
-    <tags>Spy</tags>
-    <tags>categoryTag:Eclipse Runtime Spies</tags>
-  </descriptors>
-  <descriptors xmi:id="_vwvDwrmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.spy.context.ContextSpyPart" contributorURI="platform:/plugin/org.eclipse.pde.spy.context" label="Context Spy" iconURI="platform:/plugin/org.eclipse.pde.spy.context/$nl$/icons/annotation_obj.png" category="Eclipse Runtime Spies" closeable="true" contributionURI="bundleclass://org.eclipse.pde.spy.context/org.eclipse.pde.spy.context.ContextSpyPart" description="Context Spy to understand what is behind the scene of injection">
-    <tags>View</tags>
-    <tags>Spy</tags>
-    <tags>categoryTag:Eclipse Runtime Spies</tags>
-  </descriptors>
-  <descriptors xmi:id="_vwwR4rmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.spy.css.CssSpyPart" contributorURI="platform:/plugin/org.eclipse.pde.spy.css" label="CSS Spy" iconURI="platform:/plugin/org.eclipse.pde.spy.css/$nl$/icons/cssspy.png" category="Eclipse Runtime Spies" closeable="true" contributionURI="bundleclass://org.eclipse.pde.spy.css/org.eclipse.pde.spy.css.CssSpyPart" description="Open CSS Spy">
-    <tags>View</tags>
-    <tags>Spy</tags>
-    <tags>categoryTag:Eclipse Runtime Spies</tags>
-  </descriptors>
-  <descriptors xmi:id="_vww48rmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.spy.css.CSSScratchPadPart" contributorURI="platform:/plugin/org.eclipse.pde.spy.css" label="CSS Scratch Pad" iconURI="platform:/plugin/org.eclipse.pde.spy.css/$nl$/icons/css_scratchpad.png" category="Eclipse Runtime Spies" closeable="true" contributionURI="bundleclass://org.eclipse.pde.spy.css/org.eclipse.pde.spy.css.CSSScratchPadPart" description="Open CSS Scratch Pad">
-    <tags>View</tags>
-    <tags>Spy</tags>
-    <tags>categoryTag:Eclipse Runtime Spies</tags>
-  </descriptors>
-  <descriptors xmi:id="_vwxgAbmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.spy.model.ModelSpyPart" contributorURI="platform:/plugin/org.eclipse.pde.spy.model" label="Model Spy" iconURI="platform:/plugin/org.eclipse.pde.spy.model/$nl$/icons/full/obj16/application_lightning.png" category="Eclipse Runtime Spies" closeable="true" contributionURI="bundleclass://org.eclipse.pde.spy.model/org.eclipse.pde.spy.model.ModelSpyPart" description="Open the live model spy">
-    <tags>View</tags>
-    <tags>Spy</tags>
-    <tags>categoryTag:Eclipse Runtime Spies</tags>
-  </descriptors>
+  <rootContext xmi:id="_dy5Ews8REfCndoGZjwssiw" elementId="org.eclipse.core.runtime.xml" name="Auto::org.eclipse.core.runtime.xml"/>
+  <rootContext xmi:id="_eCkfgM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.actionSet" name="Auto::org.eclipse.mylyn.context.ui.actionSet"/>
+  <rootContext xmi:id="_eClGkM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.java.actionSet" name="Auto::org.eclipse.mylyn.java.actionSet"/>
+  <rootContext xmi:id="_eClGks8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.java.actionSet.browsing" name="Auto::org.eclipse.mylyn.java.actionSet.browsing"/>
+  <rootContext xmi:id="_eCltoM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.navigation" name="Auto::org.eclipse.mylyn.tasks.ui.navigation"/>
+  <rootContext xmi:id="_eCltos8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.navigation.additions" name="Auto::org.eclipse.mylyn.tasks.ui.navigation.additions"/>
   <descriptors xmi:id="_v1oK0LmvEfCz36a_HfRF4g" elementId="org.eclipse.e4.ui.compatibility.editor" allowMultiple="true" category="org.eclipse.e4.primaryDataStack" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor">
     <tags>Editor</tags>
     <tags>removeOnHide</tags>
@@ -1173,48 +1169,6 @@
     <tags>View</tags>
     <tags>categoryTag:Oomph</tags>
   </descriptors>
-  <descriptors xmi:id="_wnqEsLmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.api.tools.ui.views.apitooling.views.apitoolingview" label="API Tools" iconURI="platform:/plugin/org.eclipse.pde.api.tools.ui/icons/full/obj16/api_tools.png" tooltip="" category="API Tools" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.pde.api.tools.ui.internal.views.APIToolingView"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.pde.api.tools.ui"/>
-    <tags>View</tags>
-    <tags>categoryTag:API Tools</tags>
-  </descriptors>
-  <descriptors xmi:id="_wnqEsbmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.runtime.RegistryBrowser" label="Plug-in Registry" iconURI="platform:/plugin/org.eclipse.pde.runtime/icons/eview16/registry.png" tooltip="" category="Plug-in Development" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.pde.internal.runtime.registry.RegistryBrowser"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.pde.runtime"/>
-    <tags>View</tags>
-    <tags>categoryTag:Plug-in Development</tags>
-  </descriptors>
-  <descriptors xmi:id="_wnqrwLmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.ui.PluginsView" label="Plug-ins" iconURI="platform:/plugin/org.eclipse.pde.ui/icons/eview16/plugin_depend.png" tooltip="" category="Plug-in Development" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.pde.internal.ui.views.plugins.PluginsView"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.pde.ui"/>
-    <tags>View</tags>
-    <tags>categoryTag:Plug-in Development</tags>
-  </descriptors>
-  <descriptors xmi:id="_wnqrwbmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.ui.FeaturesView" label="Features" iconURI="platform:/plugin/org.eclipse.pde.ui/icons/obj16/feature_obj.png" tooltip="" category="Plug-in Development" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.pde.internal.ui.views.features.FeaturesView"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.pde.ui"/>
-    <tags>View</tags>
-    <tags>categoryTag:Plug-in Development</tags>
-  </descriptors>
-  <descriptors xmi:id="_wnqrwrmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.ui.DependenciesView" label="Plug-in Dependencies" iconURI="platform:/plugin/org.eclipse.pde.ui/icons/obj16/req_plugins_obj.png" tooltip="" category="Plug-in Development" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.pde.internal.ui.views.dependencies.DependenciesView"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.pde.ui"/>
-    <tags>View</tags>
-    <tags>categoryTag:Plug-in Development</tags>
-  </descriptors>
-  <descriptors xmi:id="_wnrS0LmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.ui.TargetPlatformState" label="Target Platform State" iconURI="platform:/plugin/org.eclipse.pde.ui/icons/obj16/target_profile_xml_obj.png" tooltip="" category="Plug-in Development" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.pde.internal.ui.views.target.TargetStateView"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.pde.ui"/>
-    <tags>View</tags>
-    <tags>categoryTag:Plug-in Development</tags>
-  </descriptors>
-  <descriptors xmi:id="_wnrS0bmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.ui.ImageBrowserView" label="Plug-in Image Browser" iconURI="platform:/plugin/org.eclipse.pde.ui/icons/obj16/psearch_obj.png" tooltip="" category="Plug-in Development" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.pde.internal.ui.views.imagebrowser.ImageBrowserView"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.pde.ui"/>
-    <tags>View</tags>
-    <tags>categoryTag:Plug-in Development</tags>
-  </descriptors>
   <descriptors xmi:id="_wnsg8LmvEfCz36a_HfRF4g" elementId="org.eclipse.search.ui.views.SearchView" label="Search" iconURI="platform:/plugin/org.eclipse.search/icons/full/eview16/searchres.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
     <persistedState key="originalCompatibilityViewClass" value="org.eclipse.search2.internal.ui.SearchView"/>
     <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.search"/>
@@ -1279,12 +1233,6 @@
     <tags>View</tags>
     <tags>categoryTag:General</tags>
   </descriptors>
-  <descriptors xmi:id="_wnz1sLmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.views.ResourceNavigator" label="Navigator (Deprecated)" iconURI="platform:/plugin/org.eclipse.ui.ide/icons/full/eview16/filenav_nav.png" tooltip="" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.views.navigator.ResourceNavigator"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.ide"/>
-    <tags>View</tags>
-    <tags>categoryTag:General</tags>
-  </descriptors>
   <descriptors xmi:id="_wnz1sbmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.views.BookmarkView" label="Bookmarks" iconURI="platform:/plugin/org.eclipse.ui.ide/icons/full/eview16/bkmrk_nav.png" tooltip="" allowMultiple="true" category="General" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
     <persistedState key="originalCompatibilityViewClass" value="org.eclipse.ui.internal.views.markers.BookmarksView"/>
     <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.ui.ide"/>
@@ -1339,17 +1287,96 @@
     <tags>View</tags>
     <tags>categoryTag:General</tags>
   </descriptors>
-  <descriptors xmi:id="_wn4uMLmvEfCz36a_HfRF4g" elementId="org.eclipse.wb.core.StructureView" label="Structure" iconURI="platform:/plugin/org.eclipse.wb.core/icons/structure/properties_view.gif" tooltip="" category="WindowBuilder" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.wb.internal.core.views.StructureView"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.wb.core"/>
+  <descriptors xmi:id="_eCUA0M8REfCndoGZjwssiw" elementId="org.eclipse.jdt.bcoview.views.BytecodeOutlineView" label="Bytecode" iconURI="platform:/plugin/org.eclipse.jdt.bcoview/icons/bytecodeview.gif" tooltip="" category="Java" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.jdt.bcoview.views.BytecodeOutlineView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.jdt.bcoview"/>
     <tags>View</tags>
-    <tags>categoryTag:WindowBuilder</tags>
+    <tags>categoryTag:Java</tags>
   </descriptors>
-  <descriptors xmi:id="_wn7KcLmvEfCz36a_HfRF4g" elementId="org.eclipse.wb.core.PaletteView" label="Palette" iconURI="platform:/plugin/org.eclipse.wb.core/icons/structure/palette.png" tooltip="" category="WindowBuilder" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
-    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.wb.internal.core.views.PaletteView"/>
-    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.wb.core"/>
+  <descriptors xmi:id="_eCVO8M8REfCndoGZjwssiw" elementId="org.eclipse.jdt.bcoview.views.BytecodeReferenceView" label="Bytecode Reference" iconURI="platform:/plugin/org.eclipse.jdt.bcoview/icons/reference.gif" tooltip="" category="Java" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.jdt.bcoview.views.BytecodeReferenceView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.jdt.bcoview"/>
     <tags>View</tags>
-    <tags>categoryTag:WindowBuilder</tags>
+    <tags>categoryTag:Java</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCXEIM8REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.callHierarchy.callHierarchyView" label="Call Hierarchy" iconURI="platform:/plugin/org.eclipse.lsp4e/icons/full/dlcl16/call_hierarchy.gif" tooltip="" category="Language Servers" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.lsp4e.callhierarchy.CallHierarchyView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.lsp4e"/>
+    <tags>View</tags>
+    <tags>categoryTag:Language Servers</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCXEIc8REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.operations.typeHierarchy.TypeHierarchyView" label="Type Hierarchy" iconURI="platform:/plugin/org.eclipse.lsp4e/icons/full/dlcl16/type_hierarchy.gif" tooltip="" category="Language Servers" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.lsp4e.operations.typeHierarchy.TypeHierarchyView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.lsp4e"/>
+    <tags>View</tags>
+    <tags>categoryTag:Language Servers</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCXrMM8REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.ui.languageServersView" label="Language Servers" iconURI="platform:/plugin/org.eclipse.ui/icons/full/eview16/defaultview_misc.png" tooltip="" category="Language Servers" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.lsp4e.ui.LanguageServersView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.lsp4e"/>
+    <tags>View</tags>
+    <tags>categoryTag:Language Servers</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCXrMc8REfCndoGZjwssiw" elementId="org.eclipse.m2e.core.views.MavenRepositoryView" label="Maven Repositories" iconURI="platform:/plugin/org.eclipse.m2e.core.ui/icons/maven_indexes.png" tooltip="" category="Maven" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.m2e.core.ui.internal.views.MavenRepositoryView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.m2e.core.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Maven</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCYSQM8REfCndoGZjwssiw" elementId="org.eclipse.m2e.core.views.MavenLifecycleMappingsView" label="Maven Lifecycle Mappings" iconURI="platform:/plugin/org.eclipse.m2e.core.ui/icons/main_tab.png" tooltip="" category="Maven" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.m2e.core.ui.internal.views.MavenLifecycleMappingsView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.m2e.core.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Maven</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCYSQc8REfCndoGZjwssiw" elementId="org.eclipse.m2e.core.views.MavenBuild" label="Maven Workspace Build" iconURI="platform:/plugin/org.eclipse.ui/icons/full/eview16/defaultview_misc.png" tooltip="" category="Maven" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.m2e.core.ui.internal.views.build.BuildDebugView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.m2e.core.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Maven</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCY5UM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.navigator.builds" label="Builds" iconURI="platform:/plugin/org.eclipse.mylyn.builds.ui/icons/eview16/build-view.png" tooltip="" category="Mylyn" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.mylyn.internal.builds.ui.view.BuildsView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.mylyn.builds.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Mylyn</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCY5Uc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.commons.identity.ui.navigator.People" label="People" iconURI="platform:/plugin/org.eclipse.mylyn.commons.identity.ui/icons/obj16/people.gif" tooltip="" category="Mylyn" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.mylyn.internal.commons.identity.ui.PeopleView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.mylyn.commons.identity.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Mylyn</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCZgYM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.commons.repositories.ui.navigator.Repositories" label="Team Repositories" iconURI="platform:/plugin/org.eclipse.mylyn.commons.repositories.ui/icons/eview16/repositories.gif" tooltip="" category="Mylyn" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.mylyn.internal.commons.repositories.ui.RepositoriesView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.mylyn.commons.repositories.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Mylyn</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCaHcM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.reviews.Explorer" label="Review" iconURI="platform:/plugin/org.eclipse.mylyn.reviews.ui/icons/obj16/review.png" tooltip="View artifacts and comments associated with reviews." category="Mylyn" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.mylyn.internal.reviews.ui.views.ReviewExplorer"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.mylyn.reviews.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Mylyn</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCbVkM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.views.tasks" label="Task List" iconURI="platform:/plugin/org.eclipse.mylyn.tasks.ui/icons/eview16/task-list.png" tooltip="" allowMultiple="true" category="Mylyn" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.mylyn.internal.tasks.ui.views.TaskListView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.mylyn.tasks.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Mylyn</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCbVkc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.views.repositories" label="Task Repositories" iconURI="platform:/plugin/org.eclipse.mylyn.tasks.ui/icons/eview16/repositories.png" tooltip="" category="Mylyn" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.mylyn.internal.tasks.ui.views.TaskRepositoriesView"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.mylyn.tasks.ui"/>
+    <tags>View</tags>
+    <tags>categoryTag:Mylyn</tags>
+  </descriptors>
+  <descriptors xmi:id="_eCb8oM8REfCndoGZjwssiw" elementId="org.eclipse.oomph.setup.presentation.NotificationView" label="Notification" iconURI="platform:/plugin/org.eclipse.oomph.setup.editor/icons/notification.png" tooltip="" allowMultiple="true" category="Oomph" closeable="true" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView">
+    <persistedState key="originalCompatibilityViewClass" value="org.eclipse.oomph.setup.presentation.NotificationViewPart"/>
+    <persistedState key="originalCompatibilityViewBundle" value="org.eclipse.oomph.setup.editor"/>
+    <tags>View</tags>
+    <tags>categoryTag:Oomph</tags>
+    <tags>NoRestore</tags>
   </descriptors>
   <trimContributions xmi:id="_2r10UF9tEeO-yojH_y4TJA" elementId="org.eclipse.ui.ide.application.trimcontribution.QuickAccess" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" toBeRendered="false" parentId="org.eclipse.ui.main.toolbar" positionInParent="last">
     <children xsi:type="menu:ToolControl" xmi:id="_76uUAF9tEeO-yojH_y4TJA" elementId="Spacer Glue" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.renderers.swt/org.eclipse.e4.ui.workbench.renderers.swt.LayoutModifierToolControl">
@@ -1491,7 +1518,7 @@
   <commands xmi:id="_ddZ2p7mvEfCz36a_HfRF4g" elementId="org.eclipse.egit.ui.history.OpenInTextEditorCommand" commandName="Open in Text Editor" category="_ddXaHrmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddZ2qLmvEfCz36a_HfRF4g" elementId="org.eclipse.eclemma.ui.dumpExecutionData" commandName="Dump Execution Data" category="_ddWzC7mvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddZ2qbmvEfCz36a_HfRF4g" elementId="org.eclipse.egit.ui.RepositoriesViewRemove" commandName="Remove Repository" category="_ddXaFrmvEfCz36a_HfRF4g"/>
-  <commands xmi:id="_ddZ2qrmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.debug.ui.commands.ToggleLambdaEntryBreakpoint" commandName="Toggle &amp;Lambda Entry Breakpoint" description="Creates or removes a lambda entry breakpoint  " category="_ddXaE7mvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_ddZ2qrmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.debug.ui.commands.ToggleLambdaEntryBreakpoint" commandName="Toggle Lambda Entry Breakpoint" description="Creates or removes a lambda entry breakpoint" category="_ddXaE7mvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddZ2q7mvEfCz36a_HfRF4g" elementId="org.eclipse.ant.ui.openExternalDoc" commandName="Open External Documentation" description="Open the External documentation for the current task in the Ant editor" category="_ddXaGrmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddZ2rLmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.edit.text.cut.line.to.beginning" commandName="Cut to Beginning of Line" description="Cut to the beginning of a line of text" category="_ddWzCLmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddZ2rbmvEfCz36a_HfRF4g" elementId="org.eclipse.buildship.ui.commands.runtasks" commandName="Run Gradle Tasks" description="Runs all the selected Gradle tasks" category="_ddXaE7mvEfCz36a_HfRF4g"/>
@@ -1611,7 +1638,7 @@
   <commands xmi:id="_ddbEdbmvEfCz36a_HfRF4g" elementId="org.eclipse.team.ui.synchronizeAll" commandName="Synchronize..." description="Synchronize resources in the workspace with another location" category="_ddWzALmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddbEdrmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.window.nextEditor" commandName="Next Editor" description="Switch to the next editor" category="_ddWzELmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddbEd7mvEfCz36a_HfRF4g" elementId="org.eclipse.ui.project.closeUnrelatedProjects" commandName="Close Unrelated Projects" description="Close unrelated projects" category="_ddWzE7mvEfCz36a_HfRF4g"/>
-  <commands xmi:id="_ddbEeLmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.edit.text.java.self.encapsulate.field" commandName="Encapsulate Field" description="Create getting and setting methods for the field and use only those to access the field" category="_ddWzEbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_ddbEeLmvEfCz36a_HfRF4g" elementId="org.eclipse.jdt.ui.edit.text.java.self.encapsulate.field" commandName="Encapsulate Fields" description="Create getting and setting methods for the field and use only those to access the field" category="_ddWzEbmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddbEebmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.ide.markers.copyMarkerResourceQualifiedName" commandName="Copy Resource Qualified Name To Clipboard" description="Copies markers resource qualified name to the clipboard" category="_ddWzArmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddbEermvEfCz36a_HfRF4g" elementId="org.eclipse.egit.ui.internal.reflog.CopyCommand" commandName="Copy Commit Id" category="_ddXaHrmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddbEe7mvEfCz36a_HfRF4g" elementId="org.eclipse.ui.help.helpContents" commandName="Help Contents" description="Open the help contents" category="_ddWzErmvEfCz36a_HfRF4g"/>
@@ -1721,7 +1748,7 @@
   <commands xmi:id="_ddcSwrmvEfCz36a_HfRF4g" elementId="org.eclipse.search.ui.performTextSearchWorkingSet" commandName="Find Text in Working Set" description="Searches the files in the working set for specific text." category="_ddXaErmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddcSw7mvEfCz36a_HfRF4g" elementId="org.eclipse.ui.edit.text.goto.wordNext" commandName="Next Word" description="Go to the next word" category="_ddWzCLmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddcSxLmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.edit.text.cut.line" commandName="Cut Line" description="Cut a line of text, or multiple lines when invoked again without interruption" category="_ddWzCLmvEfCz36a_HfRF4g"/>
-  <commands xmi:id="_ddcSxbmvEfCz36a_HfRF4g" elementId="org.eclipse.oomph.setup.donate" commandName="Donate" description="Donate to the development of the Eclipse IDE" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_ddcSxbmvEfCz36a_HfRF4g" elementId="org.eclipse.oomph.setup.donate" commandName="Sponsor" description="Sponsor to the development of the Eclipse IDE" category="_ddXaHrmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddcSxrmvEfCz36a_HfRF4g" elementId="org.eclipse.tm.terminal.view.ui.command.launch" commandName="Open Terminal on Selection" category="_ddWzDbmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddcSx7mvEfCz36a_HfRF4g" elementId="org.eclipse.ui.edit.text.folding.expand_all" commandName="Expand All" description="Expands all folded regions" category="_ddWzCLmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_ddcSyLmvEfCz36a_HfRF4g" elementId="org.eclipse.quickdiff.toggle" commandName="Quick Diff Toggle" description="Toggles quick diff information display on the line number ruler" category="_ddWzArmvEfCz36a_HfRF4g"/>
@@ -2278,6 +2305,149 @@
   <commands xmi:id="_wmoxArmvEfCz36a_HfRF4g" elementId="AUTOGEN:::org.eclipse.jdt.debug.ui.DisplayViewActions/org.eclipse.jdt.debug.ui.displayViewToolbar.Display" commandName="Display" description="Display Result of Evaluating Selected Text" category="_ddXaHrmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_wmoxA7mvEfCz36a_HfRF4g" elementId="AUTOGEN:::org.eclipse.jdt.debug.ui.DisplayViewActions/org.eclipse.jdt.debug.ui.displayViewToolbar.Inspect" commandName="Inspect" description="Inspect Result of Evaluating Selected Text" category="_ddXaHrmvEfCz36a_HfRF4g"/>
   <commands xmi:id="_wmoxBLmvEfCz36a_HfRF4g" elementId="AUTOGEN:::org.eclipse.pde.ui.logViewActions/org.eclipse.jdt.debug.ui.LogViewActions.showStackTrace" commandName="Show Stack Trace in Console View" description="Show Stack Trace in Console View" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dydm8M8REfCndoGZjwssiw" elementId="org.eclipse.egit.ui.FetchGitLabMergeRequest" commandName="Fetch GitLab Merge Request" category="_ddXaFrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dydm8c8REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.openTypeHierarchy" commandName="Open Type Hierarchy" description="Open Type Hierarchy for the selected item" category="_ddWzCrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dydm8s8REfCndoGZjwssiw" elementId="org.eclipse.ui.edit.text.select.stopMultiSelection" commandName="End multi-selection" description="Unselects all multi-selections returning to a single cursor " category="_ddWzCLmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOAM8REfCndoGZjwssiw" elementId="org.eclipse.tm4e.languageconfiguration.toggleLineCommentCommand" commandName="Toggle Line Comment" category="_dycY0c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOAc8REfCndoGZjwssiw" elementId="org.eclipse.egit.ui.filediff.OpenWorkingTree" commandName="Open Working Tree Version" category="_ddXaFrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOAs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.task.clearContext" commandName="Clear Context" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOA88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.searchForTask" commandName="Search Repository for Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOBM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.maximizePart" commandName="Maximize Part" description="Maximize Part" category="_dycY0s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOBc8REfCndoGZjwssiw" elementId="AnsiConsole.command.enable_disable" commandName="Enable / Disable ANSI Support" description="Enable / disable ANSI Support" category="_dyc_5M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOBs8REfCndoGZjwssiw" elementId="org.eclipse.m2e.actions.LifeCycleGenerateSources.run" commandName="Run Maven Generate Sources" description="Run Maven Generate Sources" category="_ddXaE7mvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOB88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.showToolTip" commandName="Show Tooltip Description" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOCM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.task.copyContext" commandName="Copy Context" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOCc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.command.ShowBuildOutput" commandName="Show Build Output" category="_dyc_4M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOCs8REfCndoGZjwssiw" elementId="org.eclipse.m2e.profiles.ui.commands.selectMavenProfileCommand" commandName="Select Maven Profiles" category="_ddWzELmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOC88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.new.subtask" commandName="New Subtask" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeODM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.openTask" commandName="Open Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeODc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.java.ui.editor.folding.auto" commandName="Toggle Active Folding" description="Toggle Active Folding" category="_dyc_488REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeODs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.activateTask" commandName="Activate Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOD88REfCndoGZjwssiw" elementId="org.eclipse.ui.edit.text.select.multiCaretDown" commandName="Multi caret down" description="Add a new caret/multi selection below the current line, or remove the first caret/multi selection " category="_ddWzCLmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOEM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.commands.OpenBuildElement" commandName="Open Build Element" category="_dyc_4M8REfCndoGZjwssiw">
+    <parameters xmi:id="_dyeOEc8REfCndoGZjwssiw" elementId="element" name="Element"/>
+  </commands>
+  <commands xmi:id="_dyeOEs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.team.ui.commands.CopyCommitMessage" commandName="Copy Commit Message for Task" description="Copies a commit message for the currently selected task to the clipboard." category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOE88REfCndoGZjwssiw" elementId="org.eclipse.egit.ui.filediff.CheckoutNew" commandName="Check Out This Version" category="_ddXaFrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOFM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.SynchronizeAll" commandName="Synchronize Changed" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOFc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.wikitext.context.ui.editor.folding.auto" commandName="Toggle Active Folding" description="Toggle Active Folding" category="_dyc_5c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOFs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.UpdateRepositoryConfiguration" commandName="Update Repository Configuration" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOF88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.attachment.open" commandName="Open Attachment" category="_dycY0s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOGM8REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.formatfile" commandName="Format" category="_ddWzCrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOGc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.command.NewTaskFromTest" commandName="New Task From Test" category="_dyc_4M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOGs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.deactivateSelectedTask" commandName="Deactivate Selected Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOG88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.openSelectedTask" commandName="Open Selected Task" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOHM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.toggle.focus.active.view" commandName="Focus on Active Task" description="Toggle the focus on active task for the active view" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOHc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.goToNextUnread" commandName="Go To Next Unread Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOHs8REfCndoGZjwssiw" elementId="org.eclipse.tm4e.languageconfiguration.addBlockCommentCommand" commandName="Add Block Comment" category="_dycY0c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOH88REfCndoGZjwssiw" elementId="AnsiConsole.command.copy_with_escapes" commandName="Copy Text With ANSI Escapes" description="Copy the console content to clipboard, including the escape sequences" category="_dyc_5M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOIM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.submitTask" commandName="Submit Task" description="Submits the currently open task" category="_dycY0s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOIc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.disconnected" commandName="Disconnected" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOIs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.github.ui.command.createGist" commandName="Create Gist" description="Create Gist based on selection" category="_ddXaHrmvEfCz36a_HfRF4g">
+    <parameters xmi:id="_dyeOI88REfCndoGZjwssiw" elementId="publicGist" name="Public Gist"/>
+  </commands>
+  <commands xmi:id="_dyeOJM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.index.ui.command.ResetIndex" commandName="Refresh Search Index" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOJc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.github.ui.command.rebasePullRequest" commandName="Rebase pull request" description="Rebase onto destination branch" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOJs8REfCndoGZjwssiw" elementId="org.eclipse.ui.genericeditor.gotoMatchingBracket" commandName="Go to Matching Bracket" description="Moves the cursor to the matching bracket" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOJ88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.new.local.task" commandName="New Local Task" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOKM8REfCndoGZjwssiw" elementId="org.eclipse.m2e.discovery.ui" commandName="m2e Marketplace" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOKc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.markTaskIncomplete" commandName="Mark Task Incomplete" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOKs8REfCndoGZjwssiw" elementId="org.eclipse.jdt.ui.edit.text.java.make.static" commandName="Make Static" description="Make Static" category="_ddWzEbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOK88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.markTaskReadGoToNextUnread" commandName="Mark Task Read and Go To Next Unread Task" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOLM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.markTaskRead" commandName="Mark Task Read" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOLc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.deactivateAllTasks" commandName="Deactivate Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOLs8REfCndoGZjwssiw" elementId="org.eclipse.m2e.core.ui.command.updateProject" commandName="Update Maven Project" description="Update Maven project configuration and dependencies" category="_ddWzELmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOL88REfCndoGZjwssiw" elementId="org.eclipse.m2e.core.pomFileAction.run" commandName="Run Maven Build" description="Run Maven Build" category="_ddXaE7mvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOMM8REfCndoGZjwssiw" elementId="org.eclipse.m2e.actions.LifeCycleInstall.run" commandName="Run Maven Install" description="Run Maven Install" category="_ddXaE7mvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOMc8REfCndoGZjwssiw" elementId="org.eclipse.ui.edit.text.select.selectMultiSelectionUp" commandName="Multi selection up relative to anchor selection" description="Search next matching region above and add it to the current selection, or remove last element from current multi-selection " category="_ddWzCLmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeOMs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.commons.ui.command.AddRepository" commandName="Add Repository" category="_dyc_5s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dyeOM88REfCndoGZjwssiw" elementId="org.eclipse.m2e.core.ui.command.addDependency" commandName="Add Maven Dependency" description="Add Maven dependency" category="_ddWzArmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dyeONM8REfCndoGZjwssiw" elementId="org.eclipse.m2e.editor.RenameArtifactAction" commandName="Rename Maven Artifact..." category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1EM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.markTaskComplete" commandName="Mark Task Complete" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Ec8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.task.clearActiveTime" commandName="Clear Active Time" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Es8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.task.attachContext" commandName="Attach Context" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1E88REfCndoGZjwssiw" elementId="org.eclipse.m2e.sourcelookup.ui.openSourceLookupInfoDialog" commandName="Source Lookup Info" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1FM8REfCndoGZjwssiw" elementId="org.eclipse.m2e.actions.LifeCycleTest.run" commandName="Run Maven Test" description="Run Maven Test" category="_ddXaE7mvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Fc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.command.ShowTestResults" commandName="Show Test Results" category="_dyc_4M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Fs8REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.selectionRange.up" commandName="Enclosing Element" description="Expand Selection To Enclosing Element" category="_ddWzCrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1F88REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.selectionRange.down" commandName="Restore To Last Selection" description="Expand Selection To Restore To Last Selection" category="_ddWzCrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1GM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.github.ui.command.mergePullRequest" commandName="Merge pull request" description="Merge into destination branch" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Gc8REfCndoGZjwssiw" elementId="org.eclipse.tm4e.languageconfiguration.removeBlockCommentCommand" commandName="Remove Block Comment" category="_dycY0c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Gs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.open.context.dialog" commandName="Show Context Quick View" description="Show Context Quick View" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1G88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.attachment.retrieveContext" commandName="Retrieve Context Attachment" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1HM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.bugs.commands.ReportBugAction" commandName="Report Bug or Enhancement..." description="Report Bug or Enhancement for predefined Products / Projects" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Hc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.RefreshRepositoryTasks" commandName="Synchronize Changed" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Hs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.interest.increment" commandName="Make Landmark" description="Make Landmark" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1H88REfCndoGZjwssiw" elementId="AnsiConsole.command.copy_without_escapes" commandName="Copy Text Without ANSI Escapes" description="Copy the console content to clipboard, removing the escape sequences" category="_dyc_5M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1IM8REfCndoGZjwssiw" elementId="org.eclipse.m2e.sourcelookup.ui.importBinaryProject" commandName="Import Binary Project" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Ic8REfCndoGZjwssiw" elementId="org.eclipse.m2e.core.ui.command.openPom" commandName="Open Maven POM" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Is8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.goToPreviousUnread" commandName="Go To Previous Unread Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1I88REfCndoGZjwssiw" elementId="org.eclipse.oomph.setup.notifications" commandName="Notifications" description="Notifications for the Eclipse IDE" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1JM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.addTaskRepository" commandName="Add Task Repository..." category="_dyc_4s8REfCndoGZjwssiw">
+    <parameters xmi:id="_dye1Jc8REfCndoGZjwssiw" elementId="connectorKind" name="Repository Type"/>
+  </commands>
+  <commands xmi:id="_dye1Js8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.commands.OpenBuildElementWithBrowser" commandName="Open Build with Browser" category="_dyc_4M8REfCndoGZjwssiw">
+    <parameters xmi:id="_dye1J88REfCndoGZjwssiw" elementId="element" name="Element"/>
+  </commands>
+  <commands xmi:id="_dye1KM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.viewSource.command" commandName="View Unformatted Text" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Kc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.github.ui.command.checkoutPullRequest" commandName="Checkout Pull Request" description="Checkout pull request into topic branch" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Ks8REfCndoGZjwssiw" elementId="org.eclipse.ui.edit.text.select.addAllMatchesToMultiSelection" commandName="Add all matches to multi-selection" description="Looks for all regions matching the current selection or identifier and adds them to a multi-selection " category="_ddWzCLmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1K88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.markTaskUnread" commandName="Mark Task Unread" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1LM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.command.NewTaskFromBuild" commandName="New Task From Build" category="_dyc_4M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Lc8REfCndoGZjwssiw" elementId="org.eclipse.m2e.sourcelookup.ui.openPom" commandName="Open Pom" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Ls8REfCndoGZjwssiw" elementId="org.eclipse.egit.ui.FetchGitHubPR" commandName="Fetch GitHub Pull Request" category="_ddXaFrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1L88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.github.ui.command.fetchPullRequest" commandName="Fetch Pull Request Commits" description="Fetch commits from pull request" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1MM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.previousTask" commandName="Previous Task Command" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Mc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.markTaskReadGoToPreviousUnread" commandName="Mark Task Read and Go To Previous Unread Task" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Ms8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.command.ShowBuildOutput.url" commandName="Show Build Output" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1M88REfCndoGZjwssiw" elementId="org.eclipse.m2e.core.ui.command.addPlugin" commandName="Add Maven Plugin" description="Add Maven plugin" category="_ddWzArmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1NM8REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.openCallHierarchy" commandName="Open Call Hierarchy" description="Open Call Hierarchy for the selected item" category="_ddWzCrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Nc8REfCndoGZjwssiw" elementId="org.eclipse.egit.ui.filediff.OpenPrevious" commandName="Open Previous Version" category="_ddXaFrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Ns8REfCndoGZjwssiw" elementId="org.eclipse.oomph.setup.problem" commandName="Report a Problem" description="Report a problem for this IDE" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1N88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.github.ui.command.cloneGist" commandName="Clone Gist" description="Clone Gist into Git repository" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1OM8REfCndoGZjwssiw" elementId="org.eclipse.ui.edit.text.select.selectMultiSelectionDown" commandName="Multi selection down relative to anchor selection  " description="Search next matching region and add it to the current selection, or remove first element from current multi-selection " category="_ddWzCLmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Oc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.task.clearOutgoing" commandName="Clear Outgoing Changes" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Os8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.command.ShowTestResults.url" commandName="Show Test Results" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1O88REfCndoGZjwssiw" elementId="org.eclipse.m2e.actions.LifeCycleClean.run" commandName="Run Maven Clean" description="Run Maven Clean" category="_ddXaE7mvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1PM8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.command.AbortBuild" commandName="Abort Build" category="_dyc_4M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Pc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.openRemoteTask" commandName="Open Remote Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Ps8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.task.retrieveContext" commandName="Retrieve Context" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1P88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.task.ui.editor.QuickOutline" commandName="Quick Outline" description="Show the quick outline for the editor input" category="_dyc_4s8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1QM8REfCndoGZjwssiw" elementId="org.eclipse.ui.edit.text.select.multiCaretUp" commandName="Multi caret up" description="Add a new caret/multi selection above the current line, or remove the last caret/multi selection " category="_ddWzCLmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Qc8REfCndoGZjwssiw" elementId="org.eclipse.lsp4e.typeHierarchy" commandName="Quick Type Hierarchy" description="Open Quick Call Hierarchy for the selected item" category="_ddWzCrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Qs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.bugs.commands.newTaskFromMarker" commandName="New Task from Marker..." description="Report as Bug from Marker" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Q88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.focus.view" commandName="Focus View" category="_ddXaHrmvEfCz36a_HfRF4g">
+    <parameters xmi:id="_dye1RM8REfCndoGZjwssiw" elementId="viewId" name="View ID to Focus" optional="false"/>
+  </commands>
+  <commands xmi:id="_dye1Rc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.command.activateSelectedTask" commandName="Activate Selected Task" category="_ddWzCbmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_dye1Rs8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.commands.CopyDetails" commandName="Copy Details" category="_dyc_4M8REfCndoGZjwssiw">
+    <parameters xmi:id="_dye1R88REfCndoGZjwssiw" elementId="kind" name="Kind"/>
+    <parameters xmi:id="_dye1SM8REfCndoGZjwssiw" elementId="element" name="Element"/>
+  </commands>
+  <commands xmi:id="_dye1Sc8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.command.RunBuild" commandName="Run Build" category="_dyc_4M8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1Ss8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands.interest.decrement" commandName="Make Less Interesting" description="Make Less Interesting" category="_dyc_4c8REfCndoGZjwssiw"/>
+  <commands xmi:id="_dye1S88REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.commands.OpenBuildElementWithBrowser.url" commandName="Open Build with Browser" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB1fsM8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.java.actionSet.browsing/org.eclipse.mylyn.java.ui.actions.ApplyMylynToBrowsingPerspectiveAction" commandName="Focus Browsing Perspective" description="Focus Java Browsing Views on Active Task" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB2t0M8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.navigation.additions/org.eclipse.mylyn.tasks.ui.navigate.task.history" commandName="Activate Previous Task" description="Activate Previous Task" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB3U4M8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.m2e.jdt.ui.downloadSourcesContribution/org.eclipse.m2e.jdt.ui.downloadSourcesAction" commandName="label" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB378M8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.m2e.jdt.ui.downloadSourcesContribution_38/org.eclipse.m2e.jdt.ui.downloadSourcesAction_38" commandName="label" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB4jAM8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.context.ui.outline.contribution/org.eclipse.mylyn.context.ui.contentOutline.focus" commandName="Focus on Active Task" description="Focus on Active Task (Alt+click to reveal filtered elements)" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB4jAc8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.java.ui.markers.breakpoints.contribution/org.eclipse.mylyn.java.ui.actions.focus.markers.breakpoints" commandName="Focus on Active Task" description="Focus on Active Task" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB4jAs8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.ui.debug.view.contribution/org.eclipse.mylyn.ui.actions.FilterResourceNavigatorAction" commandName="Focus on Active Task (Experimental)" description="Focus on Active Task (Experimental)" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB4jA88REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.ui.projectexplorer.filter/org.eclipse.mylyn.ide.ui.actions.focus.projectExplorer" commandName="Focus on Active Task" description="Focus on Active Task (Alt+click to reveal filtered elements)" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5KEM8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.ui.search.contribution/org.eclipse.mylyn.ide.ui.actions.focus.search.results" commandName="Focus on Active Task" description="Focus on Active Task (Alt+click to reveal filtered elements)" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5KEc8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.ui.resource.navigator.filter/org.eclipse.mylyn.ide.ui.actions.focus.resourceNavigator" commandName="Focus on Active Task" description="Focus on Active Task (Alt+click to reveal filtered elements)" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5KEs8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.problems.contribution/org.eclipse.mylyn.ide.ui.actions.focus.markers.problems" commandName="Focus on Active Task" description="Focus on Active Task" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5KE88REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.markers.all.contribution/org.eclipse.mylyn.ide.ui.actions.focus.markers.all" commandName="Focus on Active Task" description="Focus on Active Task" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5KFM8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.markers.tasks.contribution/org.eclipse.mylyn.ide.ui.actions.focus.markers.tasks" commandName="Focus on Active Task" description="Focus on Active Task" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5xIM8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.markers.bookmarks.contribution/org.eclipse.mylyn.ide.ui.actions.focus.markers.bookmarks" commandName="Focus on Active Task" description="Focus on Active Task" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5xIc8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.java.explorer.contribution/org.eclipse.mylyn.java.actions.focus.packageExplorer" commandName="Focus on Active Task" description="Focus on Active Task (Alt+click to reveal filtered elements)" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5xIs8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.actions.view/org.eclipse.mylyn.tasks.ui.search.open" commandName="Search Repository..." category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5xI88REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.actions.view/org.eclipse.mylyn.tasks.ui.synchronize.changed" commandName="Synchronize Changed" description="Synchronize Changed" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB5xJM8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.actions.view/org.eclipse.mylyn.tasks.ui.tasks.restore" commandName="Restore Tasks from History..." category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB6YMM8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.actions.view/org.eclipse.mylyn.tasks.ui.open.repositories.view" commandName="Show Task Repositories View" description="Show Task Repositories View" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB6YMc8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.actions.view/org.eclipse.mylyn.doc.legend.show.action" commandName="Show UI Legend" description="Show Tasks UI Legend" category="_ddXaHrmvEfCz36a_HfRF4g"/>
+  <commands xmi:id="_eB6YMs8REfCndoGZjwssiw" elementId="AUTOGEN:::org.eclipse.mylyn.tasks.ui.actions.view/org.eclipse.mylyn.context.ui.actions.tasklist.focus" commandName="Focus on Workweek" description="Focus on Workweek" category="_ddXaHrmvEfCz36a_HfRF4g"/>
   <addons xmi:id="_b1SB_7mvEfCz36a_HfRF4g" elementId="org.eclipse.e4.core.commands.service" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.core.commands/org.eclipse.e4.core.commands.CommandServiceAddon"/>
   <addons xmi:id="_b1SCALmvEfCz36a_HfRF4g" elementId="org.eclipse.e4.ui.contexts.service" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.services/org.eclipse.e4.ui.services.ContextServiceAddon"/>
   <addons xmi:id="_b1SCAbmvEfCz36a_HfRF4g" elementId="org.eclipse.e4.ui.bindings.service" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.bindings/org.eclipse.e4.ui.bindings.BindingServiceAddon"/>
@@ -2289,7 +2459,7 @@
   <addons xmi:id="_b1SCB7mvEfCz36a_HfRF4g" elementId="MinMax Addon" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.minmax.MinMaxAddon"/>
   <addons xmi:id="_b1SCCLmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.workbench.addon.0" contributorURI="platform:/plugin/org.eclipse.platform" contributionURI="bundleclass://org.eclipse.e4.ui.workbench/org.eclipse.e4.ui.internal.workbench.addons.HandlerProcessingAddon"/>
   <addons xmi:id="_b459sLmvEfCz36a_HfRF4g" elementId="SplitterAddon" contributionURI="bundleclass://org.eclipse.e4.ui.workbench.addons.swt/org.eclipse.e4.ui.workbench.addons.splitteraddon.SplitterAddon"/>
-  <addons xmi:id="_I31EB7mwEfCPtZXCc_ojxA" elementId="org.eclipse.ui.ide.addon.0" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
+  <addons xmi:id="_IYS0IKimEeS11vbz3f9ezw" elementId="org.eclipse.ui.ide.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide" contributionURI="bundleclass://org.eclipse.ui.ide/org.eclipse.ui.internal.ide.addons.SaveAllDirtyPartsAddon"/>
   <addons xmi:id="_dz0JgGOlEeSMMaPQU2nlzw" elementId="org.eclipse.ui.ide.application.addon.0" contributorURI="platform:/plugin/org.eclipse.ui.ide.application" contributionURI="bundleclass://org.eclipse.ui.ide.application/org.eclipse.ui.internal.ide.application.addons.ModelCleanupAddon"/>
   <categories xmi:id="_ddWzALmvEfCz36a_HfRF4g" elementId="org.eclipse.team.ui.category.team" name="Version control (Team)" description="Actions that apply when working with a version control system"/>
   <categories xmi:id="_ddWzAbmvEfCz36a_HfRF4g" elementId="org.eclipse.ui.category.views" name="Views" description="Commands for opening views"/>
@@ -2326,4 +2496,13 @@
   <categories xmi:id="_ddXaHLmvEfCz36a_HfRF4g" elementId="org.eclipse.pde.ui.category.source" name="Manifest Editor Source" description="PDE Source Page actions"/>
   <categories xmi:id="_ddXaHbmvEfCz36a_HfRF4g" elementId="org.eclipse.oomph.commands" name="Oomph"/>
   <categories xmi:id="_ddXaHrmvEfCz36a_HfRF4g" elementId="org.eclipse.core.commands.categories.autogenerated" name="Uncategorized" description="Commands that were either auto-generated or have no category"/>
+  <categories xmi:id="_dycY0c8REfCndoGZjwssiw" elementId="org.eclipse.tm4e.languageconfiguration.category" name="TM4E Language Configuration"/>
+  <categories xmi:id="_dycY0s8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.category.editor" name="Task Editor"/>
+  <categories xmi:id="_dyc_4M8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.builds.ui.category.Commands" name="Builds"/>
+  <categories xmi:id="_dyc_4c8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.context.ui.commands" name="Focused UI" description="Task-Focused Interface"/>
+  <categories xmi:id="_dyc_4s8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.tasks.ui.commands" name="Task Repositories"/>
+  <categories xmi:id="_dyc_488REfCndoGZjwssiw" elementId="org.eclipse.mylyn.java.ui.commands" name="Java Context" description="Java Task-Focused Interface Commands"/>
+  <categories xmi:id="_dyc_5M8REfCndoGZjwssiw" elementId="AnsiConsole.command.categoryid" name="ANSI Support Commands"/>
+  <categories xmi:id="_dyc_5c8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.wikitext.context.ui.commands" name="Mylyn WikiText" description="Commands used for Mylyn WikiText"/>
+  <categories xmi:id="_dyc_5s8REfCndoGZjwssiw" elementId="org.eclipse.mylyn.commons.repositories.ui.category.Team" name="Team"/>
 </application:Application>

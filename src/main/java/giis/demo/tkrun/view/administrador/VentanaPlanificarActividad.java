@@ -370,7 +370,7 @@ public class VentanaPlanificarActividad extends JFrame {
 	        }
 	        
 	        for(LocalDate fecha = fechaIni; !fecha.isAfter(fechaFin); fecha=fecha.plusDays(1)) {
-	        	String diaSemana = fecha.getDayOfWeek().getDisplayName(TextStyle.FULL, new Locale("es", "ES"));
+	        	String diaSemana = fecha.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.of("es", "ES"));
 	        	 diaSemana = diaSemana.substring(0, 1).toUpperCase() + diaSemana.substring(1);
 	        	 
 	        	 if(listaDiasSeleccionados.contains(diaSemana)) {
