@@ -120,7 +120,7 @@ public class VentanaSolicitudesReserva extends JFrame {
 		List<SolicitudReservaDto> lista = srDao.getSolicitudesPendientes();
 
         String[] columnas = { "ID", "Solicitante", "Sala", "Fecha Inicio", "Fecha Fin", "Hora Inicio", "Hora Fin" };
-        Object[][] datos = new Object[lista.size()][6];
+        Object[][] datos = new Object[lista.size()][7];
 
         for (int i = 0; i < lista.size(); i++) {
             SolicitudReservaDto s = lista.get(i);
@@ -129,8 +129,8 @@ public class VentanaSolicitudesReserva extends JFrame {
             datos[i][2] = s.getNombreSala();
             datos[i][3] = s.getFechaIni();
             datos[i][4] = s.getFechaFin();
-            datos[i][4] = s.getHoraInicio();
-            datos[i][5] = s.getHoraFin();
+            datos[i][5] = s.getHoraInicio();
+            datos[i][6] = s.getHoraFin();
         }
 
         getTable().setModel(new DefaultTableModel(datos, columnas));

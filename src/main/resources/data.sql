@@ -152,10 +152,10 @@ INSERT INTO Matriculas (dniSolicitante, idActividad, precio, fechaIni, fechaFin,
 ('12121212N', 3, 70.00, '2025-04-07', '2025-06-20', 'activo'),
 
 -- Actividad 4: Padel
-('99999999K', 4, 65.00, '2025-04-10', '2025-06-25', 'activo'),
-('11111112M', 4, 65.00, '2025-04-11', '2025-06-25', 'activo'),
-('12121212N', 4, 65.00, '2025-04-12', '2025-06-25', 'activo'),
-('33333333C', 4, 65.00, '2025-04-12', '2025-06-25', 'activo'),
+('99999999K', 4, 65.00, '2025-04-10', '2025-06-20', 'activo'),
+('11111112M', 4, 65.00, '2025-04-11', '2025-06-20', 'activo'),
+('12121212N', 4, 65.00, '2025-04-12', '2025-06-20', 'activo'),
+('33333333C', 4, 65.00, '2025-04-12', '2025-06-20', 'activo'),
 
 -- Baloncesto
 ('12121212N', 5, 55.00, '2025-04-12', '2025-06-25', 'activo'),
@@ -357,3 +357,6 @@ INSERT INTO Asistencias (idActividad, dniSolicitante, fecha, presente) VALUES
 (9, '12121212N', '2025-10-15', 1),
 (9, '12121212N', '2025-11-12', 1),
 (9, '12121212N', '2025-12-19', 1);
+
+INSERT INTO SolicitudesReserva (dniSolicitante, idSala, fechaIni, fechaFin, horaInicio, horaFin, estado) VALUES
+('22222222F', 2, '2025-12-03', '2025-12-05', '11:00', '13:00', 'pendiente');
